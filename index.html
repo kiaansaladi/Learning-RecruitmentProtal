@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specialist jobs portal</title>
+<meta name="claude:search" content="A clickable prototype of a specialist recruitment portal for fintech and cybersecurity jobs in India and the UAE. Visitors sign up as a job seeker or an employer, pick their market, and log in to a home screen that shows which specialisations their market covers. Deep blue bands, white panels and a magenta accent, like a modern job board.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;700&family=Red+Hat+Text:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, plain, professional; a specialist recruiter, not a mass job board
+   IDEA: a boarding-style choice: who you are, then which market you land in
+   PICTURE: the sign-up card itself, with two big role tiles and two market tiles
+   COLOUR and TYPE: oxford blue band, white panels, magenta for the action; Red Hat Display + Text
+   LAYOUT: top bar, blue hero band with pitch on one side and the card on the other; stacks below 860px */
+:root{color-scheme:light dark;
+ --bg:light-dark(#f4f6fb,#070f26);--panel:light-dark(#fff,#0f1a3a);--ink:light-dark(#0b1530,#eef1fa);
+ --muted:light-dark(#55607a,#a3adc8);--line:light-dark(#dde2ee,#24305a);--band:#0b1f4b;--bandink:#fff;
+ --acc:#e0115f;--accink:#fff;--soft:light-dark(#fde7ef,#3a0f24);--ok:light-dark(#0b7a4b,#5fd39b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:28px}h3{font-size:18px}
+a{color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px max(5vw,16px);background:var(--band);color:var(--bandink)}
+.logo{font:700 20px "Red Hat Display",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:28px;height:28px;border-radius:8px;background:var(--acc);display:grid;place-items:center;font-style:normal;font-size:15px}
+.top nav{display:flex;gap:8px;flex-wrap:wrap}
+.btn{appearance:none;border:0;border-radius:10px;min-height:44px;padding:0 18px;font:600 16px "Red Hat Text",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .12s,background .12s}
+.btn:active{transform:translateY(1px)}
+.pri{background:var(--acc);color:var(--accink)}.pri:hover{background:#c20e52}
+.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.ghost:hover{background:rgba(255,255,255,.1)}
+:focus-visible{outline:3px solid #ff7fb0;outline-offset:2px}
+.hero{background:var(--band);color:var(--bandink);padding:clamp(28px,5vw,72px) max(5vw,16px) clamp(40px,6vw,96px)}
+.grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:clamp(24px,5vw,72px);align-items:start}
+.pitch p{color:#c6d0ea;font-size:18px;max-width:46ch;margin:18px 0 28px}
+.mk{display:grid;gap:12px;max-width:460px}
+.mk div{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:14px 16px;border-radius:12px;background:rgba(255,255,255,.07)}
+.mk b{font:700 18px "Red Hat Display",sans-serif}
+.tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:99px;background:var(--soft);color:var(--acc);white-space:nowrap}
+.hero .tag{background:rgba(224,17,95,.2);color:#ff9cc2}
+.card{background:var(--panel);color:var(--ink);border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:0 24px 60px rgba(3,10,30,.35)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:12px;padding:4px;margin-bottom:22px}
+.tabs button{border:0;background:none;min-height:42px;border-radius:9px;font:600 16px "Red Hat Text",sans-serif;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+fieldset{border:0;padding:0;margin:0 0 18px}
+legend{font-weight:600;margin-bottom:8px}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick label{position:relative;display:block;cursor:pointer}
+.pick input{position:absolute;opacity:0;inset:0}
+.pick span{display:block;height:100%;padding:14px;border-radius:12px;border:1.5px solid var(--line);transition:border-color .12s,background .12s}
+.pick strong{display:block;font:700 17px "Red Hat Display",sans-serif}
+.pick small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
+.pick input:checked+span{border-color:var(--acc);background:var(--soft)}
+.pick input:focus-visible+span{outline:3px solid #ff7fb0;outline-offset:2px}
+.f{display:grid;gap:6px;margin-bottom:14px}
+.f label{font-weight:600;font-size:15px}
+.f input{font:16px "Red Hat Text",sans-serif;min-height:46px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink)}
+.f input:focus{border-color:var(--acc);outline:none}
+.err{color:var(--acc);font-size:14px;min-height:0}
+.err:empty{display:none}
+.note{font-size:13px;color:var(--muted);margin:14px 0 0}
+.wide{width:100%}
+.home{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.welcome{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:end;margin-bottom:28px}
+.welcome p{margin:8px 0 0;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
+.box h3{margin-bottom:10px}
+.box ul{margin:0;padding-left:18px;color:var(--muted)}
+.box li{margin:4px 0}
+.spec{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.spec:first-of-type{border-top:0}
+.off{color:var(--muted);font-size:14px}
+.on{color:var(--ok);font-weight:600;font-size:14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}dt{color:var(--muted)}dd{margin:0;font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}.card{order:-1}.pitch p{font-size:17px}}
+@media(max-width:420px){.pick{grid-template-columns:1fr}.top nav .ghost{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="logo" href="#signup"><i>T</i>TalentBridge</a>
+ <nav id="nav"></nav>
+</header>
+
+<main>
+<section class="hero" id="authView">
+ <div class="grid">
+  <div class="pitch">
+   <h1>Fintech and cybersecurity jobs in India and the UAE</h1>
+   <p>A recruitment portal for two specialisations only. Job seekers find roles that match their market, and employers reach candidates who know the field.</p>
+   <div class="mk" aria-label="Markets and specialisations">
+    <div><b>India</b><span class="tags"><span class="tag">Fintech</span></span></div>
+    <div><b>UAE</b><span class="tags"><span class="tag">Fintech</span><span class="tag">Cybersecurity</span></span></div>
+   </div>
+  </div>
+
+  <div class="card">
+   <div class="tabs" role="tablist">
+    <button role="tab" id="tSignup" aria-selected="true" aria-controls="signupForm">Sign up</button>
+    <button role="tab" id="tLogin" aria-selected="false" aria-controls="loginForm">Log in</button>
+   </div>
+
+   <form id="signupForm" novalidate>
+    <fieldset>
+     <legend>I am a</legend>
+     <div class="pick">
+      <label><input type="radio" name="role" value="seeker" checked><span><strong>Job seeker</strong><small>Find and apply for roles</small></span></label>
+      <label><input type="radio" name="role" value="employer"><span><strong>Employer</strong><small>Post jobs and hire</small></span></label>
+     </div>
+    </fieldset>
+    <fieldset>
+     <legend>My market</legend>
+     <div class="pick">
+      <label><input type="radio" name="market" value="IN" checked><span><strong>India</strong><small>Fintech</small></span></label>
+      <label><input type="radio" name="market" value="AE"><span><strong>UAE</strong><small>Fintech and cybersecurity</small></span></label>
+     </div>
+    </fieldset>
+    <div class="f"><label for="sName">Full name</label><input id="sName" autocomplete="name"><div class="err" id="eName"></div></div>
+    <div class="f" id="companyField" hidden><label for="sCompany">Company name</label><input id="sCompany" autocomplete="organization"><div class="err" id="eCompany"></div></div>
+    <div class="f"><label for="sEmail">Email</label><input id="sEmail" type="email" autocomplete="email"><div class="err" id="eEmail"></div></div>
+    <div class="f"><label for="sPass">Password</label><input id="sPass" type="password" autocomplete="new-password" placeholder="At least 8 characters"><div class="err" id="ePass"></div></div>
+    <button class="btn pri wide" type="submit" id="signupBtn">Create job seeker account</button>
+    <p class="note">Prototype: accounts are saved only in this browser.</p>
+   </form>
+
+   <form id="loginForm" novalidate hidden>
+    <div class="f"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="email"></div>
+    <div class="f"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password"></div>
+    <div class="err" id="eLogin"></div>
+    <button class="btn pri wide" type="submit" style="margin-top:6px">Log in</button>
+    <p class="note">No account yet? Switch to Sign up above.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="home" id="homeView" hidden></section>
+</main>
+
+<script>
+{
+const SPECS={IN:['Fintech'],AE:['Fintech','Cybersecurity']};
+const ALL=['Fintech','Cybersecurity'];
+const MARKET={IN:'India',AE:'UAE'};
+const ROLE={seeker:'Job seeker',employer:'Employer'};
+const K_USERS='tb.users.v1',K_SESSION='tb.session.v1';
+const mem={};
+const store={
+ get(k){try{const v=localStorage.getItem(k);return v==null?mem[k]??null:JSON.parse(v)}catch(e){return mem[k]??null}},
+ set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
+ del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+async function hash(p){
+ try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('tb:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+ catch(e){return 'plain:'+p}
+}
+const users=()=>store.get(K_USERS)||[];
+const current=()=>{const e=store.get(K_SESSION);return users().find(u=>u.email===e)||null};
+
+function tab(which){
+ const s=which==='signup';
+ $('tSignup').setAttribute('aria-selected',s);$('tLogin').setAttribute('aria-selected',!s);
+ $('signupForm').hidden=!s;$('loginForm').hidden=s;
+}
+$('tSignup').onclick=()=>{location.hash='signup'};
+$('tLogin').onclick=()=>{location.hash='login'};
+
+const sf=$('signupForm');
+function syncRole(){
+ const r=sf.role.value;
+ $('companyField').hidden=r!=='employer';
+ $('signupBtn').textContent='Create '+ROLE[r].toLowerCase()+' account';
+}
+sf.addEventListener('change',syncRole);
+
+sf.addEventListener('submit',async ev=>{
+ ev.preventDefault();
+ const role=sf.role.value,market=sf.market.value;
+ const name=$('sName').value.trim(),company=$('sCompany').value.trim();
+ const email=$('sEmail').value.trim().toLowerCase(),pass=$('sPass').value;
+ const errs={eName:'',eCompany:'',eEmail:'',ePass:''};
+ if(!name)errs.eName='Enter your name.';
+ if(role==='employer'&&!company)errs.eCompany='Enter your company name.';
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))errs.eEmail='Enter a valid email address.';
+ else if(users().some(u=>u.email===email))errs.eEmail='An account with this email already exists. Log in instead.';
+ if(pass.length<8)errs.ePass='Use at least 8 characters.';
+ for(const k in errs)$(k).textContent=errs[k];
+ if(Object.values(errs).some(Boolean))return;
+ const u={email,name,role,market,company:role==='employer'?company:'',pw:await hash(pass),created:new Date().toLocaleString()};
+ store.set(K_USERS,[...users(),u]);store.set(K_SESSION,email);
+ sf.reset();syncRole();location.hash='home';render();
+});
+
+$('loginForm').addEventListener('submit',async ev=>{
+ ev.preventDefault();
+ const email=$('lEmail').value.trim().toLowerCase(),pw=await hash($('lPass').value);
+ const u=users().find(x=>x.email===email);
+ if(!u||u.pw!==pw){$('eLogin').textContent='Email or password is not right.';return}
+ $('eLogin').textContent='';$('loginForm').reset();
+ store.set(K_SESSION,email);location.hash='home';render();
+});
+
+function homeHTML(u){
+ const allowed=SPECS[u.market];
+ const specs=ALL.map(s=>`<div class="spec"><span>${s}</span>${allowed.includes(s)?'<span class="on">Available</span>':'<span class="off">Not in '+MARKET[u.market]+'</span>'}</div>`).join('');
+ const next=u.role==='seeker'
+  ?['Browse '+allowed.join(' and ').toLowerCase()+' jobs in '+MARKET[u.market],'Build your profile and upload a CV','Apply and track your applications']
+  :['Post '+allowed.join(' or ').toLowerCase()+' jobs for '+MARKET[u.market],'Review applicants on your dashboard','Shortlist and contact candidates'];
+ return `<div class="welcome"><div><h2>Welcome, ${esc(u.name.split(' ')[0])}</h2>
+  <p>${ROLE[u.role]} account${u.company?' for '+esc(u.company):''} · ${MARKET[u.market]} market</p></div>
+  <button class="btn ghost" style="color:var(--ink)" id="logoutBtn">Log out</button></div>
+  <div class="cols">
+   <div class="box"><h3>Your specialisations</h3>${specs}</div>
+   <div class="box"><h3>Coming next</h3><ul>${next.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>
+   <div class="box"><h3>Account</h3><dl><dt>Email</dt><dd>${esc(u.email)}</dd><dt>Role</dt><dd>${ROLE[u.role]}</dd><dt>Market</dt><dd>${MARKET[u.market]}</dd><dt>Joined</dt><dd>${esc(u.created)}</dd></dl></div>
+  </div>`;
+}
+
+function logout(){store.del(K_SESSION);location.hash='login';render()}
+
+function render(){
+ const u=current();let h=location.hash.slice(1);
+ if(u&&h!=='home')h='home';
+ if(!u&&h==='home')h='signup';
+ const home=h==='home';
+ $('authView').hidden=home;$('homeView').hidden=!home;
+ if(home){$('homeView').innerHTML=homeHTML(u);$('logoutBtn').onclick=logout;
+  $('nav').innerHTML='<button class="btn ghost" id="navOut">Log out</button>';$('navOut').onclick=logout}
+ else{tab(h==='login'?'login':'signup');
+  $('nav').innerHTML='<a class="btn ghost" href="#login">Log in</a><a class="btn pri" href="#signup">Sign up</a>'}
+}
+window.addEventListener('hashchange',render);
+syncRole();render();
+}
+</script>
+</body>
+</html>
