@@ -13,7 +13,7 @@
 <meta name="theme-color" content="#0b43ff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b43ff'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: bright, friendly, trustworthy; a focused specialist board, not a crowded portal
    IDEA: a clean job board where every card already answers "is this for me?"
@@ -795,6 +795,50 @@ footer{color:var(--muted)}
 @media(max-width:620px){.fn1{display:none}.fn2{left:64%!important}}
 .grp-flat>.dd{background:transparent!important;border:0!important;padding:0!important;box-shadow:none!important}
 .team-band .ghost{color:#fff!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)!important}.team-band .ghost:hover{background:rgba(255,255,255,.08)!important}
+
+/* ===== auxia motion and type, measured from the live site ===== */
+:root{--paper:#f0efe3;--ink:#232323;--blue:#0b4fff;--blueD:#0a3fd0;--ease:cubic-bezier(.22,1,.36,1)}
+body{background:var(--paper)!important;color:var(--ink)}
+.mono-l,.sec-h p,.stats span,.facts span,.ai-demo figcaption,.ai-demo dt,.sf label,.free,.step-l,.quota,.count,.fn{font-family:"IBM Plex Mono",ui-monospace,monospace!important}
+h1,h2{letter-spacing:-.03em!important}
+.hero h1{font-size:clamp(52px,7.3vw,104px)!important;line-height:.95!important;letter-spacing:-.03em!important;max-width:none}
+.sec-h h2,.feat h2,.ai-band h2,.dark-card h2{font-size:clamp(38px,4.45vw,64px)!important;line-height:1!important}
+.btn{border-radius:12px!important}
+.btn.pri,.rail-foot .btn{padding:8px 20px}
+/* hero: lines arrive from the left out of a blur, like the source */
+.hero h1 .ln{display:block;animation:blurin 1.5s var(--ease) both!important}
+.hero h1 .ln+.ln{animation-delay:.1s!important}
+.hero .lead{animation:blurin 1.5s var(--ease) .2s both!important}
+.hero .search{animation:blurin 1.5s var(--ease) .3s both!important}
+.see-how{animation:blurin 1.5s var(--ease) .38s both}
+@keyframes blurin{from{opacity:0;transform:translateX(-60px);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+/* the flow line draws itself, then the pulse runs */
+.fl-base{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.6s var(--ease) .2s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fl-run{animation-delay:1.6s!important;opacity:0;animation:flowrun 6s var(--ease) 1.6s infinite,show .01s 1.6s forwards!important}
+@keyframes show{to{opacity:1}}
+.fn{animation:pop .7s var(--ease) both}
+.fn0{animation-delay:.5s}.fn1{animation:pop .7s var(--ease) .8s both,fnlit 6s 3.3s infinite!important}.fn2{animation:pop .7s var(--ease) 1s both,fnlit 6s 4.5s infinite!important}.fn3{animation:pop .7s var(--ease) 1.2s both,fnlit 6s 5.7s infinite!important}
+@keyframes pop{from{opacity:0;transform:translate(-50%,-50%) scale(.85)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+/* headings rise line by line out of a mask */
+.split .wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.split .wm>span{display:inline-block;transform:translateY(105%);opacity:0;transition:transform 1.2s var(--ease) var(--d,0s),opacity 1.2s var(--ease) var(--d,0s)}
+.split.in .wm>span{transform:none;opacity:1}
+/* blocks and paragraphs */
+.rv{transform:translateY(60px)!important;opacity:0;transition:opacity 1.3s var(--ease),transform 1.3s var(--ease)!important}
+.rv.in{transform:none!important;opacity:1}
+.rv p,.rv .mono-l,.rv .btn{transform:translateY(24px);opacity:0;transition:transform 1s var(--ease) .15s,opacity 1s var(--ease) .15s}
+.rv.in p,.rv.in .mono-l,.rv.in .btn{transform:none;opacity:1}
+.rv .incl>li,.rv .ai-tiles>a,.rv .howto>li{transform:translateY(20px);opacity:0;transition:transform 1.5s var(--ease) calc(.25s + var(--i,0)*.12s),opacity 1.5s var(--ease) calc(.25s + var(--i,0)*.12s)}
+.rv.in .incl>li,.rv.in .ai-tiles>a,.rv.in .howto>li{transform:none;opacity:1}
+.feat .ai-demo{transform:scale(.94);opacity:0;transition:transform 1.2s var(--ease) .2s,opacity 1.2s var(--ease) .2s}
+.feat.in .ai-demo{transform:none;opacity:1}
+.feat .ai-demo .ring{transition:--v 1.4s}
+/* process line, filled by scrolling */
+.howwrap{position:relative;padding-left:28px}
+.proc{position:absolute;left:0;top:6px;bottom:6px;width:2px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
+.proc i{position:absolute;inset:0;background:var(--blue);transform-origin:50% 0;transform:scaleY(0);will-change:transform}
+@media(prefers-reduced-motion:reduce){.split .wm>span,.rv,.rv p,.rv .mono-l,.rv .btn,.rv .incl>li,.rv .ai-tiles>a,.rv .howto>li,.feat .ai-demo{transform:none!important;opacity:1!important;transition:none!important}.fl-base{animation:none;stroke-dashoffset:0}.fl-run,.fn,.hero h1 .ln,.hero .lead,.hero .search,.see-how{animation:none!important;opacity:1!important}.proc i{transform:scaleY(1)}}
 </style>
 </head>
 <body>
@@ -813,7 +857,7 @@ footer{color:var(--muted)}
 <section id="vHome">
  <div class="wash hero" data-enter>
   <div class="flow" aria-hidden="true">
-   <svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path class="fl-base" d="M0 30 H300 Q330 30 330 60 V90 Q330 120 360 120 H1200"/><path class="fl-run" pathLength="100" d="M0 30 H300 Q330 30 330 60 V90 Q330 120 360 120 H1200"/></svg>
+   <svg viewBox="0 0 1200 150" preserveAspectRatio="none"><path class="fl-base" pathLength="1" d="M0 30 H300 Q330 30 330 60 V90 Q330 120 360 120 H1200"/><path class="fl-run" pathLength="100" d="M0 30 H300 Q330 30 330 60 V90 Q330 120 360 120 H1200"/></svg>
    <span class="fn fn0" style="left:24%;top:20%"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
    <span class="fn fn1" style="left:36%;top:80%"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>SOC analyst · Dubai</span>
    <span class="fn fn2" style="left:58%;top:80%"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Match score 82%</span>
@@ -845,7 +889,7 @@ footer{color:var(--muted)}
  </div>
  <div class="wrap" style="padding-top:16px">
   <div class="dark-card rv" id="howBlock"><div class="dc-h"><h2>How it works</h2><p>Four steps from search to offer, all in one account.</p><span class="mono-l">Free for job seekers</span></div>
-  <ol class="howto" id="howto"></ol></div>
+  <div class="howwrap"><span class="proc" aria-hidden="true"><i id="procFill"></i></span><ol class="howto" id="howto"></ol></div></div>
  </div>
  <div class="wrap" style="padding-top:0">
   <div class="sec-h rv"><div><h2>Latest jobs</h2><p>Example listings for the prototype</p></div></div>
@@ -1248,8 +1292,15 @@ const ME=['applications','saved','alerts','profile'];
 (()=>{const a=$('annc');try{if(sessionStorage.getItem('tb.annc'))a.hidden=true}catch(e){}
  $('anncX').onclick=()=>{a.hidden=true;try{sessionStorage.setItem('tb.annc','1')}catch(e){}};
  $('seeHow').onclick=()=>{const b=$('howBlock');if(b)b.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};})();
-const RV=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');RV.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px',threshold:.08}):null;
-function reveal(){document.querySelectorAll('.rv:not(.in),.list>.job:not(.in)').forEach(el=>{if(RV){el.classList.add('rv');RV.observe(el)}else el.classList.add('in')})}
+const RV=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.split').forEach(x=>x.classList.add('in'));RV.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px',threshold:0}):null;
+(()=>{let raf=0;const upd=()=>{raf=0;if(innerHeight+scrollY>=document.documentElement.scrollHeight-8)document.querySelectorAll('.rv:not(.in),.split:not(.in)').forEach(x=>x.classList.add('in'));const b=document.getElementById('howBlock'),f=document.getElementById('procFill');if(!b||!f||b.closest('[hidden]'))return;const r=b.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.5-r.top)/(r.height*.75)));f.style.transform='scaleY('+p+')'};addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd)})();
+const EZ='cubic-bezier(.22,1,.36,1)';
+function splitLines(el){if(!el||el.dataset.split)return;el.dataset.split='1';
+ const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const o=document.createElement('span');o.className='wm';const i=document.createElement('span');i.textContent=w;o.appendChild(i);f.appendChild(o)});c.replaceWith(f)}else if(c.nodeType===1&&!c.classList.contains('wm'))walk(c)})};walk(el);
+ let top=null,line=-1;el.querySelectorAll('.wm').forEach(w=>{const t=w.offsetTop;if(top===null||Math.abs(t-top)>4){line++;top=t}w.style.setProperty('--d',(line*0.06)+'s')});el.classList.add('split')}
+function reveal(){document.querySelectorAll('#vHome h2:not(#aiH), #vHome .rv h2, .sec-h h2').forEach(h=>{if(!h.closest('[hidden]'))splitLines(h)});
+ document.querySelectorAll('.split:not(.rv):not(.in)').forEach(h=>{if(RV){h.classList.add('rvh');RV.observe(h)}else h.classList.add('in')});
+ document.querySelectorAll('.incl,.ai-tiles,.howto').forEach(l=>[...l.children].forEach((c,i)=>c.style.setProperty('--i',i)));document.querySelectorAll('.rv:not(.in),.list>.job:not(.in)').forEach(el=>{if(RV){el.classList.add('rv');RV.observe(el)}else el.classList.add('in')})}
 // ===== Team =====
 const TROLES=['Admin','Recruiter','Viewer'];
 const PERM={Admin:['jobs','applicants','companies','tasks','checkins','reports','members'],Recruiter:['jobs','applicants','companies','tasks','checkins','reports'],Viewer:['checkins','reports']};
