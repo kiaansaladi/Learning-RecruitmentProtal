@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gulf cyber and tech jobs</title>
-<meta name="claude:search" content="A prototype job board for cybersecurity and tech jobs in the Gulf: the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. Visitors search and filter sample listings by role, location, experience and salary, open a full page for each job with requirements, certifications and visa notes, and can sign up as a job seeker to save jobs, apply with a CV, track application status and set job alerts, and use four AI career tools: job match score, skill gap analysis, certification recommendations and a resume builder. A light design with white cards, soft sky and peach washes and a deep teal accent, like a focused Bayt or Naukri.">
+<meta name="claude:search" content="A prototype job board for cybersecurity and tech jobs in the Gulf: the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. Visitors search and filter sample listings by role, location, experience and salary, open a full page for each job with requirements, certifications and visa notes, and can sign up as a job seeker to save jobs, apply with a CV, track application status and set job alerts, and use four AI career tools: job match score, skill gap analysis, certification recommendations and a resume builder. Career guides cover certifications, visas and free resources, and a private team dashboard lets staff post jobs, review applicants, manage companies, assign tasks, do daily check-ins and read a weekly report. A light design with white cards, soft sky and peach washes and a deep teal accent, like a focused Bayt or Naukri.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -188,6 +188,62 @@ textarea:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px rgba(13
 .kw{display:flex;flex-wrap:wrap;gap:6px}.kw span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:8px;background:#f4f7fa;border:1px solid var(--line)}
 .warn{padding:12px 16px;border-radius:12px;background:#fff4e0;color:#7a4a00;font-weight:600;font-size:15px}
 @media(max-width:900px){.tool-grid{grid-template-columns:minmax(0,1fr)}}
+/* step 4: team + guides */
+.team-band{background:#0f2a3d;color:#fff;border-radius:24px;padding:clamp(12px,2vw,20px) clamp(12px,2vw,20px) 4px}
+.team-band .me-head{margin-bottom:14px}
+.team-band .me-head{background:linear-gradient(120deg,#123a52,#0d5d61);color:#fff}
+.team-band .me-head p{color:#cfe3ea}
+.team-band .subnav a{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#d7e6ec}
+.team-band .subnav a[aria-current]{background:#fff;color:#0f2a3d;border-color:#fff}
+.team-band .subnav b{background:rgba(255,255,255,.18)}
+.team-band .subnav a[aria-current] b{background:var(--priSoft)}
+.role{font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:#e8f0fe;color:#1d4ed8;white-space:nowrap}
+.role.Admin{background:var(--coralSoft);color:var(--coralInk)}.role.Recruiter{background:var(--priSoft);color:var(--pri2)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-bottom:18px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.kpi b{display:block;font-size:28px;font-weight:800;line-height:1.1}
+.kpi span{color:var(--muted);font-size:14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}
+.todo{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+.todo:first-of-type{border-top:0}
+.dot{flex:none;width:10px;height:10px;border-radius:50%;margin-top:8px;background:var(--pri)}
+.dot.d-hot{background:var(--coral)}.dot.d-warn{background:#d97706}
+.todo a{font-weight:700}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;color:var(--muted);font-weight:700;padding:10px 12px;border-bottom:1px solid var(--line)}
+.tbl td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl select{font:14px "Plus Jakarta Sans",sans-serif;min-height:40px;border-radius:10px;border:1.5px solid #cbd5e1;padding:0 8px;background:#fff;color:var(--ink)}
+details summary{cursor:pointer;color:var(--pri);font-weight:700;font-size:14px;min-height:32px}
+details pre{white-space:pre-wrap;font:13px/1.5 "Plus Jakarta Sans",sans-serif;background:#f4f7fa;padding:10px;border-radius:10px;max-height:220px;overflow:auto;margin:6px 0 0}
+.kan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.col{background:#eef3f6;border-radius:16px;padding:12px;min-height:160px}
+.col h3{font-size:15px;margin:4px 4px 10px;display:flex;justify-content:space-between}
+.task{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px;display:grid;gap:6px}
+.task .meta{margin:0;font-size:13px}
+.pri-High{color:#b42318;font-weight:700}.pri-Medium{color:#9a5b00;font-weight:700}.pri-Low{color:var(--muted);font-weight:700}
+.ck{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:#fff}
+.ck p{margin:4px 0 0;font-size:15px}
+.ck b{font-size:13px;color:var(--muted)}
+.bar{height:10px;border-radius:99px;background:#e2e8f0;overflow:hidden}.bar i{display:block;height:100%;background:var(--pri)}
+.log{font-size:14px;color:var(--muted);padding:8px 0;border-top:1px solid var(--line)}
+.creds{font-size:14px;background:#f4f7fa;border-radius:12px;padding:12px 14px;margin-bottom:16px}
+.creds code{font-weight:700;color:var(--ink)}
+.guide-nav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:18px}
+.guide{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,36px)}
+.guide h2{margin-bottom:8px}.guide h3{margin:24px 0 8px}
+.guide p,.guide li{max-width:72ch}
+.track{border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px}
+.path{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.path span{font-size:14px;font-weight:700;padding:6px 12px;border-radius:10px;background:var(--priSoft);color:var(--pri2)}
+.path i{font-style:normal;color:var(--muted)}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.res a{display:block;padding:16px;border:1px solid var(--line);border-radius:14px;text-decoration:none}
+.res a:hover{border-color:var(--pri)}
+.res a strong{display:block;color:var(--pri)}
+.res a span{color:var(--muted);font-size:14px}
+@media(min-width:761px){.taskgrid{grid-template-columns:2fr 1fr 1fr 1fr auto;align-items:end}}
+@media(max-width:760px){.kan{grid-template-columns:1fr}.tbl.stack thead{display:none}.tbl.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}.tbl.stack td{border:0;padding:4px 0}}
 @media(max-width:640px){.form-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(5,minmax(52px,1fr));overflow-x:auto}.app-top{grid-template-columns:auto minmax(0,1fr)}.app-top .st{grid-column:1/-1;justify-self:start}.alert-card{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 @media(max-width:960px){.jobs-grid,.detail{grid-template-columns:minmax(0,1fr)}.filters,.side{position:static}
@@ -265,6 +321,9 @@ textarea:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px rgba(13
 
 <section id="vTools" hidden><div class="wrap" id="toolsBody"></div></section>
 
+<section id="vTeam" hidden><div class="wrap" id="teamBody"></div></section>
+<section id="vGuides" hidden><div class="wrap" id="guidesBody"></div></section>
+
 <section id="vJob" hidden><div class="wrap" id="jobBody"></div></section>
 
 <section id="vAuth" class="wash" hidden>
@@ -290,7 +349,7 @@ textarea:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px rgba(13
  </div>
 </section>
 </main>
-<footer>TalentBridge prototype · Example listings and companies are made up for demonstration.</footer>
+<footer>TalentBridge prototype · Example listings and companies are made up for demonstration. · <a href="#guides">Career guides</a> · <a href="#team-login">Team login</a></footer>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="scrim" id="scrim" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" id="dlg"></div></div>
 
@@ -321,9 +380,17 @@ const RAW=[
 [18,'Application Security Engineer','Qafila Tech','Dubai','AE','Cybersecurity','Application security',2,9000,12500,'Remote',12,['OSWE','CSSLP'],['Secure code review','SAST and DAST','Threat modelling']]
 ];
 const VISA={AE:'Employer-sponsored UAE employment visa and Emirates ID, usually with health insurance. Senior specialists may qualify for a Golden Visa.',SA:'Employer-sponsored Saudi work visa and iqama (residence permit). Some government-sector security roles are open to Saudi nationals only.',QA:'Employer-sponsored Qatar work visa and Qatar ID (QID).',KW:'Employer-sponsored Kuwait work visa and civil ID.',BH:'Employer-sponsored Bahrain work visa issued through the LMRA.',OM:'Employer-sponsored Oman employment visa and resident card.'};
-const JOBS=RAW.map(([id,title,company,city,country,cat,role,exp,min,max,mode,ago,certs,skills])=>({id,title,company,city,country,cat,role,exp,min,max,mode,ago,certs,skills}));
-const ROLES=[...new Set(JOBS.map(j=>j.role))].sort();
-const CITIES=[...new Set(JOBS.map(j=>j.city+'|'+j.country))].sort();
+const SEED=RAW.map(([id,title,company,city,country,cat,role,exp,min,max,mode,ago,certs,skills])=>({id,title,company,city,country,cat,role,exp,min,max,mode,ago,certs,skills}));
+const K_T='tb.gulf.team.v1',K_TS='tb.gulf.teamsession.v1';
+const teamRaw=()=>{try{return JSON.parse(localStorage.getItem(K_T))||{}}catch(e){return {}}};
+const JOBS=[],ALLJOBS=[],ROLES=[],CITIES=[];
+function buildJobs(T){T=T||teamRaw();const closed=T.closed||[],now=Date.now();
+ const extra=(T.jobs||[]).map(j=>Object.assign({},j,{ago:Math.max(0,Math.floor((now-j.ts)/864e5))}));
+ ALLJOBS.length=0;ALLJOBS.push(...SEED,...extra);
+ JOBS.length=0;JOBS.push(...ALLJOBS.filter(j=>!closed.includes(j.id)));
+ ROLES.length=0;ROLES.push(...[...new Set(JOBS.map(j=>j.role))].sort());
+ CITIES.length=0;CITIES.push(...[...new Set(JOBS.map(j=>j.city+'|'+j.country))].sort());}
+buildJobs();
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -332,7 +399,7 @@ const local=(usd,co)=>{const x=usd*COUNTRY[co].r;return x<10000?Math.round(x/10)
 const money=j=>COUNTRY[j.country].c+' '+fmt(local(j.min,j.country))+'–'+fmt(local(j.max,j.country))+' / month';
 const color=j=>COLORS[[...j.company].reduce((a,ch)=>a+ch.charCodeAt(0),0)%COLORS.length];
 const initials=s=>s.split(' ').slice(0,2).map(w=>w[0]).join('');
-const ago=d=>d===1?'1 day ago':d+' days ago';
+const ago=d=>d===0?'Today':d===1?'1 day ago':d+' days ago';
 const place=j=>j.city+', '+COUNTRY[j.country].n;
 const tag=c=>`<span class="tag ${c==='Cybersecurity'?'t-cyber':'t-tech'}">${c}</span>`;
 function card(j){return `<a class="job" href="#job-${j.id}"><span class="ic" style="background:${color(j)}">${esc(initials(j.company))}</span>
@@ -357,17 +424,19 @@ async function hash(p){try{const b=await crypto.subtle.digest('SHA-256',new Text
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},3400)}
 
 // home
+function publicChrome(){
 const locOpts='<option value="">All Gulf countries</option><optgroup label="Countries">'+Object.entries(COUNTRY).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')+'</optgroup><optgroup label="Cities">'+CITIES.map(c=>{const[ci,co]=c.split('|');return `<option value="${esc(ci)}">${esc(ci)}, ${COUNTRY[co].n}</option>`}).join('')+'</optgroup>';
 $('hloc').innerHTML=locOpts;$('floc').innerHTML=locOpts;
 $('stats').innerHTML=`<span><b>${JOBS.length}</b>open roles</span><span><b>${Object.keys(COUNTRY).length}</b>Gulf countries</span><span><b>${new Set(JOBS.map(j=>j.company)).size}</b>hiring companies</span>`;
 $('cats').innerHTML=ROLES.map(r=>`<a class="cat" href="#jobs" data-role="${esc(r)}">${esc(r)}<span>${JOBS.filter(j=>j.role===r).length}</span></a>`).join('');
+$('frole').innerHTML='<option value="">All roles</option>'+ROLES.map(r=>`<option>${esc(r)}</option>`).join('');
+}
 $('cats').addEventListener('click',e=>{const a=e.target.closest('[data-role]');if(a){F.reset();$('frole').value=a.dataset.role}});
 $('latest').innerHTML=[...JOBS].sort((a,b)=>a.ago-b.ago).slice(0,5).map(card).join('');
 $('homeSearch').addEventListener('submit',e=>{e.preventDefault();F.reset();$('fq').value=$('hq').value;$('floc').value=$('hloc').value;if(location.hash==='#jobs')drawList();else location.hash='jobs'});
 
 // filters
-const F=$('filters');
-$('frole').innerHTML='<option value="">All roles</option>'+ROLES.map(r=>`<option>${esc(r)}</option>`).join('');
+const F=$('filters');publicChrome();
 const chip=(name,vals)=>vals.map(([v,l])=>`<label><input type="checkbox" name="${name}" value="${v}"><span>${l}</span></label>`).join('');
 $('fcat').innerHTML=chip('cat',[['Cybersecurity','Cybersecurity'],['Tech','Tech']]);
 $('fexp').innerHTML=chip('exp',EXP.map((e,i)=>[i,e]));
@@ -481,7 +550,7 @@ function openApply(id){
   let c=useSaved?cv:(cvDraft||null);const txt=$('cvText')?$('cvText').value.trim():'';
   if(!useSaved){if(c)c.text=txt;else if(txt)c={name:'',size:0,date:today(),text:txt}}
   if(!c){$('eApply').textContent='Add a CV file or paste your CV text.';return}
-  saveD(d=>{d.apps.unshift({id:'a'+Date.now(),jobId:id,date:today(),status:0,cv:c.name||'Pasted CV text',note:$('aNote').value.trim(),hist:[{s:'Submitted',d:today()}]});
+  saveD(d=>{d.apps.unshift({id:'a'+Date.now(),ts:Date.now(),jobId:id,date:today(),status:0,cv:c.name||'Pasted CV text',note:$('aNote').value.trim(),hist:[{s:'Submitted',d:today()}]});
    d.saved=d.saved.filter(x=>x!==id);if($('keepCv').checked||!d.profile.cv)d.profile.cv=c});
   closeDlg();toast('Application sent to '+j.company+'.');route(true);
  });
@@ -528,8 +597,8 @@ function meView(tab){
    const steps=STAGES.map((s,i)=>{const h=a.hist.find(x=>x.s===s);const cls=i===a.status?'now':h?'done':(a.status===5&&i===last+1)?'no':'';return `<li class="${cls}">${s}${h?`<small>${esc(h.d)}</small>`:''}</li>`}).join('');
    return `<div class="app"><div class="app-top"><span class="ic" style="background:${color(j)}">${esc(initials(j.company))}</span><a href="#job-${j.id}"><strong>${esc(j.title)}</strong><span class="meta">${esc(j.company)} · ${esc(place(j))} · Applied ${esc(a.date)} · CV: ${esc(a.cv)}</span></a><span class="st st-${a.status<0?0:a.status===5?5:a.status}">${lab}</span></div>
    <ol class="steps">${steps}</ol>
-   ${a.status>=0&&a.status<4?`<div class="row" style="justify-content:space-between"><button class="linkbtn" data-act="withdraw" data-app="${a.id}">Withdraw application</button><span class="row"><span class="note" style="margin:0">Demo only:</span><button class="linkbtn" data-act="advance" data-app="${a.id}">Move to next stage</button><button class="linkbtn" data-act="reject" data-app="${a.id}">Mark not selected</button></span></div>`:''}</div>`}).join('')}</div>
-   <p class="note">For now, the demo links stand in for the team. Once the team dashboard is built, your status changes when the team reviews you.</p>`
+   ${a.status>=0&&a.status<4?`<div class="row" style="justify-content:space-between"><button class="linkbtn" data-act="withdraw" data-app="${a.id}">Withdraw application</button><span class="note" style="margin:0">Updated by the TalentBridge team as they review you.</span></div>`:''}</div>`}).join('')}</div>
+   <p class="note">Your status changes when the hiring team reviews your application in the team dashboard.</p>`
    :empty('No applications yet','Find a job and press Apply now. You can track every application here.')}
  if(tab==='alerts'){
   B.innerHTML=`<div class="infobar"><p>Set filters on the Jobs page, then press <strong>Create job alert</strong>. New matches show here with a count. Email alerts arrive once the site has a backend.</p><a class="btn ghost" href="#jobs">Set up an alert</a></div>`+
@@ -576,11 +645,214 @@ $('loginForm').addEventListener('submit',async e=>{
 // router
 function nav(view){
  const u=me();
- $('nav').innerHTML=`<a class="nl" href="#home" ${view==='home'?'aria-current="page"':''}>Home</a><a class="nl" href="#jobs" ${view==='jobs'||view==='job'?'aria-current="page"':''}>Jobs</a><a class="nl" href="#tools" ${view==='tools'||view.startsWith('tool-')?'aria-current="page"':''}>AI tools</a>`+
+ $('nav').innerHTML=`<a class="nl" href="#home" ${view==='home'?'aria-current="page"':''}>Home</a><a class="nl" href="#jobs" ${view==='jobs'||view==='job'?'aria-current="page"':''}>Jobs</a><a class="nl" href="#tools" ${view==='tools'||view.startsWith('tool-')?'aria-current="page"':''}>AI tools</a><a class="nl" href="#guides" ${view==='guides'||view.startsWith('guide-')?'aria-current="page"':''}>Guides</a>${tme()?`<a class="nl" href="#team" ${view.startsWith('team')?'aria-current="page"':''}>Team</a>`:''}`+
   (u?`<a class="nl" href="#applications" ${ME.includes(view)?'aria-current="page"':''}>My account${(()=>{const d=myD(),n=d.alerts.reduce((s,a)=>s+newCount(d,a),0);return n?`<span class="new">${n}</span>`:''})()}</a><button class="btn ghost" id="out">Log out</button>`:`<a class="btn ghost hide-sm" href="#login">Log in</a><a class="btn pri" href="#signup">Sign up</a>`);
  const o=$('aiOut');if(o)o.onclick=()=>{store.del(K_S);toast('You are logged out.');location.hash='home';route()};
 }
 const ME=['applications','saved','alerts','profile'];
+// ===== Team =====
+const TROLES=['Admin','Recruiter','Viewer'];
+const PERM={Admin:['jobs','applicants','companies','tasks','checkins','reports','members'],Recruiter:['jobs','applicants','companies','tasks','checkins','reports'],Viewer:['checkins','reports']};
+const DEMO_PW='team12345';
+function T(){const t=store.get(K_T)||{};
+ if(!t.members){t.members=[{id:'m1',name:'Sara Haddad',email:'sara@talentbridge.example',role:'Admin',active:true},{id:'m2',name:'Omar Nasser',email:'omar@talentbridge.example',role:'Recruiter',active:true},{id:'m3',name:'Priya Raman',email:'priya@talentbridge.example',role:'Recruiter',active:true},{id:'m4',name:'Leo Fernandes',email:'leo@talentbridge.example',role:'Viewer',active:true}];
+  const d0=Date.now();t.tasks=[{id:'t1',title:'Call Nimbus Gulf about the cloud security shortlist',who:'m2',due:isoDay(0),prio:'High',status:'To do',ts:d0},{id:'t2',title:'Check visa notes on all Saudi listings',who:'m3',due:isoDay(1),prio:'Medium',status:'Doing',ts:d0},{id:'t3',title:'Write the weekly report for the founders',who:'m1',due:isoDay(-1),prio:'Medium',status:'To do',ts:d0}];
+  t.companies=[];t.checkins=[];t.audit=[];t.jobs=[];t.closed=[];t.events=[];store.set(K_T,t)}
+ return t}
+function saveT(fn){const t=T();fn(t);store.set(K_T,t);buildJobs(t)}
+function isoDay(off){const d=new Date();d.setDate(d.getDate()+off);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const tme=()=>{const id=store.get(K_TS);return T().members.find(m=>m.id===id&&m.active)||null};
+const can=a=>{const m=tme();return !!m&&PERM[m.role].includes(a)};
+const mname=id=>(T().members.find(m=>m.id===id)||{name:'Unassigned'}).name;
+function logEv(type,text){saveT(t=>{t.events.unshift({ts:Date.now(),type,text,by:(tme()||{}).name||'System'});t.events=t.events.slice(0,500)})}
+function allApps(){const a=allD(),U=users(),out=[];for(const email in a)for(const ap of (a[email].apps||[])){const u=U.find(x=>x.email===email)||{name:email};out.push(Object.assign({},ap,{email,cand:u.name,profile:a[email].profile||{},ts:ap.ts||Date.parse(ap.date)||Date.now()}))}return out.sort((x,y)=>y.ts-x.ts)}
+function setAppStatus(email,appId,st){const a=allD(),ap=((a[email]||{}).apps||[]).find(x=>x.id===appId);if(!ap)return;
+ const lab=st===5?'Not selected':STAGES[st];ap.status=st;ap.hist=ap.hist.filter(h=>{const i=STAGES.indexOf(h.s);return i>=0&&(st===5||i<=st)});if(!ap.hist.some(h=>h.s===lab))ap.hist.push({s:lab,d:today()});
+ store.set(K_D,a);const j=ALLJOBS.find(x=>x.id===ap.jobId);logEv('status',`${lab}: ${(users().find(u=>u.email===email)||{}).name||email} for ${j?j.title:'a job'}`)}
+const TV2=['team','team-jobs','team-applicants','team-companies','team-tasks','team-checkins','team-reports','team-members'];
+const TLAB={team:'Today','team-jobs':'Jobs','team-applicants':'Applicants','team-companies':'Companies','team-tasks':'Tasks','team-checkins':'Check-ins','team-reports':'Weekly report','team-members':'Team and roles'};
+const TNEED={'team-jobs':'jobs','team-applicants':'applicants','team-companies':'companies','team-tasks':'tasks','team-checkins':'checkins','team-reports':'reports','team-members':'members'};
+function teamLogin(){return `<div class="auth" style="max-width:520px;margin:0 auto"><div class="card"><h2>Team login</h2><p class="sub">For the TalentBridge team that runs the site.</p>
+ <div class="creds">Demo team accounts, password <code>${DEMO_PW}</code>:<br>${T().members.filter(m=>m.active).map(m=>`<code>${esc(m.email)}</code> · ${m.role}`).join('<br>')}</div>
+ <form id="tLogin" novalidate><div class="f"><label for="tE">Work email</label><input id="tE" type="email" autocomplete="username"></div><div class="f"><label for="tP">Password</label><input id="tP" type="password" autocomplete="current-password"></div><div class="err" id="tErr2"></div><button class="btn pri wide">Log in to team dashboard</button></form></div></div>`}
+function teamShell(view,inner){const m=tme(),apps=allApps(),newA=apps.filter(a=>a.status===0).length,my=T().tasks.filter(t=>t.who===m.id&&t.status!=='Done').length;
+ const cnt={'team-applicants':newA,'team-tasks':my};
+ return `<div class="team-band">
+ <div class="me-head"><div><h2>Team dashboard</h2><p>${esc(m.name)} · <span class="role ${m.role}">${m.role}</span></p></div><button class="btn ghost" id="tOut">Log out of team</button></div>
+ <nav class="subnav" aria-label="Team">${TV2.filter(v=>v==='team'||can(TNEED[v])).map(v=>`<a href="#${v}" ${v===view?'aria-current="page"':''}>${TLAB[v]}${cnt[v]?`<b>${cnt[v]}</b>`:''}</a>`).join('')}</nav></div>
+ <div style="margin-top:20px">${inner}</div>`}
+function vToday(){const m=tme(),t=T(),apps=allApps(),td=isoDay(0);
+ const mine=t.tasks.filter(x=>x.who===m.id&&x.status!=='Done'),over=mine.filter(x=>x.due<td),due=mine.filter(x=>x.due===td);
+ const ck=t.checkins.find(c=>c.who===m.id&&c.day===td);
+ const newA=can('applicants')?apps.filter(a=>a.status===0):[];
+ const stale=can('jobs')?JOBS.filter(j=>j.ago>=7&&!apps.some(a=>a.jobId===j.id)):[];
+ const items=[];
+ if(!ck)items.push(['warn',`<a href="#team-checkins">Do your daily check-in</a>`,'Takes a minute: yesterday, today and anything blocking you.']);
+ over.forEach(x=>items.push(['hot',`Overdue task: ${esc(x.title)}`,`Was due ${esc(x.due)} · <a href="#team-tasks">Open tasks</a>`]));
+ due.forEach(x=>items.push(['warn',`Due today: ${esc(x.title)}`,`${x.prio} priority · <a href="#team-tasks">Open tasks</a>`]));
+ if(newA.length)items.push(['hot',`<a href="#team-applicants">${newA.length} new application${newA.length>1?'s':''} to review</a>`,newA.slice(0,3).map(a=>esc(a.cand)+' for '+esc((ALLJOBS.find(j=>j.id===a.jobId)||{}).title||'')).join(' · ')]);
+ if(stale.length)items.push(['',`${stale.length} job${stale.length>1?'s':''} open 7+ days with no applicants`,stale.slice(0,3).map(j=>esc(j.title)).join(' · ')+' · <a href="#team-jobs">Review jobs</a>']);
+ const wk=Date.now()-7*864e5;
+ return `<div class="kpis"><div class="kpi"><b>${JOBS.length}</b><span>Open jobs</span></div><div class="kpi"><b>${apps.length}</b><span>Applications</span></div><div class="kpi"><b>${apps.filter(a=>a.ts>wk).length}</b><span>New this week</span></div><div class="kpi"><b>${t.tasks.filter(x=>x.status!=='Done').length}</b><span>Open team tasks</span></div></div>
+ <div class="two"><div class="box"><h3>What needs me today</h3>${items.length?items.map(([c,h,p])=>`<div class="todo"><span class="dot ${c?'d-'+c:''}"></span><div><div style="font-weight:700">${h}</div><div class="meta" style="margin:2px 0 0">${p}</div></div></div>`).join(''):'<p class="meta">You are all caught up. Nice.</p>'}</div>
+ <div class="box"><h3>Recent activity</h3>${t.events.slice(0,8).map(e=>`<div class="log"><b style="color:var(--ink)">${esc(e.by)}</b> · ${esc(e.text)} · ${new Date(e.ts).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`).join('')||'<p class="meta">No activity yet.</p>'}</div></div>`}
+function vJobs(){const t=T(),apps=allApps(),comps=companyList();
+ return `<div class="two"><form class="box" id="jobForm" novalidate><h3>Post a job</h3>
+  <div class="form-grid"><div class="f full"><label for="jT">Job title</label><input id="jT" placeholder="e.g. Threat Intelligence Analyst"></div>
+  <div class="f"><label for="jC">Company</label><select id="jC">${comps.map(c=>`<option>${esc(c.name)}</option>`).join('')}</select></div>
+  <div class="f"><label for="jCat">Field</label><select id="jCat"><option>Cybersecurity</option><option>Tech</option></select></div>
+  <div class="f"><label for="jCity">City</label><input id="jCity" placeholder="e.g. Dubai"></div>
+  <div class="f"><label for="jCo">Country</label><select id="jCo">${Object.entries(COUNTRY).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select></div>
+  <div class="f"><label for="jRole">Role area</label><input id="jRole" list="roleList" placeholder="e.g. Security operations"><datalist id="roleList">${ROLES.map(r=>`<option value="${esc(r)}">`).join('')}</datalist></div>
+  <div class="f"><label for="jExp">Experience</label><select id="jExp">${EXP.map((e,i)=>`<option value="${i}">${e}</option>`).join('')}</select></div>
+  <div class="f"><label for="jMin">Salary from (USD a month)</label><input id="jMin" type="number" min="0" placeholder="5000"></div>
+  <div class="f"><label for="jMax">Salary to (USD a month)</label><input id="jMax" type="number" min="0" placeholder="7000"></div>
+  <div class="f"><label for="jMode">Work type</label><select id="jMode"><option>On-site</option><option>Hybrid</option><option>Remote</option></select></div>
+  <div class="f full"><label for="jSk">Key skills, comma separated</label><input id="jSk" placeholder="e.g. Splunk, threat hunting, MITRE ATT&CK"></div>
+  <div class="f full"><label for="jCe">Helpful certifications, comma separated</label><input id="jCe" placeholder="e.g. GIAC GCTI, CompTIA CySA+"></div></div>
+  <div class="err" id="jErr"></div><button class="btn pri">Publish job</button></form>
+ <div class="box"><h3>All jobs (${ALLJOBS.length})</h3><table class="tbl stack"><thead><tr><th>Job</th><th>Applicants</th><th>Status</th><th></th></tr></thead><tbody>
+  ${[...ALLJOBS].sort((a,b)=>a.ago-b.ago).map(j=>{const cl=(t.closed||[]).includes(j.id);return `<tr><td><a href="#job-${j.id}"><strong>${esc(j.title)}</strong></a><div class="meta" style="margin:0">${esc(j.company)} · ${esc(place(j))}</div></td><td>${apps.filter(a=>a.jobId===j.id).length}</td><td>${cl?'<span class="st st-0">Closed</span>':'<span class="st st-4">Open</span>'}</td><td><button class="linkbtn" data-team="toggleJob" data-id="${j.id}">${cl?'Reopen':'Close'}</button></td></tr>`}).join('')}</tbody></table></div></div>`}
+function companyList(){const t=T(),m=new Map();ALLJOBS.forEach(j=>{if(!m.has(j.company))m.set(j.company,{name:j.company,city:j.city,country:j.country,contact:'',notes:'',seed:true})});(t.companies||[]).forEach(c=>m.set(c.name,Object.assign(m.get(c.name)||{},c)));return [...m.values()].sort((a,b)=>a.name.localeCompare(b.name))}
+function vCompanies(){const apps=allApps();
+ return `<div class="two"><form class="box" id="coForm" novalidate><h3>Add or update a company</h3>
+  <div class="f"><label for="coN">Company name</label><input id="coN" list="coList"><datalist id="coList">${companyList().map(c=>`<option value="${esc(c.name)}">`).join('')}</datalist></div>
+  <div class="form-grid"><div class="f"><label for="coCity">City</label><input id="coCity"></div><div class="f"><label for="coCo">Country</label><select id="coCo">${Object.entries(COUNTRY).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')}</select></div></div>
+  <div class="f"><label for="coC">Hiring contact email</label><input id="coC" type="email" placeholder="name@company.example"></div>
+  <div class="f"><label for="coNo">Notes</label><textarea id="coNo" rows="3" placeholder="Fee terms, preferred profiles, how they like to receive CVs"></textarea></div>
+  <div class="err" id="coErr"></div><button class="btn pri">Save company</button></form>
+ <div class="box"><h3>Companies</h3><table class="tbl stack"><thead><tr><th>Company</th><th>Open jobs</th><th>Applicants</th></tr></thead><tbody>${companyList().map(c=>{const js=ALLJOBS.filter(j=>j.company===c.name);return `<tr><td><strong>${esc(c.name)}</strong><div class="meta" style="margin:0">${esc(c.city||'')}${c.country?', '+esc(COUNTRY[c.country].n):''}${c.contact?' · '+esc(c.contact):''}</div>${c.notes?`<div class="meta" style="margin:0">${esc(c.notes)}</div>`:''}</td><td>${js.filter(j=>JOBS.includes(j)).length}</td><td>${apps.filter(a=>js.some(j=>j.id===a.jobId)).length}</td></tr>`}).join('')}</tbody></table></div></div>`}
+let apFilter={job:'',st:''};
+function vApplicants(){const apps=allApps().filter(a=>(!apFilter.job||a.jobId===+apFilter.job)&&(apFilter.st===''||String(a.status)===apFilter.st)),edit=can('applicants');
+ const opts=[...STAGES.map((s,i)=>[i,s]),[5,'Not selected']];
+ return `<div class="box"><div class="row" style="justify-content:space-between;margin-bottom:10px"><h3 style="margin:0">Applicants (${apps.length})</h3>
+ <div class="row"><select id="apJob" aria-label="Filter by job" class="sort" style="min-height:44px;border-radius:12px;border:1.5px solid #cbd5e1;padding:0 10px;font:15px 'Plus Jakarta Sans'"><option value="">All jobs</option>${ALLJOBS.map(j=>`<option value="${j.id}" ${String(j.id)===apFilter.job?'selected':''}>${esc(j.title)}</option>`).join('')}</select>
+ <select id="apSt" aria-label="Filter by status" style="min-height:44px;border-radius:12px;border:1.5px solid #cbd5e1;padding:0 10px;font:15px 'Plus Jakarta Sans'"><option value="">All statuses</option>${opts.map(([i,s])=>`<option value="${i}" ${String(i)===apFilter.st?'selected':''}>${s}</option>`).join('')}<option value="-1" ${apFilter.st==='-1'?'selected':''}>Withdrawn</option></select></div></div>
+ ${apps.length?`<table class="tbl stack"><thead><tr><th>Candidate</th><th>Job</th><th>Applied</th><th>Status</th></tr></thead><tbody>${apps.map(a=>{const j=ALLJOBS.find(x=>x.id===a.jobId)||{title:'Removed job',company:''},p=a.profile,cv=p.cv&&p.cv.text;
+  return `<tr><td><strong>${esc(a.cand)}</strong><div class="meta" style="margin:0">${esc(a.email)}${p.headline?' · '+esc(p.headline):''}${p.location?' · '+esc(p.location):''}</div>
+   ${a.note?`<div class="meta" style="margin:4px 0 0">Note: ${esc(a.note)}</div>`:''}<details><summary>CV: ${esc(a.cv)}</summary><pre>${esc(cv||'No CV text. The candidate uploaded a file only.')}</pre></details></td>
+   <td><a href="#job-${j.id}">${esc(j.title)}</a><div class="meta" style="margin:0">${esc(j.company)}</div></td><td>${esc(a.date)}</td>
+   <td>${a.status===-1?'<span class="st st-0">Withdrawn</span>':edit?`<select data-team="status" data-email="${esc(a.email)}" data-app="${esc(a.id)}" aria-label="Status for ${esc(a.cand)}">${opts.map(([i,s])=>`<option value="${i}" ${a.status===i?'selected':''}>${s}</option>`).join('')}</select>`:`<span class="st st-${a.status}">${a.status===5?'Not selected':STAGES[a.status]}</span>`}</td></tr>`}).join('')}</tbody></table>`
+ :'<div class="empty"><h3>No applications yet</h3><p>Sign up as a job seeker on the public site and apply to a job. It will show up here.</p></div>'}</div>`}
+function vTasks(){const t=T(),mem=t.members.filter(m=>m.active),edit=can('tasks');
+ const col=st=>`<div class="col"><h3>${st}<span>${t.tasks.filter(x=>x.status===st).length}</span></h3>${t.tasks.filter(x=>x.status===st).sort((a,b)=>a.due.localeCompare(b.due)).map(x=>`<div class="task"><strong>${esc(x.title)}</strong><p class="meta">${esc(mname(x.who))} · due ${esc(x.due)}${x.due<isoDay(0)&&st!=='Done'?' <b style="color:#b42318">overdue</b>':''} · <span class="pri-${x.prio}">${x.prio}</span></p>
+  ${edit?`<div class="row">${['To do','Doing','Done'].filter(s=>s!==st).map(s=>`<button class="linkbtn" data-team="taskMove" data-id="${x.id}" data-to="${s}">Move to ${s}</button>`).join('')}<button class="linkbtn" data-team="taskDel" data-id="${x.id}" style="color:#b42318">Delete</button></div>`:''}</div>`).join('')}</div>`;
+ return `${edit?`<form class="box" id="taskForm" novalidate style="margin-bottom:16px"><h3>Assign a task</h3><div class="form-grid taskgrid">
+  <div class="f"><label for="tkT">Task</label><input id="tkT" placeholder="e.g. Shortlist 5 SOC candidates for Falcon Shield"></div>
+  <div class="f"><label for="tkW">Assign to</label><select id="tkW">${mem.map(m=>`<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select></div>
+  <div class="f"><label for="tkD">Due</label><input id="tkD" type="date" value="${isoDay(1)}"></div>
+  <div class="f"><label for="tkP">Priority</label><select id="tkP"><option>High</option><option selected>Medium</option><option>Low</option></select></div>
+  <div class="f"><button class="btn pri">Add task</button></div></div><div class="err" id="tkErr"></div></form>`:''}
+ <div class="kan">${['To do','Doing','Done'].map(col).join('')}</div>`}
+function vCheckins(){const t=T(),m=tme(),td=isoDay(0),mine=t.checkins.find(c=>c.who===m.id&&c.day===td),todays=t.checkins.filter(c=>c.day===td);
+ const missing=t.members.filter(x=>x.active&&!todays.some(c=>c.who===x.id));
+ return `<div class="two"><form class="box" id="ckForm" novalidate><h3>${mine?'Update':'Your'} check-in for today</h3>
+  <div class="f"><label for="ckY">What did you get done yesterday?</label><textarea id="ckY" rows="3">${esc(mine?mine.y:'')}</textarea></div>
+  <div class="f"><label for="ckT">What will you do today?</label><textarea id="ckT" rows="3">${esc(mine?mine.t:'')}</textarea></div>
+  <div class="f"><label for="ckB">Anything blocking you?</label><textarea id="ckB" rows="2" placeholder="Leave empty if nothing">${esc(mine?mine.b:'')}</textarea></div>
+  <div class="err" id="ckErr"></div><button class="btn pri">${mine?'Update check-in':'Submit check-in'}</button></form>
+ <div class="box"><h3>Today's check-ins (${todays.length} of ${t.members.filter(x=>x.active).length})</h3>
+  ${todays.map(c=>`<div class="ck"><strong>${esc(mname(c.who))}</strong> <span class="meta" style="display:inline">${esc(c.time)}</span><p><b>Yesterday</b><br>${esc(c.y)}</p><p><b>Today</b><br>${esc(c.t)}</p>${c.b?`<p style="color:#b42318"><b style="color:#b42318">Blocked</b><br>${esc(c.b)}</p>`:''}</div>`).join('')||'<p class="meta">Nobody has checked in yet today.</p>'}
+  ${missing.length?`<p class="note">Still to check in: ${missing.map(x=>esc(x.name)).join(', ')}</p>`:''}</div></div>`}
+function weekly(){const t=T(),wk=Date.now()-7*864e5,apps=allApps(),na=apps.filter(a=>a.ts>wk),ev=t.events.filter(e=>e.ts>wk);
+ const posted=(t.jobs||[]).filter(j=>j.ts>wk),done=t.tasks.filter(x=>x.status==='Done'&&(x.doneTs||0)>wk),cks=t.checkins.filter(c=>Date.parse(c.day)>wk-864e5);
+ const by={};na.forEach(a=>{const j=ALLJOBS.find(x=>x.id===a.jobId);const k=j?j.title:'Removed job';by[k]=(by[k]||0)+1});
+ const top=Object.entries(by).sort((a,b)=>b[1]-a[1]).slice(0,6),mx=Math.max(1,...top.map(x=>x[1]));
+ const stc=[...STAGES,'Not selected'].map((s,i)=>[s,apps.filter(a=>a.status===(i===5?5:i)).length]);
+ return {na,posted,done,cks,ev,top,mx,stc,blocked:t.checkins.filter(c=>c.b&&Date.parse(c.day)>wk-864e5)}}
+function vReports(){const r=weekly(),from=new Date(Date.now()-6*864e5).toLocaleDateString('en-GB',{day:'numeric',month:'short'}),to=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+ const text=`TalentBridge weekly report, ${from} to ${to}\n\nNew applications: ${r.na.length}\nJobs posted: ${r.posted.length}\nOpen jobs: ${JOBS.length}\nTasks completed: ${r.done.length}\nCheck-ins: ${r.cks.length}\nStatus changes: ${r.ev.filter(e=>e.type==='status').length}\n\nApplications by job:\n${r.top.map(([k,v])=>'- '+k+': '+v).join('\n')||'- none'}\n\nPipeline now:\n${r.stc.map(([s,n])=>'- '+s+': '+n).join('\n')}\n\nBlockers raised:\n${r.blocked.map(c=>'- '+mname(c.who)+': '+c.b).join('\n')||'- none'}`;
+ return `<div class="row" style="justify-content:space-between;margin-bottom:14px"><h2 style="font-size:24px">Week of ${from} to ${to}</h2><button class="btn ghost" id="copyRep">Copy report</button></div>
+ <div class="kpis"><div class="kpi"><b>${r.na.length}</b><span>New applications</span></div><div class="kpi"><b>${r.posted.length}</b><span>Jobs posted</span></div><div class="kpi"><b>${r.done.length}</b><span>Tasks completed</span></div><div class="kpi"><b>${r.cks.length}</b><span>Check-ins</span></div></div>
+ <div class="two"><div class="box"><h3>Applications by job, this week</h3>${r.top.map(([k,v])=>`<div style="margin:10px 0"><div class="row" style="justify-content:space-between"><span>${esc(k)}</span><b>${v}</b></div><div class="bar"><i style="width:${v/r.mx*100}%"></i></div></div>`).join('')||'<p class="meta">No applications this week yet.</p>'}</div>
+ <div class="box"><h3>Pipeline now</h3>${r.stc.map(([s,n])=>`<div class="row" style="justify-content:space-between;padding:8px 0;border-top:1px solid var(--line)"><span>${s}</span><b>${n}</b></div>`).join('')}
+ <h3 style="margin-top:18px">Blockers raised</h3>${r.blocked.map(c=>`<p class="meta">${esc(mname(c.who))}: ${esc(c.b)}</p>`).join('')||'<p class="meta">None this week.</p>'}</div></div>
+ <textarea id="repText" hidden>${esc(text)}</textarea>`}
+function vMembers(){const t=T(),me_=tme(),admins=t.members.filter(m=>m.active&&m.role==='Admin').length;
+ return `<div class="two"><div class="box"><h3>Team members</h3><table class="tbl stack"><thead><tr><th>Member</th><th>Role</th><th></th></tr></thead><tbody>${t.members.map(m=>{const self=m.id===me_.id,lastAdmin=m.role==='Admin'&&admins<=1;
+  return `<tr><td><strong>${esc(m.name)}</strong>${self?' <span class="meta" style="display:inline">(you)</span>':''}<div class="meta" style="margin:0">${esc(m.email)}${m.active?'':' · deactivated'}</div></td>
+  <td>${self||!m.active?`<span class="role ${m.role}">${m.role}</span>`:`<select data-team="role" data-id="${m.id}" aria-label="Role for ${esc(m.name)}">${TROLES.map(r=>`<option ${r===m.role?'selected':''} ${lastAdmin&&r!=='Admin'?'disabled':''}>${r}</option>`).join('')}</select>`}</td>
+  <td>${self?'<span class="meta">You cannot change your own role</span>':m.active?(lastAdmin?'<span class="meta">Last admin</span>':`<button class="linkbtn" data-team="deact" data-id="${m.id}" style="color:#b42318">Deactivate</button>`):`<button class="linkbtn" data-team="react" data-id="${m.id}">Reactivate</button>`}</td></tr>`}).join('')}</tbody></table>
+  <h3 style="margin-top:20px">Safety rules</h3><ul class="meta" style="display:block;padding-left:18px"><li>Only admins can change roles or add people.</li><li>Nobody can change their own role.</li><li>The last active admin cannot be demoted or deactivated.</li><li>Every role change needs a confirmation and is written to the audit log.</li></ul></div>
+ <div style="display:grid;gap:16px"><form class="box" id="memForm" novalidate><h3>Add a team member</h3><div class="f"><label for="mN">Name</label><input id="mN"></div><div class="f"><label for="mE">Work email</label><input id="mE" type="email" placeholder="name@talentbridge.example"></div>
+  <div class="f"><label for="mR">Role</label><select id="mR">${TROLES.map(r=>`<option ${r==='Viewer'?'selected':''}>${r}</option>`).join('')}</select></div><p class="note" style="margin:0 0 12px">New members log in with the demo password <code>${DEMO_PW}</code>.</p><div class="err" id="mErr"></div><button class="btn pri">Add member</button></form>
+  <div class="box"><h3>Audit log</h3>${(t.audit||[]).map(a=>`<div class="log">${esc(a.text)} · ${new Date(a.ts).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`).join('')||'<p class="meta">No role changes yet.</p>'}</div></div></div>`}
+function confirmDlg(title,body,ok,onOk){$('dlg').innerHTML=`<h2 id="dlgT">${esc(title)}</h2><p class="sub">${esc(body)}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="cNo">Cancel</button><button class="btn pri" id="cYes">${esc(ok)}</button></div>`;$('scrim').hidden=false;$('cNo').onclick=()=>{closeDlg();route(true)};$('cYes').onclick=()=>{closeDlg();onOk()};setTimeout(()=>$('cYes').focus(),30)}
+function teamView(view){
+ const B=$('teamBody');
+ if(view==='team-login'||!tme()){B.innerHTML=teamLogin();$('tLogin').addEventListener('submit',async e=>{e.preventDefault();const em=$('tE').value.trim().toLowerCase(),pw=$('tP').value,m=T().members.find(x=>x.email===em&&x.active);
+  if(!m||pw!==DEMO_PW){$('tErr2').textContent='Email or password is not right, or the account is deactivated.';return}store.set(K_TS,m.id);logEv('login',m.name+' logged in');toast('Welcome, '+m.name.split(' ')[0]+'.');location.hash='team'});return}
+ if(view==='team-login')view='team';
+ if(TNEED[view]&&!can(TNEED[view])){B.innerHTML=teamShell('team','<div class="empty"><h3>Your role cannot open this page</h3><p>Ask an admin if you need access.</p></div>');wireTeam();return}
+ const fn={team:vToday,'team-jobs':vJobs,'team-applicants':vApplicants,'team-companies':vCompanies,'team-tasks':vTasks,'team-checkins':vCheckins,'team-reports':vReports,'team-members':vMembers}[view];
+ B.innerHTML=teamShell(view,fn());wireTeam();
+}
+function wireTeam(){
+ const o=$('tOut');if(o)o.onclick=()=>{store.del(K_TS);toast('Logged out of the team dashboard.');location.hash='home'};
+ const jf=$('jobForm');if(jf)jf.addEventListener('submit',e=>{e.preventDefault();const v=id=>$(id).value.trim(),min=+v('jMin'),max=+v('jMax');
+  const err=!v('jT')?'Enter a job title.':!v('jCity')?'Enter a city.':!v('jRole')?'Enter a role area.':!(min>0&&max>=min)?'Enter a salary range in USD a month, with "to" at least "from".':!v('jSk')?'Add at least one key skill.':'';
+  if(err){$('jErr').textContent=err;return}
+  const split=x=>x.split(',').map(s=>s.trim()).filter(Boolean);
+  const job={id:Math.max(...ALLJOBS.map(j=>j.id))+1,title:v('jT'),company:v('jC'),city:v('jCity'),country:v('jCo'),cat:v('jCat'),role:v('jRole'),exp:+v('jExp'),min,max,mode:v('jMode'),ts:Date.now(),certs:split(v('jCe')),skills:split(v('jSk'))};
+  saveT(t=>{t.jobs.push(job)});logEv('job','Posted '+job.title+' at '+job.company);publicChrome();toast('Job published. It is live on the public site.');route(true)});
+ const cf=$('coForm');if(cf){$('coN').addEventListener('change',()=>{const c=companyList().find(x=>x.name===$('coN').value.trim());if(c){$('coCity').value=c.city||'';if(c.country)$('coCo').value=c.country;$('coC').value=c.contact||'';$('coNo').value=c.notes||''}});
+  cf.addEventListener('submit',e=>{e.preventDefault();const n=$('coN').value.trim(),c=$('coC').value.trim();if(!n){$('coErr').textContent='Enter a company name.';return}if(c&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)){$('coErr').textContent='Enter a valid email or leave it empty.';return}
+  saveT(t=>{t.companies=(t.companies||[]).filter(x=>x.name!==n);t.companies.push({name:n,city:$('coCity').value.trim(),country:$('coCo').value,contact:c,notes:$('coNo').value.trim()})});logEv('company','Saved company '+n);toast('Company saved.');route(true)})}
+ const aj=$('apJob');if(aj){aj.onchange=()=>{apFilter.job=aj.value;route(true)};$('apSt').onchange=()=>{apFilter.st=$('apSt').value;route(true)}}
+ const tf=$('taskForm');if(tf)tf.addEventListener('submit',e=>{e.preventDefault();const ti=$('tkT').value.trim();if(!ti){$('tkErr').textContent='Describe the task.';return}
+  const task={id:'t'+Date.now(),title:ti,who:$('tkW').value,due:$('tkD').value||isoDay(1),prio:$('tkP').value,status:'To do',ts:Date.now()};saveT(t=>{t.tasks.push(task)});logEv('task','Assigned "'+ti+'" to '+mname(task.who));toast('Task assigned.');route(true)});
+ const kf=$('ckForm');if(kf)kf.addEventListener('submit',e=>{e.preventDefault();const y=$('ckY').value.trim(),tt=$('ckT').value.trim();if(!y||!tt){$('ckErr').textContent='Fill in yesterday and today.';return}
+  const m=tme(),td=isoDay(0);saveT(t=>{t.checkins=t.checkins.filter(c=>!(c.who===m.id&&c.day===td));t.checkins.unshift({who:m.id,day:td,y,t:tt,b:$('ckB').value.trim(),time:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})})});logEv('checkin',m.name+' checked in');toast('Check-in saved.');route(true)});
+ const cr=$('copyRep');if(cr)cr.onclick=async()=>{try{await navigator.clipboard.writeText($('repText').value);toast('Report copied.')}catch(e){toast('Copy did not work here.')}};
+ const mf=$('memForm');if(mf)mf.addEventListener('submit',e=>{e.preventDefault();const n=$('mN').value.trim(),em=$('mE').value.trim().toLowerCase(),r=$('mR').value;
+  if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$('mErr').textContent='Enter a name and a valid email.';return}if(T().members.some(m=>m.email===em)){$('mErr').textContent='That email is already on the team.';return}
+  const go=()=>{saveT(t=>{t.members.push({id:'m'+Date.now(),name:n,email:em,role:r,active:true});t.audit.unshift({ts:Date.now(),text:`${tme().name} added ${n} as ${r}`})});toast(n+' added.');route(true)};
+  r==='Admin'?confirmDlg('Add '+n+' as an admin?','Admins can change roles, add people and see everything.','Add admin',go):go()});
+}
+document.addEventListener('change',e=>{const el=e.target.closest('[data-team]');if(!el)return;
+ if(el.dataset.team==='status'){if(!can('applicants'))return;setAppStatus(el.dataset.email,el.dataset.app,+el.value);toast('Status updated. The candidate sees it in their account.');route(true)}
+ if(el.dataset.team==='role'){const t=T(),me_=tme(),m=t.members.find(x=>x.id===el.dataset.id),r=el.value;
+  if(!can('members')||!m||m.id===me_.id){toast('Only admins can change other people\'s roles.');route(true);return}
+  if(m.role==='Admin'&&r!=='Admin'&&t.members.filter(x=>x.active&&x.role==='Admin').length<=1){toast('There must always be at least one admin.');route(true);return}
+  confirmDlg(`Change ${m.name} from ${m.role} to ${r}?`,r==='Admin'?'Admins can change roles, add people and see everything.':`${m.name} will only be able to do what a ${r} can.`,'Change role',()=>{saveT(tt=>{const x=tt.members.find(y=>y.id===m.id);const old=x.role;x.role=r;tt.audit.unshift({ts:Date.now(),text:`${me_.name} changed ${m.name} from ${old} to ${r}`})});toast('Role changed.');route(true)})}
+});
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-team]');if(!b)return;const id=b.dataset.id;
+ if(b.dataset.team==='toggleJob'&&can('jobs')){let now;saveT(t=>{const n=+id;now=!t.closed.includes(n);t.closed=now?[...t.closed,n]:t.closed.filter(x=>x!==n)});const j=ALLJOBS.find(x=>x.id===+id);logEv('job',(now?'Closed ':'Reopened ')+j.title);publicChrome();toast(now?'Job closed. It is hidden from the public site.':'Job reopened.');route(true)}
+ if(b.dataset.team==='taskMove'&&can('tasks')){saveT(t=>{const x=t.tasks.find(y=>y.id===id);x.status=b.dataset.to;if(b.dataset.to==='Done')x.doneTs=Date.now()});logEv('task','Moved a task to '+b.dataset.to);route(true)}
+ if(b.dataset.team==='taskDel'&&can('tasks')){saveT(t=>{t.tasks=t.tasks.filter(y=>y.id!==id)});toast('Task deleted.');route(true)}
+ if((b.dataset.team==='deact'||b.dataset.team==='react')&&can('members')){const t=T(),m=t.members.find(x=>x.id===id),me_=tme(),on=b.dataset.team==='react';
+  if(!on&&(m.id===me_.id||(m.role==='Admin'&&t.members.filter(x=>x.active&&x.role==='Admin').length<=1))){toast('You cannot deactivate yourself or the last admin.');return}
+  confirmDlg((on?'Reactivate ':'Deactivate ')+m.name+'?',on?'They will be able to log in again.':'They will be logged out and unable to log in.',on?'Reactivate':'Deactivate',()=>{saveT(tt=>{tt.members.find(y=>y.id===id).active=on;tt.audit.unshift({ts:Date.now(),text:`${me_.name} ${on?'reactivated':'deactivated'} ${m.name}`})});route(true)})}
+});
+// ===== Guides =====
+const GUIDES={
+ 'guide-certs':['Certifications','Which certifications Gulf employers ask for, by career track.'],
+ 'guide-visas':['Visas','How work visas work in each Gulf country, in plain words.'],
+ 'guide-resources':['Free resources','Where to learn and practise, mostly free.']};
+function guideNav(k){return `<nav class="guide-nav">${Object.entries(GUIDES).map(([h,[n]])=>`<a class="btn ${h===k?'pri':'ghost'}" href="#${h}">${n}</a>`).join('')}<a class="btn ghost" href="#tools">AI tools</a></nav>`}
+const TRACKS=[['Security operations (SOC)','CompTIA Security+','CompTIA CySA+','GIAC GCIH','Splunk Core Certified User, Microsoft SC-200 if the team uses Sentinel'],
+ ['Cloud security','AWS or Azure fundamentals','AWS Security Specialty or Microsoft AZ-500','ISC2 CCSP','Banks and government clouds in the UAE and Saudi Arabia often ask for both AWS and Azure'],
+ ['Governance, risk and compliance','ISO 27001 Foundation','ISO 27001 Lead Implementer or Lead Auditor','ISACA CISA or CISM','Know the local frameworks: NESA/UAE IA, SAMA, NCA ECC, Qatar NIA'],
+ ['Offensive security','eJPT or CompTIA PenTest+','OSCP','OSEP or OSWE','A public write-up portfolio and CTF rankings count as much as the cert'],
+ ['OT and industrial security','CompTIA Security+','GIAC GICSP','ISA/IEC 62443 certificates','Big demand in oil, gas and utilities in Saudi Arabia, the UAE and Qatar'],
+ ['Networking','CCNA','CCNP Enterprise or Fortinet NSE 4','CCIE or NSE 7','Fortinet and Palo Alto are very common across Gulf enterprises']];
+const VISAG=[['UAE','Your employer sponsors a work permit and residence visa, and you get an Emirates ID. Freezone companies handle this through the freezone authority. Skilled professionals in demand fields may qualify for a long-term Golden Visa.'],
+ ['Saudi Arabia','Your employer sponsors a work visa, then you get an iqama (residence permit). Some government and critical-infrastructure security roles are limited to Saudi nationals under Saudization rules.'],
+ ['Qatar','Your employer sponsors a work visa and you receive a Qatar ID (QID). Medical tests and fingerprinting happen after arrival.'],
+ ['Kuwait','Your employer sponsors a work visa, then you get a civil ID. Degree attestation is often required for technical roles, so start it early.'],
+ ['Bahrain','Work visas are issued through the Labour Market Regulatory Authority (LMRA), sponsored by your employer.'],
+ ['Oman','Your employer sponsors an employment visa and you receive a resident card. Omanisation rules reserve some roles for nationals.']];
+const RES=[['TryHackMe','https://tryhackme.com','Guided hands-on labs for SOC and pentest beginners'],['Hack The Box','https://www.hackthebox.com','Harder labs and Academy courses for offensive and defensive skills'],
+ ['Professor Messer','https://www.professormesser.com','Free video courses for CompTIA A+, Network+ and Security+'],['Microsoft Learn','https://learn.microsoft.com','Free paths for Azure, Sentinel and the SC and AZ certifications'],
+ ['AWS Skill Builder','https://skillbuilder.aws','Free AWS training, including security fundamentals'],['Splunk Training','https://www.splunk.com/en_us/training.html','Free Splunk fundamentals courses used by many Gulf SOCs'],
+ ['OverTheWire','https://overthewire.org','Free Linux and security wargames in the terminal'],['MITRE ATT&CK','https://attack.mitre.org','The common language for attacker techniques used in SOC work']];
+function guidesView(k){if(k==='guides')k='guide-certs';const [n,sub]=GUIDES[k];let body='';
+ if(k==='guide-certs')body=`<p>Gulf job ads ask for certifications more often than in many markets, and some employers screen CVs on them. Start with the first step of your track and add the next one when your work gives you the experience for it.</p>${TRACKS.map(([t,a,b,c,tip])=>`<div class="track"><h3 style="margin:0">${esc(t)}</h3><div class="path"><span>${esc(a)}</span><i>→</i><span>${esc(b)}</span><i>→</i><span>${esc(c)}</span></div><p class="meta" style="display:block;margin-top:8px">${esc(tip)}</p></div>`).join('')}
+  <p>Not sure where you fit? Try <a href="#tool-certs">Certification Recommendations</a> for a plan based on your own goal.</p>`;
+ if(k==='guide-visas')body=`<p>In every Gulf country, your employer sponsors your work visa. You don't apply for it alone. Rules change often, so treat this as a starting point and confirm with your employer and the official government portal.</p>${VISAG.map(([c,t])=>`<div class="track"><h3 style="margin:0">${esc(c)}</h3><p style="margin:6px 0 0">${esc(t)}</p></div>`).join('')}
+  <h3>Before you accept an offer</h3><ul><li>Ask who pays for the visa, medical test and any degree attestation.</li><li>Get your degree certificates attested in your home country early. It can take weeks.</li><li>Check whether the role is open to your nationality.</li><li>Ask about notice period, probation and housing or transport allowances.</li></ul>`;
+ if(k==='guide-resources')body=`<p>You can build most entry-level skills for free. Pair one course with one hands-on lab and write up what you learn on GitHub or a blog. Gulf recruiters notice it.</p><div class="res">${RES.map(([t,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><strong>${esc(t)}</strong><span>${esc(d)}</span></a>`).join('')}</div>`;
+ $('guidesBody').innerHTML=`<div class="me-head"><div><h2>Career guides</h2><p>Certifications, visas and resources for cyber and tech jobs in the Gulf.</p></div></div>${guideNav(k)}<article class="guide"><h2>${esc(n)}</h2><p class="meta" style="display:block;margin-bottom:14px">${esc(sub)}</p>${body}<p class="note">General guidance, not legal advice. Last reviewed December 2026.</p></article>`}
 const TOOLS={
  'tool-match':{ic:'%',col:'#0d7377',name:'Job Match Score',short:'Pick a job and add your CV. See your match, the skills you have and miss, and 3 tips.'},
  'tool-gap':{ic:'↗',col:'#f0643c',name:'Skill Gap Analysis',short:'Name the role you want. Get the 4 to 6 skills you most need, how to learn them and a timeline.'},
@@ -714,8 +986,10 @@ function route(keep){
  const m=h.match(/^job-(\d+)$/),j=m&&JOBS.find(x=>x.id===+m[1]);
  if(m)view=j?'job':'jobs';
  if((h==='signup'||h==='login')&&me())view='jobs';
- const TV=['tools',...Object.keys(TOOLS)];
- if(!['home','jobs','job','signup','login',...ME,...TV].includes(view))view='home';
+ const TV=['tools',...Object.keys(TOOLS)],TMV=['team-login',...TV2],GV=['guides',...Object.keys(GUIDES)];
+ if(!['home','jobs','job','signup','login',...ME,...TV,...TMV,...GV].includes(view))view='home';
+ $('vTeam').hidden=!TMV.includes(view);if(TMV.includes(view))teamView(view);
+ $('vGuides').hidden=!GV.includes(view);if(GV.includes(view))guidesView(view);
  $('vTools').hidden=!TV.includes(view);if(TV.includes(view))toolView(view);
  $('vMe').hidden=!ME.includes(view);if(ME.includes(view))meView(view);
  $('vHome').hidden=view!=='home';$('vJobs').hidden=view!=='jobs';$('vJob').hidden=view!=='job';$('vAuth').hidden=!(view==='signup'||view==='login');

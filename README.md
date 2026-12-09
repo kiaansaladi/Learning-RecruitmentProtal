@@ -6,7 +6,11 @@ A focused job board for **cybersecurity and tech jobs in the Gulf** (UAE, Saudi 
 1. **Public job board** (done): home page with search, job list with filters (field, role, location, experience, salary, work type), full page per job with certifications and visa notes.
 2. **Job seeker accounts** (done): save jobs, apply with a CV (upload or paste), track application status, job alerts from search filters, profile.
 3. **AI tools** (done; signed-in members, 20 uses a day each, powered by Claude in the preview): Job Match Score, Skill Gap Analysis, Certification Recommendations, AI Resume Builder.
-4. **Team dashboard and career guides**.
+4. **Team dashboard and career guides** (done):
+   - Team login (demo accounts, password `team12345`), roles Admin / Recruiter / Viewer with safety rules (no self role change, last admin protected, confirmations, audit log).
+   - Post and close jobs, manage companies, review applicants (status updates reach the seeker).
+   - Daily check-ins, task board, weekly report with copy, and a "what needs me today" summary.
+   - Guides on certifications by track, Gulf work visas and free learning resources.
 
 ## Notes
 - Single static `index.html`; open it in a browser. Data is sample data and accounts are stored in `localStorage` (no backend yet).
