@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gulf cyber and tech jobs</title>
 <meta name="claude:search" content="A prototype job board for cybersecurity and tech jobs in the Gulf: the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. Visitors search and filter sample listings by role, location, experience and salary, open a full page for each job with requirements, certifications and visa notes, and can sign up as a job seeker to save jobs, apply with a CV, track application status and set job alerts, and use four AI career tools: job match score, skill gap analysis, certification recommendations and a resume builder. Career guides cover certifications, visas and free resources, and a private team dashboard lets staff post jobs, review applicants, manage companies, assign tasks, do daily check-ins and read a weekly report. A light design with white cards, soft sky and peach washes and a deep teal accent, like a focused Bayt or Naukri.">
+<meta name="description" content="TalentBridge: a focused job board for cybersecurity and tech jobs in the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, with free AI career tools.">
+<meta property="og:title" content="TalentBridge: cyber and tech jobs in the Gulf">
+<meta property="og:description" content="Hand-picked cybersecurity and tech roles across six Gulf countries, with free AI career tools.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0d7377">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7377'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -279,7 +286,7 @@ body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none
 .who{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--glass2);border:1px solid var(--gline)}
 .av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--pri),#14a3a8)}
 .who div{flex:1;min-width:0}.who strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.who span{font-size:12px;color:var(--muted)}
-.iconbtn{appearance:none;border:0;background:transparent;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;cursor:pointer;color:#5b6678}
+.iconbtn{appearance:none;border:0;background:transparent;width:44px;height:44px;border-radius:10px;display:grid;place-items:center;cursor:pointer;color:#5b6678}
 .iconbtn:hover{background:rgba(255,255,255,.8);color:var(--pri)}
 .iconbtn svg{width:19px;height:19px}
 .mbar{display:none}
@@ -354,7 +361,7 @@ footer{background:transparent;border:0}
 @media(max-width:1320px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){
  .app-shell{grid-template-columns:minmax(0,1fr)}
- .mbar{display:flex;position:sticky;top:0;z-index:7;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(255,255,255,.7);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-bottom:1px solid var(--gline)}
+ .mbar .logo{min-height:44px}.mbar{display:flex;position:sticky;top:0;z-index:7;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(255,255,255,.7);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-bottom:1px solid var(--gline)}
  .rail{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);background:rgba(255,255,255,.88);box-shadow:20px 0 60px rgba(15,27,45,.18)}
  .rail.open{transform:none}
  .filters{display:block}
@@ -370,14 +377,14 @@ footer{background:transparent;border:0}
 .ai-grp>*{position:relative}
 .ai-grp .grp-l{display:flex;align-items:center;gap:6px;color:var(--pri2);font-size:13px}
 .ai-grp .grp-l svg{width:15px!important;height:15px!important;color:var(--coral);animation:twinkle 2.4s ease-in-out infinite}
-.free{margin-left:auto;font-size:11px;font-weight:800;color:#fff;background:var(--ai);padding:2px 8px;border-radius:99px}
+.free{margin-left:auto;font-size:11px;font-weight:800;color:#fff;background:#0a5c5f;padding:2px 8px;border-radius:99px}
 .ai-grp .ni svg{color:var(--pri)}
 @keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(15deg)}}
 .ai-btn{background:var(--ai)!important;color:#fff!important;box-shadow:0 8px 20px rgba(240,100,60,.25)!important;border:0!important}
 .ai-btn:hover{filter:brightness(1.06)}
 .ai-btn svg{animation:twinkle 2.4s ease-in-out infinite}
 .ai-band{border-radius:24px;padding:clamp(20px,3vw,32px);background:linear-gradient(135deg,rgba(13,115,119,.92),rgba(21,151,160,.88) 50%,rgba(240,100,60,.85));color:#fff;box-shadow:0 24px 60px rgba(13,115,119,.25);position:relative;overflow:hidden;backdrop-filter:var(--blur)}
-.ai-band::after{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%);pointer-events:none}
+.ai-band::after{display:none;content:"";position:absolute;width:420px;height:420px;right:-120px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%);pointer-events:none}
 .ai-band h2{color:#fff;display:flex;align-items:center;gap:10px}
 .ai-band h2 svg{width:28px!important;height:28px!important;animation:twinkle 2.4s ease-in-out infinite}
 .ai-band>p{color:rgba(255,255,255,.92);margin:8px 0 18px;max-width:60ch}
@@ -390,9 +397,38 @@ footer{background:transparent;border:0}
 @media(max-width:1100px){.ai-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ai-tiles{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.ai-grp::before,.ai-grp .grp-l svg,.ai-btn svg,.ai-band h2 svg{animation:none!important}}
+
+/* taste-skill pass: contrast, focus, labels, entrance */
+.skip-link{position:fixed;left:12px;top:-60px;z-index:20;background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;text-decoration:none;transition:top .15s}
+.skip-link:focus{top:12px}.skip-link:focus-visible{outline:3px solid #fff!important;box-shadow:0 0 0 6px #0a3d40}
+:focus-visible{outline:3px solid #0a3d40!important;outline-offset:2px}
+.ni:focus-visible{outline-offset:-2px;background:#fff}
+.hero p.lead{color:#273449}
+.pill{color:var(--pri2)}
+.search{align-items:end}
+.sf{display:grid;gap:4px;text-align:left}
+.sf label{font-size:12px;font-weight:700;color:#3d4a5c;padding-left:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ghost{box-shadow:inset 0 0 0 1.5px rgba(15,27,45,.28)}
+.tag{display:inline-flex;align-items:center;gap:5px}.tag-ic{width:13px;height:13px;flex:none}
+.ai-band{background:linear-gradient(135deg,#0a4f52 0%,#0c6b70 55%,#a63c19 100%)}
+.ai-band>p{color:#fff}
+.ai-tiles a{background:rgba(0,0,0,.16);border-color:rgba(255,255,255,.28)}
+.ai-tiles span{color:#fff}
+.ai-h{font-size:clamp(22px,2.6vw,30px);font-weight:800;color:#fff;display:flex;align-items:center;gap:10px;margin:0}
+.ai-h svg{width:26px!important;height:26px!important;animation:twinkle 2.4s ease-in-out infinite}
+.howto a,footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.logo i{background:#0a5c5f}
+[data-enter]{animation:heroIn .7s cubic-bezier(.2,.8,.2,1) both}
+[data-enter] h1{animation:heroIn .7s .08s cubic-bezier(.2,.8,.2,1) both}
+[data-enter] .search{animation:heroIn .7s .16s cubic-bezier(.2,.8,.2,1) both}
+@keyframes heroIn{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:900px){.rail{visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}.rail.open{visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}}
+@media(prefers-reduced-motion:reduce){[data-enter],[data-enter] *{animation:none!important}}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="app-shell">
 <aside class="rail" id="rail" aria-label="Main menu">
  <a class="logo" href="#home"><i>T</i>TalentBridge</a>
@@ -401,22 +437,23 @@ footer{background:transparent;border:0}
 </aside>
 <div>
 <header class="mbar"><a class="logo" href="#home"><i>T</i>TalentBridge</a><button class="iconbtn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="rail"></button></header>
-<main>
+<main id="main" tabindex="-1">
 <section id="vHome">
- <div class="wash hero">
+ <div class="wash hero" data-enter>
   <span class="pill"><b></b>Cybersecurity and tech jobs, Gulf only</span>
-  <h1>Find your next <em>cyber or tech role</em> in the Gulf</h1>
-  <p class="lead">Hand-picked roles in the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, with the certifications and visa details you need on every listing.</p>
+  <h1><em>Cyber and tech jobs</em> in the Gulf</h1>
+  <p class="lead">Hand-picked roles across six Gulf countries, with certifications and visa notes on every listing.</p>
   <form class="search" id="homeSearch" role="search">
-   <input id="hq" aria-label="Job title, skill or certification" placeholder="Job title, skill or certification">
-   <select id="hloc" aria-label="Location"></select>
+   <div class="sf"><label for="hq">What</label><input id="hq" placeholder="Job title, skill or certification" autocomplete="off"></div>
+   <div class="sf"><label for="hloc">Where</label><select id="hloc"></select></div>
    <button class="btn pri" type="submit">Search jobs</button>
+   <p class="sr" role="status" id="hStatus"></p>
   </form>
   <div class="stats" id="stats"></div>
  </div>
  <div class="wrap" style="padding-top:8px;padding-bottom:0">
-  <div class="ai-band"><div class="row" style="justify-content:space-between;position:relative;z-index:1"><h2 id="aiH"></h2><span class="free">Free for members · 20 uses a day</span></div>
-   <p style="position:relative;z-index:1">Four AI tools that do the hard part of a Gulf job search for you, in about 20 seconds each.</p>
+  <div class="ai-band"><div class="row" style="justify-content:space-between;position:relative;z-index:1"><h2 id="aiH" class="ai-h"></h2><span class="free">Free for members · 20 uses a day</span></div>
+   <p style="position:relative;z-index:1">The hard part of a Gulf job search, done in about 20 seconds.</p>
    <div class="ai-tiles" id="aiTiles"></div></div>
  </div>
  <div class="wrap" style="padding-top:clamp(28px,4vw,56px)">
@@ -424,8 +461,9 @@ footer{background:transparent;border:0}
   <ol class="howto" id="howto"></ol>
  </div>
  <div class="wrap" style="padding-top:0">
-  <div class="sec-h"><div><h2>Latest jobs</h2><p>Example listings for the prototype.</p></div><a class="btn ghost" href="#jobs">See all jobs</a></div>
+  <div class="sec-h"><div><h2>Latest jobs</h2><p>Example listings for the prototype.</p></div></div>
   <div class="list" id="latest"></div>
+  <div class="row" style="margin-top:14px"><a class="btn ghost" href="#jobs" id="allJobs">See all jobs</a></div>
   <details class="acc"><summary>Browse jobs by role <small id="roleCount"></small></summary><div class="acc-b"><div class="cats" id="cats"></div></div></details>
  </div>
 </section>
@@ -547,7 +585,7 @@ const color=j=>COLORS[[...j.company].reduce((a,ch)=>a+ch.charCodeAt(0),0)%COLORS
 const initials=s=>s.split(' ').slice(0,2).map(w=>w[0]).join('');
 const ago=d=>d===0?'Today':d===1?'1 day ago':d+' days ago';
 const place=j=>j.city+', '+COUNTRY[j.country].n;
-const tag=c=>`<span class="tag ${c==='Cybersecurity'?'t-cyber':'t-tech'}">${c}</span>`;
+const tag=c=>`<span class="tag ${c==='Cybersecurity'?'t-cyber':'t-tech'}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="tag-ic"><path d="${c==='Cybersecurity'?'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z':'M6 6h12v12H6zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4'}"/></svg>${c}</span>`;
 function card(j){return `<a class="job" href="#job-${j.id}"><span class="ic" style="background:${color(j)}">${esc(initials(j.company))}</span>
  <div><strong>${esc(j.title)}</strong><div class="meta"><span>${esc(j.company)}</span><span>${esc(place(j))}</span><span>${EXP[j.exp]}</span><span>${esc(j.mode)}</span></div></div>
  <div class="right">${tag(j.cat)}<span class="sal">${money(j)}</span><span class="ago">${mark(j)||ago(j.ago)}</span></div></a>`}
@@ -1168,7 +1206,7 @@ function route(keep){
  if(view==='signup'||view==='login'){const s=view==='signup';$('signupForm').hidden=!s;$('loginForm').hidden=s;
   $('tS').toggleAttribute('aria-current',s);$('tL').toggleAttribute('aria-current',!s);
   $('authTitle').textContent=s?'Create your account':'Welcome back';$('authSub').textContent=s?'Save jobs, apply and track applications.':'Log in to see your saved jobs and applications.'}
- if(view==='home'){$('aiH').innerHTML=IC('sparkles')+'AI career tools';
+ if(view==='home'){$('allJobs').textContent='See all '+JOBS.length+' jobs';$('aiH').innerHTML=IC('sparkles')+'AI career tools';
   $('aiTiles').innerHTML=[['tool-gap','target','Skill gap analysis','The 4 to 6 skills you need for your target role.'],['tool-certs','award','Certification picks','3 to 5 real certs, in the right order.'],['tool-resume','file','Resume builder','A UAE-ready CV from your rough notes.'],['tool-match','percent','Job match score','See your match % with any job.']].map(([h,i,t,p])=>`<a href="#${h}">${IC(i)}<strong>${t}</strong><span>${p}</span></a>`).join('');$('latest').innerHTML=[...JOBS].sort((a,b)=>a.ago-b.ago).slice(0,4).map(card).join('');$('roleCount').textContent=ROLES.length+' roles';
   const steps=[['search','Find','Search by role, city and salary across six Gulf countries.','#jobs','Browse jobs'],['bookmark','Shortlist','Save the jobs you like and check your fit with AI.','#tool-match','Check a match'],['send','Apply','Send your CV in one step. Your profile fills it in.','#profile','Set up profile'],['trophy','Track','Follow every application from Submitted to Offer.','#applications','See applications']];
   $('howto').innerHTML=steps.map(([i,t,p,h,l],n)=>`<li><div class="n"><i>${IC(i)}</i>${n+1}. ${t}</div><p>${p}</p><a href="${h}">${l} →</a></li>`).join('')}
