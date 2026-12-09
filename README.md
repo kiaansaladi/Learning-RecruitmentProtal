@@ -20,4 +20,4 @@ A focused job board for **cybersecurity and tech jobs in the Gulf** (UAE, Saudi 
 - `js/globe.js` draws the 3D hero globe. It is loaded only when the home hero is on screen, pauses when off screen or in a background tab, renders one still frame for reduced motion, and uses fewer dots on phones.
 - `vendor/three.module.min.js` is Three.js r170 (MIT, see `vendor/three.LICENSE`).
 - `js/land.js` holds land dots sampled from Natural Earth 1:50m land (public domain) via world-atlas (ISC).
-- The globe needs the page served over http(s); opened from `file://` it hides itself and the rest of the page works.
+- Where WebGL is unavailable, the same globe is drawn on a 2D canvas. Opened from `file://` the module cannot load, so the globe hides itself and the rest of the page works.

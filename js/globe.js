@@ -18,9 +18,12 @@ function v3(lat, lon, r = 1) {
 export function mount(el, counts = {}) {
   const small = matchMedia('(max-width: 900px)').matches;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let renderer;
-  try { renderer = new THREE.WebGLRenderer({ antialias: !small, alpha: true, powerPreference: 'low-power' }); }
-  catch (e) { el.classList.add('globe-off'); return () => {}; }
+  let renderer = null;
+  const probe = document.createElement('canvas');
+  const hasGL = !!(probe.getContext('webgl2') || probe.getContext('webgl'));
+  if (hasGL) try { renderer = new THREE.WebGLRenderer({ antialias: !small, alpha: true, powerPreference: 'low-power' }); }
+  catch (e) { renderer = null; }
+  if (!renderer || !renderer.getContext()) return mount2d(el, counts, small, still);
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, small ? 1.5 : 2));
   renderer.setClearColor(0x000000, 0);
   el.appendChild(renderer.domElement);
@@ -147,4 +150,60 @@ export function mount(el, counts = {}) {
   el.classList.add('globe-on');
 
   return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); removeEventListener('pointermove', onMove); document.removeEventListener('visibilitychange', onVis); renderer.dispose(); };
+}
+
+// Fallback without WebGL: the same globe drawn on a 2D canvas.
+function mount2d(el, counts, small, still) {
+  const cv = document.createElement('canvas'); el.appendChild(cv);
+  const ctx = cv.getContext('2d'); if (!ctx) { el.classList.add('globe-off'); return () => {}; }
+  const raw = Uint8Array.from(atob(LAND), c => c.charCodeAt(0)), ll = new Int16Array(raw.buffer);
+  const stepK = small ? 2 : 1, land = [];
+  for (let i = 0; i < ll.length; i += 2 * stepK) land.push(v3(ll[i] / 100, ll[i + 1] / 100, 1.001));
+  const sea = [], N = small ? 1800 : 3200;
+  for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), t = Math.PI * (3 - Math.sqrt(5)) * i; sea.push(new THREE.Vector3(Math.cos(t) * r, y, Math.sin(t) * r)); }
+  const cities = Object.entries(CITIES).map(([n, [a, b]]) => ({ n, p: v3(a, b, 1.004), ph: Math.random() * 6 }));
+  const arcs = ROUTES.map(([a, b], i) => { const A = v3(...CITIES[a], 1.004), B = v3(...CITIES[b], 1.004);
+    const M = A.clone().add(B).normalize().multiplyScalar(1 + A.distanceTo(B) * 0.42);
+    return { pts: new THREE.QuadraticBezierCurve3(A, M, B).getPoints(90), t: -i * 0.55, sp: 0.32 + (i % 3) * 0.06 }; });
+  const shown = cities.filter(c => counts[c.n] && ['Dubai', 'Riyadh', 'Doha'].includes(c.n)).slice(0, small ? 2 : 3);
+  const labs = shown.map(c => { const l = document.createElement('span'); l.className = 'g-lab' + (['Riyadh', 'Doha'].includes(c.n) ? ' g-left' : '') + (c.n === 'Riyadh' ? ' g-down' : '');
+    const b = document.createElement('b'); b.textContent = c.n + ' · ' + counts[c.n] + (counts[c.n] === 1 ? ' role' : ' roles'); l.appendChild(b); el.appendChild(l); return { c, l }; });
+  const D = small ? 1.78 : 1.92, F = 1 / Math.tan(16 * Math.PI / 180);
+  let W = 0, H = 0, dpr = Math.min(devicePixelRatio || 1, 2);
+  const size = () => { W = el.clientWidth; H = el.clientHeight; cv.width = W * dpr; cv.height = H * dpr; cv.style.width = W + 'px'; cv.style.height = H + 'px'; };
+  const ro = new ResizeObserver(size); ro.observe(el); size();
+  let rx = 0.43, ry = -2.49, time = 0, last = performance.now(), raf = 0, vis = true;
+  const out = { x: 0, y: 0, z: 0, s: 0 };
+  const proj = p => { const cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+    const x1 = p.x * cy + p.z * sy, z1 = -p.x * sy + p.z * cy, y2 = p.y * cx - z1 * sx, z2 = p.y * sx + z1 * cx;
+    const k = (H / 2) * F / (D - z2); out.x = W / 2 + x1 * k; out.y = H / 2 - y2 * k; out.z = z2; out.s = k; return out; };
+  function frame(now) {
+    raf = 0; const dt = Math.min(0.05, (now - last) / 1000); last = now; time += dt;
+    ry = -2.49 + Math.sin(time * 0.15) * 0.06;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const hz = 1 / D;
+    ctx.fillStyle = 'rgba(35,35,35,.12)'; for (const p of sea) { proj(p); if (out.z > hz) ctx.fillRect(out.x, out.y, 1.2, 1.2); }
+    ctx.fillStyle = 'rgba(35,35,35,.7)'; const ds = small ? 1.6 : 1.5;
+    for (const p of land) { proj(p); if (out.z > hz) ctx.fillRect(out.x - ds / 2, out.y - ds / 2, ds, ds); }
+    ctx.lineWidth = 1;
+    for (const a of arcs) {
+      ctx.strokeStyle = 'rgba(11,79,255,.3)'; ctx.beginPath(); a.pts.forEach((p, i) => { proj(p); i ? ctx.lineTo(out.x, out.y) : ctx.moveTo(out.x, out.y); }); ctx.stroke();
+      a.t += dt * a.sp; const cyc = a.t % 2.4; if (a.t < 0 || cyc > 1.6) continue;
+      const e = Math.floor(Math.min(1, cyc) * 90), s0 = Math.floor(Math.max(0, cyc - 0.6) * 90);
+      ctx.strokeStyle = '#0b4fff'; ctx.lineWidth = 1.6; ctx.beginPath();
+      for (let i = s0; i <= e; i++) { proj(a.pts[i]); i > s0 ? ctx.lineTo(out.x, out.y) : ctx.moveTo(out.x, out.y); } ctx.stroke(); ctx.lineWidth = 1;
+      if (cyc < 1) { proj(a.pts[e]); ctx.fillStyle = '#0b4fff'; ctx.beginPath(); ctx.arc(out.x, out.y, 3, 0, 7); ctx.fill(); }
+    }
+    for (const c of cities) { proj(c.p); if (out.z <= hz) continue; const r = 3 + ((time * 0.8 + c.ph) % 1.6) * 5;
+      ctx.strokeStyle = `rgba(11,79,255,${Math.max(0, 0.7 - (r - 3) / 8)})`; ctx.beginPath(); ctx.arc(out.x, out.y, r, 0, 7); ctx.stroke();
+      ctx.fillStyle = '#0b4fff'; ctx.beginPath(); ctx.arc(out.x, out.y, 2.6, 0, 7); ctx.fill(); }
+    for (const { c, l } of labs) { proj(c.p); l.style.transform = `translate(${out.x}px, ${out.y}px)`; l.style.opacity = out.z > hz + 0.1 ? 1 : 0; }
+    if (vis && !still && !document.hidden) raf = requestAnimationFrame(frame);
+  }
+  const start = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } };
+  const io = new IntersectionObserver(([e]) => { vis = e.isIntersecting; if (vis) start(); }); io.observe(el);
+  const onVis = () => { if (!document.hidden && vis) start(); }; document.addEventListener('visibilitychange', onVis);
+  if (still) arcs.forEach(a => { a.t = 0.9; });
+  start(); el.classList.add('globe-on');
+  return () => { cancelAnimationFrame(raf); io.disconnect(); ro.disconnect(); document.removeEventListener('visibilitychange', onVis); };
 }
