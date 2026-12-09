@@ -839,11 +839,40 @@ h1,h2{letter-spacing:-.03em!important}
 .proc{position:absolute;left:0;top:6px;bottom:6px;width:2px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden}
 .proc i{position:absolute;inset:0;background:var(--blue);transform-origin:50% 0;transform:scaleY(0);will-change:transform}
 @media(prefers-reduced-motion:reduce){.split .wm>span,.rv,.rv p,.rv .mono-l,.rv .btn,.rv .incl>li,.rv .ai-tiles>a,.rv .howto>li,.feat .ai-demo{transform:none!important;opacity:1!important;transition:none!important}.fl-base{animation:none;stroke-dashoffset:0}.fl-run,.fn,.hero h1 .ln,.hero .lead,.hero .search,.see-how{animation:none!important;opacity:1!important}.proc i{transform:scaleY(1)}}
+
+/* ===== impeccable polish ===== */
+/* display max 6rem, balanced headings */
+.hero h1{font-size:clamp(52px,7vw,96px)!important}
+h1,h2,h3{text-wrap:balance}
+p,.lead{text-wrap:pretty}
+/* browser surfaces carry the design */
+::selection{background:#0b4fff;color:#fff}
+input,textarea,select{caret-color:#0b4fff;accent-color:#0b4fff}
+::placeholder{color:#6b6a63;opacity:1}
+html{scrollbar-color:#b9b6a8 var(--paper)}
+::-webkit-scrollbar{width:12px;height:12px}::-webkit-scrollbar-track{background:var(--paper)}::-webkit-scrollbar-thumb{background:#c9c6b8;border-radius:12px;border:3px solid var(--paper)}::-webkit-scrollbar-thumb:hover{background:#a9a698}
+a{text-underline-offset:4px;text-decoration-thickness:1px}
+.sal,.stats b,.kpi b,.ai-demo,.tbl td,.cnt{font-variant-numeric:tabular-nums}
+/* icons in one stroke */
+.annc .ia{width:16px;height:16px;vertical-align:-3px;margin-left:4px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .3s var(--ease)}
+.annc a:hover .ia{transform:translateX(3px)}
+.annc-x svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.annc-x{display:grid;place-items:center;width:44px;height:44px}
+.howto a svg,.tool em svg{width:14px;height:14px;vertical-align:-2px;transition:transform .3s var(--ease)}
+.howto a:hover svg,.tool:hover em svg{transform:translateX(3px)}
+.tool .ic{background:var(--ink)!important;color:#fff!important;border-radius:12px!important}
+.tool .ic svg{width:20px;height:20px}
+/* states */
+.btn[disabled],.btn:disabled,.btn[aria-disabled="true"]{opacity:.45;cursor:not-allowed;transform:none!important}
+.btn[aria-busy="true"]{cursor:progress;opacity:.7}
+.btn,.rail-foot .btn,.grp-l,.grp-flat .ni{min-height:44px!important}
+/* reveal only when armed by script, so content is never stuck hidden */
+html:not(.rv-on) .rv,html:not(.rv-on) .rv *,html:not(.rv-on) .split .wm>span{opacity:1!important;transform:none!important}
 </style>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="annc" id="annc"><a href="#tool-match">New: see your match score for any job before you apply <span aria-hidden="true">→</span></a><button type="button" class="annc-x" id="anncX" aria-label="Dismiss announcement">×</button></div>
+<div class="annc" id="annc"><a href="#tool-match">New: see your match score for any job before you apply <svg class="ia" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="annc-x" id="anncX" aria-label="Dismiss announcement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
 <div class="app-shell">
 <aside class="rail" id="rail" aria-label="Main menu">
  <a class="logo" href="#home"><i>T</i>TalentBridge</a>
@@ -875,7 +904,7 @@ h1,h2{letter-spacing:-.03em!important}
   <div class="stats" id="stats"></div>
  </div>
  <div class="wrap" style="padding-top:8px;padding-bottom:0">
-  <div class="feat rv"><div class="feat-t"><span class="mono-l">Job match score</span><h2>Know your fit before you apply</h2><p>Pick a job and add your CV. You get a match score, the skills you already have and the ones to add, with three tips.</p><a class="btn pri" href="#tool-match">Check a match</a></div>
+  <div class="feat rv"><div class="feat-t"><h2>Know your fit before you apply</h2><p>Pick a job and add your CV. You get a match score, the skills you already have and the ones to add, with three tips.</p><a class="btn pri" href="#tool-match">Check a match</a></div>
    <figure class="ai-demo" aria-label="Example result from Job match score"><figcaption>Example result</figcaption>
     <div class="ai-demo-top"><div class="ring" style="--v:78"><span>78%</span></div><div><strong>SOC Analyst, Level 2</strong><span>Dubai, UAE · AED 19,000–25,000 / month</span></div></div>
     <dl><dt>You have</dt><dd><span>Splunk</span><span>Incident response</span><span>Security+</span></dd><dt>To add</dt><dd><span class="gap">CySA+</span><span class="gap">Arabic, basic</span></dd></dl>
@@ -1036,7 +1065,7 @@ const kb=n=>n<1024*1024?Math.round(n/1024)+' KB':(n/1048576).toFixed(1)+' MB';
 const users=()=>store.get(K_U)||[];
 const me=()=>{const e=store.get(K_S);return users().find(u=>u.email===e)||null};
 async function hash(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('tb:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'plain:'+p}}
-const ICP={home:'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z',briefcase:'M3 7h18v13H3zM8 7V4h8v3M3 13h18',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',bookmark:'M6 3h12v18l-6-4-6 4z',send:'M22 2 11 13M22 2l-7 20-4-9-9-4z',bell:'M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4',
+const ICP={arrow:'M5 12h14M13 6l6 6-6 6',x:'M6 6l12 12M18 6 6 18',home:'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z',briefcase:'M3 7h18v13H3zM8 7V4h8v3M3 13h18',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',bookmark:'M6 3h12v18l-6-4-6 4z',send:'M22 2 11 13M22 2l-7 20-4-9-9-4z',bell:'M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4',
  target:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',award:'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 14 7 22l5-3 5 3-1.5-8',file:'M14 2H6v20h12V6zM14 2v4h4M8 13h8M8 17h6',percent:'M19 5 5 19M7 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
  globe:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20',bulb:'M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z',grid:'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',
  users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.1a4 4 0 0 1 0 7.8M22 21a7 7 0 0 0-4-6.3',building:'M4 21V3h11v18M15 9h5v12M8 7h3M8 11h3M8 15h3M2 21h20',check:'M9 11l3 3 8-8M20 12v7H4V5h11',calendar:'M3 5h18v16H3zM16 3v4M8 3v4M3 10h18',
@@ -1292,6 +1321,7 @@ const ME=['applications','saved','alerts','profile'];
 (()=>{const a=$('annc');try{if(sessionStorage.getItem('tb.annc'))a.hidden=true}catch(e){}
  $('anncX').onclick=()=>{a.hidden=true;try{sessionStorage.setItem('tb.annc','1')}catch(e){}};
  $('seeHow').onclick=()=>{const b=$('howBlock');if(b)b.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};})();
+document.documentElement.classList.add('rv-on');
 const RV=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');e.target.querySelectorAll('.split').forEach(x=>x.classList.add('in'));RV.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px',threshold:0}):null;
 (()=>{let raf=0;const upd=()=>{raf=0;if(innerHeight+scrollY>=document.documentElement.scrollHeight-8)document.querySelectorAll('.rv:not(.in),.split:not(.in)').forEach(x=>x.classList.add('in'));const b=document.getElementById('howBlock'),f=document.getElementById('procFill');if(!b||!f||b.closest('[hidden]'))return;const r=b.getBoundingClientRect(),vh=innerHeight;const p=Math.min(1,Math.max(0,(vh*.5-r.top)/(r.height*.75)));f.style.transform='scaleY('+p+')'};addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd)})();
 const EZ='cubic-bezier(.22,1,.36,1)';
@@ -1498,7 +1528,7 @@ const RES=[['TryHackMe','https://tryhackme.com','Guided hands-on labs for SOC an
  ['AWS Skill Builder','https://skillbuilder.aws','Free AWS training, including security fundamentals'],['Splunk Training','https://www.splunk.com/en_us/training.html','Free Splunk fundamentals courses used by many Gulf SOCs'],
  ['OverTheWire','https://overthewire.org','Free Linux and security wargames in the terminal'],['MITRE ATT&CK','https://attack.mitre.org','The common language for attacker techniques used in SOC work']];
 function guidesView(k){if(k==='guides')k='guide-certs';const [n,sub]=GUIDES[k];let body='';
- if(k==='guide-certs')body=`<p>Gulf job ads ask for certifications more often than in many markets, and some employers screen CVs on them. Start with the first step of your track and add the next one when your work gives you the experience for it.</p>${TRACKS.map(([t,a,b,c,tip],i)=>`<details class="acc" ${i===0?'open':''}><summary>${esc(t)}</summary><div class="acc-b"><div class="path"><span>${esc(a)}</span><i>→</i><span>${esc(b)}</span><i>→</i><span>${esc(c)}</span></div><p class="meta" style="display:block;margin-top:8px">${esc(tip)}</p></div></details>`).join('')}
+ if(k==='guide-certs')body=`<p>Gulf job ads ask for certifications more often than in many markets, and some employers screen CVs on them. Start with the first step of your track and add the next one when your work gives you the experience for it.</p>${TRACKS.map(([t,a,b,c,tip],i)=>`<details class="acc" ${i===0?'open':''}><summary>${esc(t)}</summary><div class="acc-b"><div class="path"><span>${esc(a)}</span><i>${IC('arrow')}</i><span>${esc(b)}</span><i>${IC('arrow')}</i><span>${esc(c)}</span></div><p class="meta" style="display:block;margin-top:8px">${esc(tip)}</p></div></details>`).join('')}
   <p>Not sure where you fit? Try <a href="#tool-certs">Certification Recommendations</a> for a plan based on your own goal.</p>`;
  if(k==='guide-visas')body=`<p>In every Gulf country, your employer sponsors your work visa. You don't apply for it alone. Rules change often, so treat this as a starting point and confirm with your employer and the official government portal.</p>${VISAG.map(([c,t],i)=>`<details class="acc" ${i===0?'open':''}><summary>${esc(c)}</summary><div class="acc-b"><p style="margin:0">${esc(t)}</p></div></details>`).join('')}
   <h3>Before you accept an offer</h3><ul><li>Ask who pays for the visa, medical test and any degree attestation.</li><li>Get your degree certificates attested in your home country early. It can take weeks.</li><li>Check whether the role is open to your nationality.</li><li>Ask about notice period, probation and housing or transport allowances.</li></ul>`;
@@ -1521,7 +1551,7 @@ let matchJob=null,busy=null;
 function toolsHub(){
  const u=me();
  return `<div class="me-head"><div><h2>AI career tools</h2><p>Free for signed-in members, up to ${DAILY} uses a day.</p></div>${u?quota():'<a class="btn pri" href="#signup">Sign up free to use them</a>'}</div>
- <div class="tools">${Object.entries(TOOLS).map(([k,t],i)=>`<a class="tool" href="#${k}"><span class="step-l">Step ${i+1}</span><span class="ic" style="background:${t.col}">${t.ic}</span><h3>${t.name}</h3><p>${t.short}</p><em>Open tool →</em></a>`).join('')}</div>
+ <div class="tools">${Object.entries(TOOLS).map(([k,t],i)=>`<a class="tool" href="#${k}"><span class="ic">${IC({'tool-gap':'target','tool-certs':'award','tool-resume':'file','tool-match':'percent'}[k])}</span><h3>${t.name}</h3><p>${t.short}</p><em>Open tool ${IC('arrow')}</em></a>`).join('')}</div>
  <p class="note">Answers come from Claude and can be wrong. Check certification and visa details with the official source before you pay for anything.</p>`;
 }
 function cvTextOf(){const c=myD().profile.cv;return c&&c.text||''}
@@ -1653,7 +1683,7 @@ function route(keep){setTimeout(reveal,30);
  if(view==='home'){$('allJobs').textContent='See all '+JOBS.length+' jobs';$('aiH').textContent='AI career tools';
   $('aiTiles').innerHTML=[['tool-gap','target','Skill gap analysis','The 4 to 6 skills you need for your target role'],['tool-certs','award','Certification picks','3 to 5 real certs, in the right order'],['tool-resume','file','Resume builder','A UAE-ready CV from your rough notes'],['tool-match','percent','Job match score','See your match % with any job']].map(([h,i,t,p])=>`<a href="#${h}">${IC(i)}<strong>${t}</strong><span>${p}</span></a>`).join('');$('latest').innerHTML=[...JOBS].sort((a,b)=>a.ago-b.ago).slice(0,4).map(card).join('');$('roleCount').textContent=ROLES.length+' roles';
   const steps=[['search','Find','Search by role, city and salary across six Gulf countries.','#jobs','Browse jobs'],['bookmark','Shortlist','Save the jobs you like and check your fit with AI.','#tool-match','Check a match'],['send','Apply','Send your CV in one step. Your profile fills it in.','#profile','Set up profile'],['trophy','Track','Follow every application from Submitted to Offer.','#applications','See applications']];
-  $('howto').innerHTML=steps.map(([i,t,p,h,l],n)=>`<li><div class="n"><i>${IC(i)}</i>${n+1}. ${t}</div><p>${p}</p><a href="${h}">${l} →</a></li>`).join('')}
+  $('howto').innerHTML=steps.map(([i,t,p,h,l],n)=>`<li><div class="n"><i>${IC(i)}</i>${n+1}. ${t}</div><p>${p}</p><a href="${h}">${l} ${IC('arrow')}</a></li>`).join('')}
  nav(view);window.scrollTo(0,keep===true?y:0);
  if(keep!==true){const sec=[...document.querySelectorAll('main>section')].find(x=>!x.hidden);if(sec){sec.classList.remove('enter');void sec.offsetWidth;sec.classList.add('enter')}}
 }
