@@ -3,265 +3,367 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Specialist jobs portal</title>
-<meta name="claude:search" content="A clickable prototype of a specialist recruitment portal for fintech and cybersecurity jobs in India and the UAE. Visitors sign up as a job seeker or an employer, pick their market, and log in to a home screen that shows which specialisations their market covers. A light, bright design with soft sky and peach washes, white cards and a deep teal accent, like a modern job board.">
+<title>Gulf cyber and tech jobs</title>
+<meta name="claude:search" content="A prototype job board for cybersecurity and tech jobs in the Gulf: the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. Visitors search and filter sample listings by role, location, experience and salary, open a full page for each job with requirements, certifications and visa notes, and can sign up as a job seeker. A light design with white cards, soft sky and peach washes and a deep teal accent, like a focused Bayt or Naukri.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-/* VOICE: bright, friendly, trustworthy; a specialist recruiter
-   IDEA: a sunny job board: your next role is already waiting on the board
-   PICTURE: floating sample job cards beside the sign-up card, on a soft sky-to-mint wash
-   COLOUR and TYPE: white and soft sky ground, deep teal primary, coral highlight, near-black text; Plus Jakarta Sans
-   LAYOUT: light top bar, hero with pitch + job cards on the left, sign-up card on the right; stacks below 900px */
+/* VOICE: bright, friendly, trustworthy; a focused specialist board, not a crowded portal
+   IDEA: a clean job board where every card already answers "is this for me?"
+   PICTURE: the search bar and live job cards are the picture, on a soft sky-to-peach wash
+   COLOUR and TYPE: white and soft sky ground, deep teal primary, coral for cybersecurity, near-black text; Plus Jakarta Sans
+   LAYOUT: sticky top bar; home = hero search + roles + latest jobs; jobs = filter sidebar + list; job = article + side card */
 :root{color-scheme:light;
  --bg:#f7fafc;--panel:#fff;--ink:#0f1b2d;--muted:#4a5568;--line:#e2e8f0;
- --pri:#0d7377;--pri2:#0a5c5f;--priSoft:#e6f4f4;--coral:#f0643c;--coralSoft:#fff0eb;--ok:#0d7a4f;--okSoft:#e7f6ee}
+ --pri:#0d7377;--pri2:#0a5c5f;--priSoft:#e6f4f4;--coral:#f0643c;--coralSoft:#fff0eb;--coralInk:#b23c18;--ok:#0d7a4f;--okSoft:#e7f6ee}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{line-height:1.1;margin:0;text-wrap:balance;letter-spacing:-.02em}
-h1{font-size:clamp(34px,5vw,54px);font-weight:800}h2{font-size:30px;font-weight:800}h3{font-size:18px;font-weight:700}
+h1,h2,h3{line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}h2{font-size:clamp(24px,3vw,32px);font-weight:800}h3{font-size:18px;font-weight:700}
 h1 em{font-style:normal;color:var(--pri)}
 a{color:inherit}
-.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);background:rgba(255,255,255,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.logo{font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px;white-space:nowrap}
 .logo i{width:32px;height:32px;border-radius:10px;background:linear-gradient(135deg,var(--pri),#14a3a8);color:#fff;display:grid;place-items:center;font-style:normal;font-size:16px}
-.top nav{display:flex;gap:8px;flex-wrap:wrap}
-.btn{appearance:none;border:0;border-radius:12px;min-height:46px;padding:0 20px;font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;transition:transform .12s,background .12s,box-shadow .12s}
-.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(0)}
+.top nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.nl{font-weight:600;text-decoration:none;padding:10px 12px;border-radius:10px;color:var(--muted)}a.nl:hover,.nl[aria-current]{color:var(--pri);background:var(--priSoft)}
+.btn{appearance:none;border:0;border-radius:12px;min-height:46px;padding:0 20px;font:700 16px "Plus Jakarta Sans",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:transform .12s,background .12s,box-shadow .12s;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:none}
 .pri{background:var(--pri);color:#fff;box-shadow:0 6px 16px rgba(13,115,119,.25)}.pri:hover{background:var(--pri2)}
 .ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--pri);color:var(--pri)}
 :focus-visible{outline:3px solid #f59a7c;outline-offset:2px}
-.hero{position:relative;padding:clamp(32px,5vw,72px) max(5vw,16px) clamp(48px,6vw,96px);background:
- radial-gradient(900px 500px at 0% 0%,#dff3f7 0,transparent 60%),
- radial-gradient(700px 500px at 100% 20%,#fde8df 0,transparent 55%),
- radial-gradient(800px 600px at 50% 100%,#e3f6ec 0,transparent 60%),#fbfdfe}
-.grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:clamp(28px,5vw,72px);align-items:center}
+.wash{background:radial-gradient(900px 500px at 0% 0%,#dff3f7 0,transparent 60%),radial-gradient(700px 500px at 100% 10%,#fde8df 0,transparent 55%),#fbfdfe}
+.hero{padding:clamp(36px,6vw,88px) max(5vw,16px) clamp(36px,5vw,64px);text-align:center}
+.hero p.lead{color:var(--muted);font-size:18px;max-width:56ch;margin:18px auto 28px}
 .pill{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--pri);background:#fff;border:1px solid #cfe7e7;border-radius:99px;padding:6px 14px;margin-bottom:18px}
 .pill b{width:8px;height:8px;border-radius:50%;background:var(--coral)}
-.pitch p{color:var(--muted);font-size:18px;max-width:48ch;margin:18px 0 28px}
-.mk{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:520px;margin-bottom:28px}
-.mk div{padding:16px;border-radius:16px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(15,27,45,.05)}
-.mk b{display:block;font-size:18px;font-weight:800;margin-bottom:8px}
-.tags{display:flex;gap:6px;flex-wrap:wrap}
-.tag{font-size:13px;font-weight:700;padding:4px 10px;border-radius:99px;white-space:nowrap}
-.t-fin{background:var(--priSoft);color:var(--pri2)}.t-cyb{background:var(--coralSoft);color:#b23c18}
-.jobs{display:grid;gap:12px;max-width:520px}
-.job{display:flex;gap:14px;align-items:center;padding:14px 16px;background:#fff;border-radius:16px;border:1px solid var(--line);box-shadow:0 10px 24px rgba(15,27,45,.07)}
-.job:nth-child(2){margin-left:clamp(0px,4vw,40px)}
-.job .ic{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff}
-.job div{flex:1}.job strong{display:block;font-size:15px}.job small{color:var(--muted);font-size:13px}
-.job .sal{font-weight:700;font-size:14px;color:var(--ok);white-space:nowrap}
-.pitch .sample{font-size:13px;color:var(--muted);margin:10px 0 0}
-.card{background:var(--panel);border-radius:22px;padding:clamp(22px,3vw,34px);border:1px solid var(--line);box-shadow:0 30px 60px rgba(15,27,45,.10)}
-.card h2{font-size:24px;margin-bottom:4px}.card .sub{color:var(--muted);margin:0 0 18px;font-size:15px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;background:#eef2f6;border-radius:12px;padding:4px;margin-bottom:22px}
-.tabs button{border:0;background:none;min-height:42px;border-radius:9px;font:700 15px "Plus Jakarta Sans",sans-serif;color:var(--muted);cursor:pointer}
-.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(15,27,45,.12)}
-fieldset{border:0;padding:0;margin:0 0 18px}
-legend{font-weight:700;font-size:15px;margin-bottom:8px}
-.pick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.pick label{position:relative;display:block;cursor:pointer}
-.pick input{position:absolute;opacity:0;inset:0}
-.pick span{display:block;height:100%;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:#fff;transition:border-color .12s,background .12s}
-.pick span:hover{border-color:#9fd0d1}
-.pick strong{display:block;font-size:16px;font-weight:700}
-.pick small{display:block;color:var(--muted);font-size:14px;margin-top:2px}
-.pick input:checked+span{border-color:var(--pri);background:var(--priSoft);box-shadow:0 0 0 3px rgba(13,115,119,.12)}
-.pick input:focus-visible+span{outline:3px solid #f59a7c;outline-offset:2px}
+.search{max-width:860px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:8px;background:#fff;padding:8px;border-radius:18px;border:1px solid var(--line);box-shadow:0 20px 50px rgba(15,27,45,.10)}
+.search input,.search select{border:0;background:#f4f7fa;border-radius:12px;min-height:50px;padding:0 14px;font:16px "Plus Jakarta Sans",sans-serif;color:var(--ink)}
+.search input::placeholder{color:#64748b}
+.stats{display:flex;justify-content:center;gap:clamp(16px,4vw,48px);flex-wrap:wrap;margin-top:28px;color:var(--muted);font-size:15px}
+.stats b{display:block;color:var(--ink);font-size:24px;font-weight:800}
+.wrap{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.sec-h{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.sec-h p{margin:6px 0 0;color:var(--muted)}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.cat{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:16px;text-decoration:none;font-weight:700;transition:border-color .12s,transform .12s}
+.cat:hover{border-color:var(--pri);transform:translateY(-2px)}
+.cat span{font-size:13px;font-weight:700;color:var(--pri);background:var(--priSoft);border-radius:99px;padding:2px 10px}
+.list{display:grid;gap:12px}
+.job{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:16px;align-items:center;padding:18px;background:#fff;border-radius:18px;border:1px solid var(--line);text-decoration:none;transition:border-color .12s,transform .12s,box-shadow .12s}
+.job:hover{border-color:#9fd0d1;transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,27,45,.08)}
+.ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:17px;flex:none}
+.job strong{display:block;font-size:17px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 14px;color:var(--muted);font-size:14px;margin-top:4px}
+.right{text-align:right;display:grid;gap:6px;justify-items:end}
+.sal{font-weight:700;color:var(--ok);white-space:nowrap}
+.ago{font-size:13px;color:var(--muted)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.t-cyber{background:var(--coralSoft);color:var(--coralInk)}.t-tech{background:var(--priSoft);color:var(--pri2)}
+.jobs-grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:24px;align-items:start}
+.filters{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;position:sticky;top:84px}
+.filters h3{margin-bottom:14px}
 .f{display:grid;gap:6px;margin-bottom:14px}
-.f label{font-weight:700;font-size:15px}
-.f input{font:16px "Plus Jakarta Sans",sans-serif;min-height:48px;padding:0 14px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;color:var(--ink)}
+.f label,.f .lbl{font-weight:700;font-size:15px}
+.f input,.f select{font:16px "Plus Jakarta Sans",sans-serif;min-height:46px;padding:0 12px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;color:var(--ink);width:100%}
+.f input:focus,.f select:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px rgba(13,115,119,.15)}
 .f input::placeholder{color:#64748b}
-.f input:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px rgba(13,115,119,.15)}
-.err{color:#c2410c;font-size:14px;font-weight:600}
-.err:empty{display:none}
-.note{font-size:13px;color:var(--muted);margin:14px 0 0;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;inset:0}
+.chips span{display:inline-flex;align-items:center;min-height:38px;padding:0 12px;border-radius:99px;border:1.5px solid var(--line);font-size:14px;font-weight:600}
+.chips input:checked+span{border-color:var(--pri);background:var(--priSoft);color:var(--pri2)}
+.chips input:focus-visible+span{outline:3px solid #f59a7c;outline-offset:2px}
+.count{color:var(--muted);margin:0}
+.empty{padding:40px;text-align:center;background:#fff;border:1px dashed #cbd5e1;border-radius:18px;color:var(--muted)}
+.sort{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:15px}
+.sort select{font:15px "Plus Jakarta Sans",sans-serif;min-height:46px;border-radius:12px;border:1.5px solid #cbd5e1;padding:0 10px;background:#fff;color:var(--ink)}
+.back{display:inline-flex;gap:6px;color:var(--pri);font-weight:700;text-decoration:none;margin-bottom:18px;min-height:44px;align-items:center}
+.detail{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.art{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,3vw,36px)}
+.art .head{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.art .head .ic{width:60px;height:60px;font-size:22px}
+.art h1{font-size:clamp(28px,4vw,40px)}
+.art h2{font-size:21px;margin:28px 0 10px}
+.art ul{margin:0;padding-left:20px}.art li{margin:6px 0}
+.art p{margin:0 0 10px}
+.side{display:grid;gap:16px;position:sticky;top:84px}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+.box h3{margin-bottom:12px}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin:0 0 18px}dt{color:var(--muted)}dd{margin:0;font-weight:600;text-align:right}
+.side .sal{white-space:normal}
+.visa{background:var(--priSoft);border-color:#cfe7e7}
+.visa p{margin:0;font-size:15px}
+.sim{display:block;text-decoration:none;padding:10px 0;border-top:1px solid var(--line)}.sim:first-child{border-top:0;padding-top:0}
+.sim:hover strong{color:var(--pri)}
+.certs{display:flex;flex-wrap:wrap;gap:6px}
+.cert{font-size:14px;font-weight:700;padding:6px 12px;border-radius:10px;background:#f4f7fa;border:1px solid var(--line)}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;box-shadow:0 10px 30px rgba(0,0,0,.2);z-index:9;max-width:calc(100% - 32px)}
+.auth{max-width:480px;margin:0 auto}
+.card{background:#fff;border-radius:22px;padding:clamp(22px,3vw,34px);border:1px solid var(--line);box-shadow:0 30px 60px rgba(15,27,45,.10)}
+.card h2{font-size:26px;margin-bottom:4px}.card .sub{color:var(--muted);margin:0 0 20px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:#eef2f6;border-radius:12px;padding:4px;margin-bottom:22px}
+.tabs a{display:grid;place-items:center;min-height:42px;border-radius:9px;font-weight:700;font-size:15px;color:var(--muted);text-decoration:none}
+.tabs a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(15,27,45,.12)}
+.err{color:#c2410c;font-size:14px;font-weight:600}.err:empty{display:none}
 .wide{width:100%}
-.home{max-width:1240px;margin:0 auto;padding:clamp(28px,4vw,56px) max(5vw,16px)}
-.welcome{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;margin-bottom:28px;padding:28px;border-radius:22px;background:linear-gradient(120deg,#dff3f7,#fdf0ea)}
-.welcome p{margin:8px 0 0;color:var(--muted)}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
-.box{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 6px 18px rgba(15,27,45,.05)}
-.box h3{margin-bottom:10px}
-.box ul{margin:0;padding-left:18px;color:var(--muted)}
-.box li{margin:6px 0}
-.spec{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
-.spec:first-of-type{border-top:0}
-.off{color:var(--muted);font-size:13px;font-weight:600;background:#eef2f6;padding:4px 10px;border-radius:99px}
-.on{color:var(--ok);font-weight:700;font-size:13px;background:var(--okSoft);padding:4px 10px;border-radius:99px}
-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}dt{color:var(--muted)}dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.mobile-filter{display:none}
+footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--muted);font-size:14px;text-align:center;background:#fff}
 [hidden]{display:none!important}
-@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}.pitch p{font-size:17px}}
-@media(max-width:600px){.jobs,.pitch .sample{display:none}}
-@media(max-width:440px){.pick,.mk{grid-template-columns:1fr}.top nav .ghost{display:none}.job:nth-child(2){margin-left:0}}
+@media(max-width:960px){.jobs-grid,.detail{grid-template-columns:minmax(0,1fr)}.filters,.side{position:static}
+ .filters{display:none}.filters.open{display:block}.mobile-filter{display:inline-flex}}
+@media(max-width:640px){.search{grid-template-columns:1fr}.job{grid-template-columns:auto minmax(0,1fr)}
+ .right{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-start;text-align:left}
+ .top .nl,.top .hide-sm{display:none}.top nav{flex-wrap:nowrap}.hero p.lead{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 <header class="top">
- <a class="logo" href="#signup"><i>T</i>TalentBridge</a>
+ <a class="logo" href="#home"><i>T</i>TalentBridge</a>
  <nav id="nav"></nav>
 </header>
 
 <main>
-<section class="hero" id="authView">
- <div class="grid">
-  <div class="pitch">
-   <span class="pill"><b></b>Specialist hiring, two fields only</span>
-   <h1>Fintech and cybersecurity jobs in <em>India and the UAE</em></h1>
-   <p>Job seekers find roles that match their market. Employers reach candidates who already know the field.</p>
-   <div class="mk" aria-label="Markets and specialisations">
-    <div><b>India</b><span class="tags"><span class="tag t-fin">Fintech</span></span></div>
-    <div><b>UAE</b><span class="tags"><span class="tag t-fin">Fintech</span><span class="tag t-cyb">Cybersecurity</span></span></div>
+<section id="vHome">
+ <div class="wash hero">
+  <span class="pill"><b></b>Cybersecurity and tech jobs, Gulf only</span>
+  <h1>Find your next <em>cyber or tech role</em> in the Gulf</h1>
+  <p class="lead">Hand-picked roles in the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman, with the certifications and visa details you need on every listing.</p>
+  <form class="search" id="homeSearch" role="search">
+   <input id="hq" aria-label="Job title, skill or certification" placeholder="Job title, skill or certification">
+   <select id="hloc" aria-label="Location"></select>
+   <button class="btn pri" type="submit">Search jobs</button>
+  </form>
+  <div class="stats" id="stats"></div>
+ </div>
+ <div class="wrap">
+  <div class="sec-h"><div><h2>Browse by role</h2><p>Every listing is cybersecurity or tech.</p></div></div>
+  <div class="cats" id="cats"></div>
+ </div>
+ <div class="wrap" style="padding-top:0">
+  <div class="sec-h"><div><h2>Latest jobs</h2><p>Example listings for the prototype.</p></div><a class="btn ghost" href="#jobs">See all jobs</a></div>
+  <div class="list" id="latest"></div>
+ </div>
+</section>
+
+<section id="vJobs" hidden>
+ <div class="wrap">
+  <div class="sec-h"><div><h2>Jobs</h2><p class="count" id="count"></p></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn ghost mobile-filter" id="toggleF" aria-expanded="false" aria-controls="filters">Filters</button>
+    <label class="sort">Sort <select id="sort"><option value="new">Newest</option><option value="pay">Highest salary</option><option value="exp">Least experience</option></select></label>
    </div>
-   <div class="jobs" aria-label="Example jobs">
-    <div class="job"><span class="ic" style="background:#0d7377">₹</span><div><strong>Payments Product Analyst</strong><small>Fintech · Bengaluru, India</small></div><span class="sal">₹18–24 L</span></div>
-    <div class="job"><span class="ic" style="background:#f0643c">◆</span><div><strong>SOC Analyst, Level 2</strong><small>Cybersecurity · Dubai, UAE</small></div><span class="sal">AED 22k/mo</span></div>
-    <div class="job"><span class="ic" style="background:#2f7de1">$</span><div><strong>Risk and Compliance Lead</strong><small>Fintech · Abu Dhabi, UAE</small></div><span class="sal">AED 35k/mo</span></div>
-   </div>
-   <p class="sample">Example listings for the prototype.</p>
   </div>
-
-  <div class="card">
-   <h2>Get started</h2><p class="sub">Create an account or log in.</p>
-   <div class="tabs" role="tablist">
-    <button role="tab" id="tSignup" aria-selected="true" aria-controls="signupForm">Sign up</button>
-    <button role="tab" id="tLogin" aria-selected="false" aria-controls="loginForm">Log in</button>
-   </div>
-
-   <form id="signupForm" novalidate>
-    <fieldset>
-     <legend>I am a</legend>
-     <div class="pick">
-      <label><input type="radio" name="role" value="seeker" checked><span><strong>Job seeker</strong><small>Find and apply for roles</small></span></label>
-      <label><input type="radio" name="role" value="employer"><span><strong>Employer</strong><small>Post jobs and hire</small></span></label>
-     </div>
-    </fieldset>
-    <fieldset>
-     <legend>My market</legend>
-     <div class="pick">
-      <label><input type="radio" name="market" value="IN" checked><span><strong>India</strong><small>Fintech</small></span></label>
-      <label><input type="radio" name="market" value="AE"><span><strong>UAE</strong><small>Fintech and cybersecurity</small></span></label>
-     </div>
-    </fieldset>
-    <div class="f"><label for="sName">Full name</label><input id="sName" autocomplete="name"><div class="err" id="eName"></div></div>
-    <div class="f" id="companyField" hidden><label for="sCompany">Company name</label><input id="sCompany" autocomplete="organization"><div class="err" id="eCompany"></div></div>
-    <div class="f"><label for="sEmail">Email</label><input id="sEmail" type="email" autocomplete="email"><div class="err" id="eEmail"></div></div>
-    <div class="f"><label for="sPass">Password</label><input id="sPass" type="password" autocomplete="new-password" placeholder="At least 8 characters"><div class="err" id="ePass"></div></div>
-    <button class="btn pri wide" type="submit" id="signupBtn">Create job seeker account</button>
-    <p class="note">Prototype: accounts are saved only in this browser.</p>
+  <div class="jobs-grid">
+   <form class="filters" id="filters">
+    <h3>Filter jobs</h3>
+    <div class="f"><label for="fq">Keyword</label><input id="fq" placeholder="e.g. SOC, AWS, CISSP"></div>
+    <div class="f"><span class="lbl">Field</span><div class="chips" id="fcat"></div></div>
+    <div class="f"><label for="frole">Role</label><select id="frole"></select></div>
+    <div class="f"><label for="floc">Location</label><select id="floc"></select></div>
+    <div class="f"><span class="lbl">Experience</span><div class="chips" id="fexp"></div></div>
+    <div class="f"><label for="fsal">Minimum salary</label><select id="fsal"></select></div>
+    <div class="f"><span class="lbl">Work type</span><div class="chips" id="fmode"></div></div>
+    <button class="btn ghost wide" type="reset">Clear filters</button>
    </form>
-
-   <form id="loginForm" novalidate hidden>
-    <div class="f"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="email"></div>
-    <div class="f"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password"></div>
-    <div class="err" id="eLogin"></div>
-    <button class="btn pri wide" type="submit" style="margin-top:6px">Log in</button>
-    <p class="note">No account yet? Switch to Sign up above.</p>
-   </form>
+   <div class="list" id="results"></div>
   </div>
  </div>
 </section>
 
-<section class="home" id="homeView" hidden></section>
+<section id="vJob" hidden><div class="wrap" id="jobBody"></div></section>
+
+<section id="vAuth" class="wash" hidden>
+ <div class="wrap auth">
+  <div class="card">
+   <h2 id="authTitle">Create your account</h2>
+   <p class="sub" id="authSub">Save jobs, apply and track applications.</p>
+   <div class="tabs"><a href="#signup" id="tS">Sign up</a><a href="#login" id="tL">Log in</a></div>
+   <form id="signupForm" novalidate>
+    <div class="f"><label for="sName">Full name</label><input id="sName" autocomplete="name"><div class="err" id="eName"></div></div>
+    <div class="f"><label for="sEmail">Email</label><input id="sEmail" type="email" autocomplete="email"><div class="err" id="eEmail"></div></div>
+    <div class="f"><label for="sPass">Password</label><input id="sPass" type="password" autocomplete="new-password" placeholder="At least 8 characters"><div class="err" id="ePass"></div></div>
+    <button class="btn pri wide" type="submit">Create account</button>
+   </form>
+   <form id="loginForm" novalidate>
+    <div class="f"><label for="lEmail">Email</label><input id="lEmail" type="email" autocomplete="email"></div>
+    <div class="f"><label for="lPass">Password</label><input id="lPass" type="password" autocomplete="current-password"></div>
+    <div class="err" id="eLogin"></div>
+    <button class="btn pri wide" type="submit" style="margin-top:6px">Log in</button>
+   </form>
+   <p class="note" style="text-align:center">Prototype: accounts are saved only in this browser.</p>
+  </div>
+ </div>
+</section>
 </main>
+<footer>TalentBridge prototype · Example listings and companies are made up for demonstration.</footer>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script>
 {
-const SPECS={IN:['Fintech'],AE:['Fintech','Cybersecurity']};
-const ALL=['Fintech','Cybersecurity'];
-const MARKET={IN:'India',AE:'UAE'};
-const ROLE={seeker:'Job seeker',employer:'Employer'};
-const K_USERS='tb.users.v1',K_SESSION='tb.session.v1';
-const mem={};
-const store={
- get(k){try{const v=localStorage.getItem(k);return v==null?mem[k]??null:JSON.parse(v)}catch(e){return mem[k]??null}},
- set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
- del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}
-};
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COUNTRY={AE:{n:'UAE',c:'AED',r:3.67},SA:{n:'Saudi Arabia',c:'SAR',r:3.75},QA:{n:'Qatar',c:'QAR',r:3.64},KW:{n:'Kuwait',c:'KWD',r:.307},BH:{n:'Bahrain',c:'BHD',r:.376},OM:{n:'Oman',c:'OMR',r:.385}};
+const EXP=['0–2 years','3–5 years','6–9 years','10+ years'];
+const COLORS=['#0d7377','#f0643c','#2f7de1','#0e7490','#0d7a4f','#c2410c','#1d4ed8','#be185d'];
+// [id,title,company,city,country,field,role,expBand,usdMin,usdMax,mode,daysAgo,certs,skills]
+const RAW=[
+[1,'SOC Analyst, Level 2','Falcon Shield Security','Dubai','AE','Cybersecurity','Security operations',1,5200,6800,'On-site',1,['CompTIA Security+','GIAC GCIH'],['Splunk or QRadar','Incident triage','Windows and Linux logs']],
+[2,'Penetration Tester','Redline Labs','Riyadh','SA','Cybersecurity','Offensive security',1,7000,9500,'Hybrid',2,['OSCP','CEH'],['Web and API testing','Active Directory attacks','Report writing']],
+[3,'Cloud Security Engineer','Nimbus Gulf','Abu Dhabi','AE','Cybersecurity','Cloud security',2,9500,13000,'Hybrid',3,['AWS Security Specialty','CCSP'],['AWS and Azure','Terraform','CSPM tools']],
+[4,'GRC Analyst','Pearl Assurance','Doha','QA','Cybersecurity','Governance, risk and compliance',1,5500,7500,'On-site',4,['ISO 27001 Lead Implementer','CISA'],['NCSA and ISO 27001','Risk registers','Policy writing']],
+[5,'Incident Responder','Sentinel Arabia','Jeddah','SA','Cybersecurity','Security operations',2,8500,11500,'On-site',5,['GIAC GCFA','GIAC GCIH'],['Digital forensics','EDR tools','Malware triage']],
+[6,'Identity and Access Management Engineer','Oasis Digital Bank','Manama','BH','Cybersecurity','Identity and access',1,6000,8000,'Hybrid',6,['SailPoint IdentityIQ','CISSP'],['SailPoint or Okta','Entra ID','Privileged access']],
+[7,'OT Security Engineer','Dunes Energy Systems','Dammam','SA','Cybersecurity','OT and industrial security',2,10000,14000,'On-site',7,['GICSP','IEC 62443'],['SCADA and ICS','Network segmentation','Nozomi or Claroty']],
+[8,'Security Architect','Crescent Telecom','Dubai','AE','Cybersecurity','Security architecture',3,15000,20000,'Hybrid',8,['CISSP','SABSA'],['Zero trust design','Cloud and on-prem','Stakeholder reviews']],
+[9,'Junior SOC Analyst','Falcon Shield Security','Muscat','OM','Cybersecurity','Security operations',0,2600,3600,'On-site',2,['CompTIA Security+','CompTIA CySA+'],['SIEM basics','Ticketing','Shift work']],
+[10,'DevOps Engineer','Souq Cloud','Dubai','AE','Tech','DevOps and cloud',1,7000,9500,'Remote',1,['CKA','AWS Solutions Architect'],['Kubernetes','CI/CD','Terraform']],
+[11,'Network Engineer','Gulfnet Systems','Kuwait City','KW','Tech','Networking',1,4500,6200,'On-site',3,['CCNP Enterprise','Fortinet NSE 4'],['Cisco routing and switching','Firewalls','SD-WAN']],
+[12,'Full-stack Developer','Qafila Tech','Riyadh','SA','Tech','Software engineering',1,6500,9000,'Hybrid',4,[],['React','Node.js','PostgreSQL']],
+[13,'Data Engineer','Mirage Analytics','Doha','QA','Tech','Data and AI',2,8000,11000,'Hybrid',5,['Azure Data Engineer'],['Python and SQL','Spark','Airflow']],
+[14,'IT Support Specialist','Corniche Health','Abu Dhabi','AE','Tech','IT support',0,2200,3000,'On-site',6,['CompTIA A+','ITIL 4'],['Microsoft 365','Endpoint management','Arabic is a plus']],
+[15,'Machine Learning Engineer','Mirage Analytics','Dubai','AE','Tech','Data and AI',2,11000,15000,'Hybrid',9,[],['Python','LLM applications','MLOps']],
+[16,'Head of Information Security','Oasis Digital Bank','Riyadh','SA','Cybersecurity','Security leadership',3,22000,30000,'On-site',10,['CISSP','CISM'],['SAMA cyber security framework','Team leadership','Board reporting']],
+[17,'Cloud Infrastructure Engineer','Nimbus Gulf','Manama','BH','Tech','DevOps and cloud',1,5500,7500,'Hybrid',11,['AWS Solutions Architect','Azure Administrator'],['AWS or Azure','Linux','Scripting']],
+[18,'Application Security Engineer','Qafila Tech','Dubai','AE','Cybersecurity','Application security',2,9000,12500,'Remote',12,['OSWE','CSSLP'],['Secure code review','SAST and DAST','Threat modelling']]
+];
+const VISA={AE:'Employer-sponsored UAE employment visa and Emirates ID, usually with health insurance. Senior specialists may qualify for a Golden Visa.',SA:'Employer-sponsored Saudi work visa and iqama (residence permit). Some government-sector security roles are open to Saudi nationals only.',QA:'Employer-sponsored Qatar work visa and Qatar ID (QID).',KW:'Employer-sponsored Kuwait work visa and civil ID.',BH:'Employer-sponsored Bahrain work visa issued through the LMRA.',OM:'Employer-sponsored Oman employment visa and resident card.'};
+const JOBS=RAW.map(([id,title,company,city,country,cat,role,exp,min,max,mode,ago,certs,skills])=>({id,title,company,city,country,cat,role,exp,min,max,mode,ago,certs,skills}));
+const ROLES=[...new Set(JOBS.map(j=>j.role))].sort();
+const CITIES=[...new Set(JOBS.map(j=>j.city+'|'+j.country))].sort();
+
 const $=id=>document.getElementById(id);
-async function hash(p){
- try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('tb:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
- catch(e){return 'plain:'+p}
-}
-const users=()=>store.get(K_USERS)||[];
-const current=()=>{const e=store.get(K_SESSION);return users().find(u=>u.email===e)||null};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('en-US');
+const local=(usd,co)=>{const x=usd*COUNTRY[co].r;return x<10000?Math.round(x/10)*10:Math.round(x/500)*500};
+const money=j=>COUNTRY[j.country].c+' '+fmt(local(j.min,j.country))+'–'+fmt(local(j.max,j.country))+' / month';
+const color=j=>COLORS[[...j.company].reduce((a,ch)=>a+ch.charCodeAt(0),0)%COLORS.length];
+const initials=s=>s.split(' ').slice(0,2).map(w=>w[0]).join('');
+const ago=d=>d===1?'1 day ago':d+' days ago';
+const place=j=>j.city+', '+COUNTRY[j.country].n;
+const tag=c=>`<span class="tag ${c==='Cybersecurity'?'t-cyber':'t-tech'}">${c}</span>`;
+function card(j){return `<a class="job" href="#job-${j.id}"><span class="ic" style="background:${color(j)}">${esc(initials(j.company))}</span>
+ <div><strong>${esc(j.title)}</strong><div class="meta"><span>${esc(j.company)}</span><span>${esc(place(j))}</span><span>${EXP[j.exp]}</span><span>${esc(j.mode)}</span></div></div>
+ <div class="right">${tag(j.cat)}<span class="sal">${money(j)}</span><span class="ago">${ago(j.ago)}</span></div></a>`}
 
-function tab(which){
- const s=which==='signup';
- $('tSignup').setAttribute('aria-selected',s);$('tLogin').setAttribute('aria-selected',!s);
- $('signupForm').hidden=!s;$('loginForm').hidden=s;
-}
-$('tSignup').onclick=()=>{location.hash='signup'};
-$('tLogin').onclick=()=>{location.hash='login'};
+const mem={};
+const store={get(k){try{const v=localStorage.getItem(k);return v==null?mem[k]??null:JSON.parse(v)}catch(e){return mem[k]??null}},
+ set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}};
+const K_U='tb.gulf.users.v1',K_S='tb.gulf.session.v1';
+const users=()=>store.get(K_U)||[];
+const me=()=>{const e=store.get(K_S);return users().find(u=>u.email===e)||null};
+async function hash(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('tb:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'plain:'+p}}
+let toastT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},3400)}
 
-const sf=$('signupForm');
-function syncRole(){
- const r=sf.role.value;
- $('companyField').hidden=r!=='employer';
- $('signupBtn').textContent='Create '+ROLE[r].toLowerCase()+' account';
-}
-sf.addEventListener('change',syncRole);
+// home
+const locOpts='<option value="">All Gulf countries</option><optgroup label="Countries">'+Object.entries(COUNTRY).map(([k,v])=>`<option value="${k}">${v.n}</option>`).join('')+'</optgroup><optgroup label="Cities">'+CITIES.map(c=>{const[ci,co]=c.split('|');return `<option value="${esc(ci)}">${esc(ci)}, ${COUNTRY[co].n}</option>`}).join('')+'</optgroup>';
+$('hloc').innerHTML=locOpts;$('floc').innerHTML=locOpts;
+$('stats').innerHTML=`<span><b>${JOBS.length}</b>open roles</span><span><b>${Object.keys(COUNTRY).length}</b>Gulf countries</span><span><b>${new Set(JOBS.map(j=>j.company)).size}</b>hiring companies</span>`;
+$('cats').innerHTML=ROLES.map(r=>`<a class="cat" href="#jobs" data-role="${esc(r)}">${esc(r)}<span>${JOBS.filter(j=>j.role===r).length}</span></a>`).join('');
+$('cats').addEventListener('click',e=>{const a=e.target.closest('[data-role]');if(a){F.reset();$('frole').value=a.dataset.role}});
+$('latest').innerHTML=[...JOBS].sort((a,b)=>a.ago-b.ago).slice(0,5).map(card).join('');
+$('homeSearch').addEventListener('submit',e=>{e.preventDefault();F.reset();$('fq').value=$('hq').value;$('floc').value=$('hloc').value;if(location.hash==='#jobs')drawList();else location.hash='jobs'});
 
-sf.addEventListener('submit',async ev=>{
- ev.preventDefault();
- const role=sf.role.value,market=sf.market.value;
- const name=$('sName').value.trim(),company=$('sCompany').value.trim();
- const email=$('sEmail').value.trim().toLowerCase(),pass=$('sPass').value;
- const errs={eName:'',eCompany:'',eEmail:'',ePass:''};
- if(!name)errs.eName='Enter your name.';
- if(role==='employer'&&!company)errs.eCompany='Enter your company name.';
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))errs.eEmail='Enter a valid email address.';
- else if(users().some(u=>u.email===email))errs.eEmail='An account with this email already exists. Log in instead.';
- if(pass.length<8)errs.ePass='Use at least 8 characters.';
- for(const k in errs)$(k).textContent=errs[k];
- if(Object.values(errs).some(Boolean))return;
- const u={email,name,role,market,company:role==='employer'?company:'',pw:await hash(pass),created:new Date().toLocaleString()};
- store.set(K_USERS,[...users(),u]);store.set(K_SESSION,email);
- sf.reset();syncRole();location.hash='home';render();
+// filters
+const F=$('filters');
+$('frole').innerHTML='<option value="">All roles</option>'+ROLES.map(r=>`<option>${esc(r)}</option>`).join('');
+const chip=(name,vals)=>vals.map(([v,l])=>`<label><input type="checkbox" name="${name}" value="${v}"><span>${l}</span></label>`).join('');
+$('fcat').innerHTML=chip('cat',[['Cybersecurity','Cybersecurity'],['Tech','Tech']]);
+$('fexp').innerHTML=chip('exp',EXP.map((e,i)=>[i,e]));
+$('fmode').innerHTML=chip('mode',[['On-site','On-site'],['Hybrid','Hybrid'],['Remote','Remote']]);
+$('fsal').innerHTML='<option value="0">Any salary</option>'+[3000,5000,8000,12000,20000].map(v=>`<option value="${v}">AED ${fmt(Math.round(v*3.67/1000)*1000)}+ a month (about $${fmt(v)})</option>`).join('');
+const checked=n=>[...F.querySelectorAll(`input[name=${n}]:checked`)].map(i=>i.value);
+function drawList(){
+ const q=$('fq').value.trim().toLowerCase(),role=$('frole').value,loc=$('floc').value,sal=+$('fsal').value;
+ const cats=checked('cat'),exps=checked('exp').map(Number),modes=checked('mode');
+ const r=JOBS.filter(j=>(!q||[j.title,j.company,j.role,j.city,COUNTRY[j.country].n,...j.certs,...j.skills].join(' ').toLowerCase().includes(q))
+  &&(!role||j.role===role)&&(!loc||j.country===loc||j.city===loc)&&(!cats.length||cats.includes(j.cat))
+  &&(!exps.length||exps.includes(j.exp))&&(!modes.length||modes.includes(j.mode))&&j.max>=sal);
+ const s=$('sort').value;
+ r.sort(s==='pay'?(a,b)=>b.max-a.max:s==='exp'?(a,b)=>a.exp-b.exp||a.ago-b.ago:(a,b)=>a.ago-b.ago);
+ $('count').textContent=r.length+' of '+JOBS.length+' jobs';
+ $('results').innerHTML=r.length?r.map(card).join(''):'<div class="empty"><h3>No jobs match these filters</h3><p>Try removing a filter or searching for a broader keyword.</p></div>';
+}
+F.addEventListener('input',drawList);F.addEventListener('change',drawList);
+F.addEventListener('reset',()=>setTimeout(drawList));
+F.addEventListener('submit',e=>e.preventDefault());
+$('sort').addEventListener('change',drawList);
+$('toggleF').addEventListener('click',()=>{const o=F.classList.toggle('open');$('toggleF').setAttribute('aria-expanded',o)});
+
+// job page
+function resp(j){
+ const base={Cybersecurity:['Protect systems and data against live threats','Work with IT and engineering teams to fix weaknesses','Document findings and report to security leadership'],Tech:['Build and run reliable systems','Work with product and security teams on delivery','Document and improve how the team works']}[j.cat];
+ return ['Own day-to-day '+j.role.toLowerCase()+' work using '+j.skills[0],...base];
+}
+function jobHTML(j){
+ const sim=JOBS.filter(x=>x.id!==j.id&&x.role===j.role).concat(JOBS.filter(x=>x.id!==j.id&&x.role!==j.role&&x.cat===j.cat)).slice(0,3);
+ const c=COUNTRY[j.country];
+ return `<a class="back" href="#jobs">← Back to jobs</a>
+ <div class="detail"><article class="art">
+  <div class="head"><span class="ic" style="background:${color(j)}">${esc(initials(j.company))}</span><div><div style="font-weight:700">${esc(j.company)}</div><div class="meta" style="margin:0"><span>${esc(place(j))}</span><span>Posted ${ago(j.ago)}</span></div></div></div>
+  <h1>${esc(j.title)}</h1>
+  <div class="meta" style="margin-top:12px">${tag(j.cat)}<span class="tag" style="background:#f4f7fa;color:var(--ink)">${esc(j.role)}</span></div>
+  <h2>About the role</h2>
+  <p>${esc(j.company)} is hiring a ${esc(j.title)} for its team in ${esc(j.city)}. You will work on ${esc(j.role.toLowerCase())} across ${esc(c.n)} and the wider Gulf.</p>
+  <h2>What you'll do</h2><ul>${resp(j).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <h2>What you need</h2><ul><li>${EXP[j.exp]} of experience in ${esc(j.role.toLowerCase())}</li>${j.skills.map(x=>`<li>${esc(x)}</li>`).join('')}<li>Clear written and spoken English</li></ul>
+  ${j.certs.length?`<h2>Certifications that help</h2><div class="certs">${j.certs.map(x=>`<span class="cert">${esc(x)}</span>`).join('')}</div>`:''}
+  <p class="note" style="margin-top:24px">Example listing for the prototype.</p>
+ </article>
+ <aside class="side">
+  <div class="box"><dl><dt>Salary</dt><dd class="sal">${money(j)}</dd><dt>In USD</dt><dd>$${fmt(j.min)}–${fmt(j.max)}</dd><dt>Experience</dt><dd>${EXP[j.exp]}</dd><dt>Work type</dt><dd>${esc(j.mode)}</dd><dt>Location</dt><dd>${esc(place(j))}</dd></dl>
+   <div style="display:grid;gap:8px"><button class="btn pri wide" data-act="apply">Apply now</button><button class="btn ghost wide" data-act="save">Save job</button></div></div>
+  <div class="box visa"><h3>Visa in ${esc(c.n)}</h3><p>${esc(VISA[j.country])}</p></div>
+  ${sim.length?`<div class="box"><h3>Similar jobs</h3>${sim.map(x=>`<a class="sim" href="#job-${x.id}"><strong style="display:block">${esc(x.title)}</strong><span class="meta" style="margin:0">${esc(place(x))} · ${money(x)}</span></a>`).join('')}</div>`:''}
+ </aside></div>`;
+}
+$('jobBody').addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const act=b.dataset.act==='apply'?'apply':'save jobs';
+ if(!me()){toast('Create a free account or log in to '+act+'.');location.hash='signup';return}
+ toast(act==='apply'?'Applying with a CV arrives in the next step.':'Saving jobs arrives in the next step.');
 });
 
-$('loginForm').addEventListener('submit',async ev=>{
- ev.preventDefault();
- const email=$('lEmail').value.trim().toLowerCase(),pw=await hash($('lPass').value);
- const u=users().find(x=>x.email===email);
+// auth
+$('signupForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const name=$('sName').value.trim(),email=$('sEmail').value.trim().toLowerCase(),pass=$('sPass').value;
+ const er={eName:name?'':'Enter your name.',eEmail:!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)?'Enter a valid email address.':users().some(u=>u.email===email)?'An account with this email already exists. Log in instead.':'',ePass:pass.length<8?'Use at least 8 characters.':''};
+ for(const k in er)$(k).textContent=er[k];
+ if(Object.values(er).some(Boolean))return;
+ store.set(K_U,[...users(),{name,email,pw:await hash(pass),role:'seeker',created:new Date().toLocaleString()}]);store.set(K_S,email);
+ e.target.reset();toast('Welcome, '+name.split(' ')[0]+'. Your account is ready.');location.hash='jobs';
+});
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const email=$('lEmail').value.trim().toLowerCase(),pw=await hash($('lPass').value),u=users().find(x=>x.email===email);
  if(!u||u.pw!==pw){$('eLogin').textContent='Email or password is not right.';return}
- $('eLogin').textContent='';$('loginForm').reset();
- store.set(K_SESSION,email);location.hash='home';render();
+ $('eLogin').textContent='';e.target.reset();store.set(K_S,email);toast('Welcome back, '+u.name.split(' ')[0]+'.');location.hash='jobs';
 });
 
-function homeHTML(u){
- const allowed=SPECS[u.market];
- const specs=ALL.map(s=>`<div class="spec"><span>${s}</span>${allowed.includes(s)?'<span class="on">Available</span>':'<span class="off">Not in '+MARKET[u.market]+'</span>'}</div>`).join('');
- const next=u.role==='seeker'
-  ?['Browse '+allowed.join(' and ').toLowerCase()+' jobs in '+MARKET[u.market],'Build your profile and upload a CV','Apply and track your applications']
-  :['Post '+allowed.join(' or ').toLowerCase()+' jobs for '+MARKET[u.market],'Review applicants on your dashboard','Shortlist and contact candidates'];
- return `<div class="welcome"><div><h2>Welcome, ${esc(u.name.split(' ')[0])}</h2>
-  <p>${ROLE[u.role]} account${u.company?' for '+esc(u.company):''} · ${MARKET[u.market]} market</p></div>
-  <button class="btn ghost" id="logoutBtn">Log out</button></div>
-  <div class="cols">
-   <div class="box"><h3>Your specialisations</h3>${specs}</div>
-   <div class="box"><h3>Coming next</h3><ul>${next.map(x=>'<li>'+esc(x)+'</li>').join('')}</ul></div>
-   <div class="box"><h3>Account</h3><dl><dt>Email</dt><dd>${esc(u.email)}</dd><dt>Role</dt><dd>${ROLE[u.role]}</dd><dt>Market</dt><dd>${MARKET[u.market]}</dd><dt>Joined</dt><dd>${esc(u.created)}</dd></dl></div>
-  </div>`;
+// router
+function nav(view){
+ const u=me();
+ $('nav').innerHTML=`<a class="nl" href="#home" ${view==='home'?'aria-current="page"':''}>Home</a><a class="nl" href="#jobs" ${view==='jobs'||view==='job'?'aria-current="page"':''}>Jobs</a>`+
+  (u?`<span class="nl" style="color:var(--ink)">Hi, ${esc(u.name.split(' ')[0])}</span><button class="btn ghost" id="out">Log out</button>`:`<a class="btn ghost hide-sm" href="#login">Log in</a><a class="btn pri" href="#signup">Sign up</a>`);
+ const o=$('out');if(o)o.onclick=()=>{store.del(K_S);toast('You are logged out.');route()};
 }
-
-function logout(){store.del(K_SESSION);location.hash='login';render()}
-
-function render(){
- const u=current();let h=location.hash.slice(1);
- if(u&&h!=='home')h='home';
- if(!u&&h==='home')h='signup';
- const home=h==='home';
- $('authView').hidden=home;$('homeView').hidden=!home;
- if(home){$('homeView').innerHTML=homeHTML(u);$('logoutBtn').onclick=logout;
-  $('nav').innerHTML='<button class="btn ghost" id="navOut">Log out</button>';$('navOut').onclick=logout}
- else{tab(h==='login'?'login':'signup');
-  $('nav').innerHTML='<a class="btn ghost" href="#login">Log in</a><a class="btn pri" href="#signup">Sign up</a>'}
+function route(){
+ const h=location.hash.slice(1)||'home';let view=h;
+ const m=h.match(/^job-(\d+)$/),j=m&&JOBS.find(x=>x.id===+m[1]);
+ if(m)view=j?'job':'jobs';
+ if((h==='signup'||h==='login')&&me())view='jobs';
+ if(!['home','jobs','job','signup','login'].includes(view))view='home';
+ $('vHome').hidden=view!=='home';$('vJobs').hidden=view!=='jobs';$('vJob').hidden=view!=='job';$('vAuth').hidden=!(view==='signup'||view==='login');
+ if(view==='jobs')drawList();
+ if(view==='job')$('jobBody').innerHTML=jobHTML(j);
+ if(view==='signup'||view==='login'){const s=view==='signup';$('signupForm').hidden=!s;$('loginForm').hidden=s;
+  $('tS').toggleAttribute('aria-current',s);$('tL').toggleAttribute('aria-current',!s);
+  $('authTitle').textContent=s?'Create your account':'Welcome back';$('authSub').textContent=s?'Save jobs, apply and track applications.':'Log in to see your saved jobs and applications.'}
+ nav(view);window.scrollTo(0,0);
 }
-window.addEventListener('hashchange',render);
-syncRole();render();
+window.addEventListener('hashchange',route);
+route();
 }
 </script>
 </body>

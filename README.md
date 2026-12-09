@@ -1,15 +1,13 @@
 # Learning Recruitment Portal
 
-A specialist recruitment portal prototype for two specialisations:
+A focused job board for **cybersecurity and tech jobs in the Gulf** (UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman), run by a small team.
 
-| Market | Specialisations |
-|---|---|
-| India | Fintech |
-| UAE | Fintech, Cybersecurity |
+## Plan
+1. **Public job board** (done): home page with search, job list with filters (field, role, location, experience, salary, work type), full page per job with certifications and visa notes.
+2. **Job seeker accounts**: save jobs, apply with a CV, track application status, job alerts.
+3. **Team dashboard**: post jobs, review applicants, manage companies, check-ins, tasks, weekly reports, "what needs me today", admin roles.
+4. **Career help**: guides on certifications, visas and resources; AI CV-to-job matching.
 
-## Step 1 (this commit)
-- Sign up as a **job seeker** or an **employer**, choosing a market (India or UAE).
-- Log in / log out.
-- Home screen shows the account's role, market and allowed specialisations.
-
-Data is stored in the browser's `localStorage` for now (no backend). Open `index.html` in a browser to try it.
+## Notes
+- Single static `index.html`; open it in a browser. Data is sample data and accounts are stored in `localStorage` (no backend yet).
+- Listings and companies are made up for demonstration.
