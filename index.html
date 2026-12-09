@@ -868,6 +868,26 @@ a{text-underline-offset:4px;text-decoration-thickness:1px}
 .btn,.rail-foot .btn,.grp-l,.grp-flat .ni{min-height:44px!important}
 /* reveal only when armed by script, so content is never stuck hidden */
 html:not(.rv-on) .rv,html:not(.rv-on) .rv *,html:not(.rv-on) .split .wm>span{opacity:1!important;transform:none!important}
+
+/* ===== Three.js hero globe ===== */
+.hero{position:relative}
+.globe{position:relative;opacity:0;transition:opacity 1.4s var(--ease)}
+.globe.globe-on{opacity:1}
+.globe.globe-off{display:none}
+.globe canvas{display:block;width:100%!important;height:100%!important}
+.g-lab{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .4s;will-change:transform}
+.g-lab b{position:absolute;left:10px;top:-34px;white-space:nowrap;height:26px;display:inline-flex;align-items:center;padding:0 10px;border-radius:999px;background:#fff;border:1px solid #d3d0c3;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:11px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#232323}
+.g-lab.g-left b{left:auto;right:10px}
+.g-lab.g-down b{top:10px}
+.globe{-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent 100%);mask-image:radial-gradient(closest-side,#000 70%,transparent 100%)}
+@media(min-width:1000px){
+ .hero h1{max-width:9.6ch}
+ .hero .lead{max-width:440px!important}
+ .hero .search{max-width:600px!important}
+ .globe{position:absolute;right:clamp(0px,2vw,24px);top:200px;width:min(46vw,600px);aspect-ratio:1;pointer-events:auto}
+}
+@media(max-width:999px){.globe{height:340px;margin:24px calc(-1*clamp(20px,4vw,32px)) 0}}
+@media(max-width:620px){.globe{height:280px}}
 </style>
 </head>
 <body>
@@ -901,6 +921,7 @@ html:not(.rv-on) .rv,html:not(.rv-on) .rv *,html:not(.rv-on) .split .wm>span{opa
    <p class="sr" role="status" id="hStatus"></p>
   </form>
   <button type="button" class="see-how" id="seeHow">See how it works</button>
+  <div class="globe" id="globe" aria-hidden="true"></div>
   <div class="stats" id="stats"></div>
  </div>
  <div class="wrap" style="padding-top:8px;padding-bottom:0">
@@ -1662,7 +1683,12 @@ function toolView(k){
  f.addEventListener('submit',e=>{e.preventDefault();runTool(k)});
  const tf=$('tmFile');if(tf)tf.addEventListener('change',()=>{const x=tf.files[0];if(!x)return;const rd=new FileReader();rd.onload=()=>{$('tmCv').value=String(rd.result).slice(0,12000)};rd.readAsText(x)});
 }
-function route(keep){setTimeout(reveal,30);
+let globeLoaded=false;
+function loadGlobe(){if(globeLoaded)return;const el=document.getElementById('globe');if(!el||el.closest('[hidden]'))return;globeLoaded=true;
+ const go=()=>{const counts={};JOBS.forEach(j=>{counts[j.city]=(counts[j.city]||0)+1});
+  import('./js/globe.js').then(m=>m.mount(el,counts)).catch(()=>el.classList.add('globe-off'))};
+ ('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:1200}):setTimeout(go,300)}
+function route(keep){setTimeout(reveal,30);setTimeout(loadGlobe,60);
  const h=location.hash.slice(1)||'home';let view=h;const y=window.scrollY;
  if(ME.includes(h)&&!me()){pendingAfter=h;view='signup';toast('Log in to see your account.')}
  const m=h.match(/^job-(\d+)$/),j=m&&JOBS.find(x=>x.id===+m[1]);
