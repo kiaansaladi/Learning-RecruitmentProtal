@@ -361,6 +361,35 @@ footer{background:transparent;border:0}
 }
 @media(max-width:560px){.howto{grid-template-columns:1fr}.winpop{right:16px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){body::before,.badge,.badge svg,.badge::before,.badge::after,.confetti i,.enter,.enter *,.winpop{animation:none!important}}
+
+/* AI highlight */
+:root{--ai:linear-gradient(135deg,#0d7377 0%,#1597a0 45%,#f0643c 100%)}
+.ai-grp{margin-top:12px;padding:10px 6px 8px;border-radius:18px;background:linear-gradient(135deg,rgba(13,115,119,.14),rgba(240,100,60,.14));border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(13,115,119,.12);position:relative;overflow:hidden}
+.ai-grp::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,rgba(255,255,255,.55) 80%,transparent 90%);animation:sweep 6s linear infinite;pointer-events:none}
+@keyframes sweep{to{transform:rotate(360deg)}}
+.ai-grp>*{position:relative}
+.ai-grp .grp-l{display:flex;align-items:center;gap:6px;color:var(--pri2);font-size:13px}
+.ai-grp .grp-l svg{width:15px!important;height:15px!important;color:var(--coral);animation:twinkle 2.4s ease-in-out infinite}
+.free{margin-left:auto;font-size:11px;font-weight:800;color:#fff;background:var(--ai);padding:2px 8px;border-radius:99px}
+.ai-grp .ni svg{color:var(--pri)}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.25) rotate(15deg)}}
+.ai-btn{background:var(--ai)!important;color:#fff!important;box-shadow:0 8px 20px rgba(240,100,60,.25)!important;border:0!important}
+.ai-btn:hover{filter:brightness(1.06)}
+.ai-btn svg{animation:twinkle 2.4s ease-in-out infinite}
+.ai-band{border-radius:24px;padding:clamp(20px,3vw,32px);background:linear-gradient(135deg,rgba(13,115,119,.92),rgba(21,151,160,.88) 50%,rgba(240,100,60,.85));color:#fff;box-shadow:0 24px 60px rgba(13,115,119,.25);position:relative;overflow:hidden;backdrop-filter:var(--blur)}
+.ai-band::after{content:"";position:absolute;width:420px;height:420px;right:-120px;top:-180px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%);pointer-events:none}
+.ai-band h2{color:#fff;display:flex;align-items:center;gap:10px}
+.ai-band h2 svg{width:28px!important;height:28px!important;animation:twinkle 2.4s ease-in-out infinite}
+.ai-band>p{color:rgba(255,255,255,.92);margin:8px 0 18px;max-width:60ch}
+.ai-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;position:relative;z-index:1}
+.ai-tiles a{display:grid;gap:6px;align-content:start;padding:16px;border-radius:16px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);text-decoration:none;color:#fff;backdrop-filter:blur(10px);transition:background .15s,transform .15s}
+.ai-tiles a:hover{background:rgba(255,255,255,.26);transform:translateY(-2px)}
+.ai-tiles svg{width:22px!important;height:22px!important}
+.ai-tiles strong{font-size:16px}.ai-tiles span{font-size:14px;color:rgba(255,255,255,.88)}
+.ai-band .free{background:#fff;color:var(--coralInk);font-size:12px;margin:0}
+@media(max-width:1100px){.ai-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ai-tiles{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ai-grp::before,.ai-grp .grp-l svg,.ai-btn svg,.ai-band h2 svg{animation:none!important}}
 </style>
 </head>
 <body>
@@ -385,7 +414,12 @@ footer{background:transparent;border:0}
   </form>
   <div class="stats" id="stats"></div>
  </div>
- <div class="wrap" style="padding-top:8px">
+ <div class="wrap" style="padding-top:8px;padding-bottom:0">
+  <div class="ai-band"><div class="row" style="justify-content:space-between;position:relative;z-index:1"><h2 id="aiH"></h2><span class="free">Free for members · 20 uses a day</span></div>
+   <p style="position:relative;z-index:1">Four AI tools that do the hard part of a Gulf job search for you, in about 20 seconds each.</p>
+   <div class="ai-tiles" id="aiTiles"></div></div>
+ </div>
+ <div class="wrap" style="padding-top:clamp(28px,4vw,56px)">
   <div class="sec-h"><div><h2>How it works</h2><p>Four steps from search to offer.</p></div></div>
   <ol class="howto" id="howto"></ol>
  </div>
@@ -393,7 +427,6 @@ footer{background:transparent;border:0}
   <div class="sec-h"><div><h2>Latest jobs</h2><p>Example listings for the prototype.</p></div><a class="btn ghost" href="#jobs">See all jobs</a></div>
   <div class="list" id="latest"></div>
   <details class="acc"><summary>Browse jobs by role <small id="roleCount"></small></summary><div class="acc-b"><div class="cats" id="cats"></div></div></details>
-  <details class="acc"><summary>Free AI career tools <small>4 tools, 20 uses a day</small></summary><div class="acc-b"><p class="meta" style="display:block;margin:0 0 12px">Find your skill gaps, plan certifications, write a UAE-ready CV and score your match with any job.</p><a class="btn pri" href="#tools">Open AI tools</a></div></details>
  </div>
 </section>
 
@@ -611,7 +644,7 @@ function jobHTML(j){
 function actBtns(j){
  const d=myD(),app=d.apps.find(a=>a.jobId===j.id),sv=d.saved.includes(j.id);
  if(app)return `<div class="won">${badge('trophy')}<strong>You're in the running!</strong><p>Applied ${esc(app.date)}. We'll show every update here and in your applications.</p><a class="btn pri wide" href="#applications" style="margin-top:6px">Track my application</a></div>`;
- return `<span class="step-l">Step 1 · Check your fit</span><a class="btn ghost wide" href="#tool-match" data-match="${j.id}">${IC('percent')} Check my match with AI</a>
+ return `<span class="step-l">Step 1 · Check your fit</span><a class="btn ai-btn wide" href="#tool-match" data-match="${j.id}">${IC('sparkles')} Check my match with AI</a>
   <span class="step-l">Step 2 · Apply</span><button class="btn pri wide" data-act="apply" data-id="${j.id}">${IC('send')} Apply now</button>
   <button class="btn ghost wide" data-act="save" data-id="${j.id}" aria-pressed="${sv}">${IC('bookmark')} ${sv?'Saved for later':'Save for later'}</button>`;
 }
@@ -770,12 +803,12 @@ function nav(view){
  const u=me(),d=myD(),tm=tme(),nNew=u?d.alerts.reduce((s,a)=>s+newCount(d,a),0):0;
  const act=h=>h===view||(h==='jobs'&&view==='job')||(h==='guide-certs'&&view==='guides')||(h==='team'&&view==='team-login');
  const G=[['Find work',[['home','Home','home'],['jobs','Browse jobs','briefcase']]],
-  ['My job search',[['profile','Profile and CV','user'],['saved','Saved jobs','bookmark',u?d.saved.length:0],['applications','Applications','send',u?d.apps.length:0],['alerts','Job alerts','bell',nNew,true]]],
   ['AI career tools',[['tool-gap','Skill gap analysis','target'],['tool-certs','Certification picks','award'],['tool-resume','Resume builder','file'],['tool-match','Job match score','percent']]],
+  ['My job search',[['profile','Profile and CV','user'],['saved','Saved jobs','bookmark',u?d.saved.length:0],['applications','Applications','send',u?d.apps.length:0],['alerts','Job alerts','bell',nNew,true]]],
   ['Learn',[['guide-certs','Certifications','award'],['guide-visas','Visas','globe'],['guide-resources','Free resources','bulb']]]];
  if(tm){const apps=allApps(),open=T().tasks.filter(t=>t.who===tm.id&&t.status!=='Done').length;
   G.push(['Team · '+tm.role,[['team','Today','grid'],...[['team-applicants','Applicants','inbox',apps.filter(a=>a.status===0).length,true,'applicants'],['team-jobs','Jobs','briefcase',0,0,'jobs'],['team-companies','Companies','building',0,0,'companies'],['team-tasks','Tasks','check',open,0,'tasks'],['team-checkins','Check-ins','calendar',0,0,'checkins'],['team-reports','Weekly report','chart',0,0,'reports'],['team-members','Team and roles','shield',0,0,'members']].filter(x=>can(x[5]))]])}
- $('nav').innerHTML=G.map(([l,items])=>`<div class="grp" role="group" aria-label="${esc(l)}"><div class="grp-l">${esc(l)}</div>${items.map(([h,t,i,n,hot])=>`<a class="ni" href="#${h}" ${act(h)?'aria-current="page"':''}>${IC(i)}<span>${t}</span>${n?`<span class="cnt ${hot?'hot':''}">${n}</span>`:''}</a>`).join('')}</div>`).join('');
+ $('nav').innerHTML=G.map(([l,items])=>`<div class="grp ${l==='AI career tools'?'ai-grp':''}" role="group" aria-label="${esc(l)}"><div class="grp-l">${l==='AI career tools'?IC('sparkles')+esc(l)+'<span class="free">FREE</span>':esc(l)}</div>${items.map(([h,t,i,n,hot])=>`<a class="ni" href="#${h}" ${act(h)?'aria-current="page"':''}>${IC(i)}<span>${t}</span>${n?`<span class="cnt ${hot?'hot':''}">${n}</span>`:''}</a>`).join('')}</div>`).join('');
  $('railFoot').innerHTML=(u?`<div class="who"><span class="av">${esc(u.name[0]||'?')}</span><div><strong>${esc(u.name)}</strong><span>Job seeker</span></div><button class="iconbtn" id="out" title="Log out" aria-label="Log out">${IC('logout')}</button></div>`
   :`<a class="btn pri wide" href="#signup">Sign up free</a><a class="btn ghost wide" href="#login">Log in</a>`)+
   (tm?'':`<a class="ni" href="#team-login" style="font-size:14px">${IC('key')}<span>Team login</span></a>`);
@@ -1027,7 +1060,7 @@ function toolForm(k){
 function toolPage(k){
  const t=TOOLS[k],u=me();
  const body=!u?`<div class="out placeholder"><div><h3>Sign up free to use ${t.name}</h3><p>The AI tools are free for members, up to ${DAILY} uses a day.</p><a class="btn pri" href="#signup">Create free account</a></div></div>`
- :`<div class="tool-grid"><form class="box" id="toolForm" novalidate>${toolForm(k)}<div class="err" id="tErr"></div><button class="btn pri wide" type="submit" id="runBtn">${k==='tool-resume'?'Write my CV':k==='tool-match'?'Check my match':'Get recommendations'}</button></form>
+ :`<div class="tool-grid"><form class="box" id="toolForm" novalidate>${toolForm(k)}<div class="err" id="tErr"></div><button class="btn ai-btn wide" type="submit" id="runBtn">${IC('sparkles')} ${k==='tool-resume'?'Write my CV':k==='tool-match'?'Check my match':'Get recommendations'}</button></form>
   <div class="out" id="aiOut" aria-live="polite"><div class="placeholder"><p>Your results will show here.</p></div></div></div>`;
  return `<a class="back" href="#tools">← All AI tools</a>
  <div class="me-head"><div><h2>${t.name}</h2><p>${t.short}</p></div>${u?quota():''}</div>${body}
@@ -1135,7 +1168,8 @@ function route(keep){
  if(view==='signup'||view==='login'){const s=view==='signup';$('signupForm').hidden=!s;$('loginForm').hidden=s;
   $('tS').toggleAttribute('aria-current',s);$('tL').toggleAttribute('aria-current',!s);
   $('authTitle').textContent=s?'Create your account':'Welcome back';$('authSub').textContent=s?'Save jobs, apply and track applications.':'Log in to see your saved jobs and applications.'}
- if(view==='home'){$('latest').innerHTML=[...JOBS].sort((a,b)=>a.ago-b.ago).slice(0,4).map(card).join('');$('roleCount').textContent=ROLES.length+' roles';
+ if(view==='home'){$('aiH').innerHTML=IC('sparkles')+'AI career tools';
+  $('aiTiles').innerHTML=[['tool-gap','target','Skill gap analysis','The 4 to 6 skills you need for your target role.'],['tool-certs','award','Certification picks','3 to 5 real certs, in the right order.'],['tool-resume','file','Resume builder','A UAE-ready CV from your rough notes.'],['tool-match','percent','Job match score','See your match % with any job.']].map(([h,i,t,p])=>`<a href="#${h}">${IC(i)}<strong>${t}</strong><span>${p}</span></a>`).join('');$('latest').innerHTML=[...JOBS].sort((a,b)=>a.ago-b.ago).slice(0,4).map(card).join('');$('roleCount').textContent=ROLES.length+' roles';
   const steps=[['search','Find','Search by role, city and salary across six Gulf countries.','#jobs','Browse jobs'],['bookmark','Shortlist','Save the jobs you like and check your fit with AI.','#tool-match','Check a match'],['send','Apply','Send your CV in one step. Your profile fills it in.','#profile','Set up profile'],['trophy','Track','Follow every application from Submitted to Offer.','#applications','See applications']];
   $('howto').innerHTML=steps.map(([i,t,p,h,l],n)=>`<li><div class="n"><i>${IC(i)}</i>${n+1}. ${t}</div><p>${p}</p><a href="${h}">${l} →</a></li>`).join('')}
  nav(view);window.scrollTo(0,keep===true?y:0);
