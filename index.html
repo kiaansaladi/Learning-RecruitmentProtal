@@ -252,14 +252,126 @@ details pre{white-space:pre-wrap;font:13px/1.5 "Plus Jakarta Sans",sans-serif;ba
  .right{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:flex-start;text-align:left}
  .top .nl,.top .hide-sm{display:none}.top nav{flex-wrap:nowrap}.hero p.lead{font-size:17px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* ===== Design layer: frosted desktop app =====
+   Sidebar with labelled groups (Find work, My job search, AI career tools, Learn, Team), in the order a seeker works.
+   Frosted panels over a soft moving wash; win moments use a looping trophy badge. */
+:root{--glass:rgba(255,255,255,.6);--glass2:rgba(255,255,255,.78);--gline:rgba(255,255,255,.75);--blur:blur(22px) saturate(170%);--shadow:0 10px 30px rgba(15,27,45,.07)}
+body{background:#eaf2f5;min-height:100vh}
+body::before{content:"";position:fixed;inset:-10%;z-index:-1;pointer-events:none;
+ background:radial-gradient(36% 40% at 12% 18%,rgba(94,206,196,.55),transparent 70%),radial-gradient(32% 38% at 88% 14%,rgba(255,176,140,.55),transparent 70%),radial-gradient(40% 40% at 70% 88%,rgba(140,196,255,.5),transparent 70%),radial-gradient(30% 34% at 20% 85%,rgba(255,214,150,.45),transparent 70%);
+ filter:blur(30px);animation:drift 28s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate3d(3%,-2%,0) scale(1.05)}}
+.top,.mobile-filter{display:none!important}
+.app-shell{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;overflow-y:auto;padding:20px 14px;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.5);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-right:1px solid var(--gline);z-index:6}
+.rail .logo{padding:6px 10px 14px}
+.grp{margin-top:10px}
+.grp-l{font-size:12px;font-weight:700;color:#5b6678;padding:0 12px 6px;letter-spacing:.02em}
+.ni{display:flex;align-items:center;gap:12px;min-height:42px;padding:0 12px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;color:#243247;transition:background .15s,color .15s,transform .15s}
+.ni svg{flex:none;width:19px;height:19px;color:#5b6678;transition:color .15s,transform .2s}
+.ni:hover{background:rgba(255,255,255,.75)}.ni:hover svg{color:var(--pri);transform:scale(1.08)}
+.ni[aria-current]{background:#fff;color:var(--pri2);box-shadow:0 4px 14px rgba(13,115,119,.12)}
+.ni[aria-current] svg{color:var(--pri)}
+.ni .cnt{margin-left:auto;font-size:12px;font-weight:800;min-width:22px;height:22px;padding:0 6px;border-radius:99px;display:grid;place-items:center;background:rgba(13,115,119,.12);color:var(--pri2)}
+.ni .cnt.hot{background:var(--coral);color:#fff}
+.rail-foot{margin-top:auto;padding-top:14px;display:grid;gap:8px}
+.who{display:flex;align-items:center;gap:10px;padding:10px;border-radius:14px;background:var(--glass2);border:1px solid var(--gline)}
+.av{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--pri),#14a3a8)}
+.who div{flex:1;min-width:0}.who strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.who span{font-size:12px;color:var(--muted)}
+.iconbtn{appearance:none;border:0;background:transparent;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;cursor:pointer;color:#5b6678}
+.iconbtn:hover{background:rgba(255,255,255,.8);color:var(--pri)}
+.iconbtn svg{width:19px;height:19px}
+.mbar{display:none}
+main{min-width:0}
+/* frosted surfaces */
+.box,.card,.job,.cat,.tool,.app,.art,.filters,.out,.kpi,.alert-card,.guide,.dlg,.search,.empty,.ck,.task,.track,.res a,.item,.cvdoc,.file,.pick span,.howto li,.acc{background:var(--glass);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--gline);box-shadow:var(--shadow)}
+.me-head{background:linear-gradient(120deg,rgba(223,243,247,.75),rgba(253,240,234,.75));backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--gline)}
+.col{background:rgba(255,255,255,.35);backdrop-filter:var(--blur);border:1px solid var(--gline)}
+.wash{background:transparent}
+.scrim{background:rgba(15,27,45,.28);backdrop-filter:blur(6px)}
+.dlg{background:rgba(255,255,255,.82)}
+.toast{background:rgba(15,27,45,.86);backdrop-filter:blur(12px)}
+.filters,.side{top:24px}
+.f input,.f select,textarea,.search input,.search select,.sort select,.tbl select{background:rgba(255,255,255,.85)}
+.job:hover,.tool:hover,.cat:hover{background:rgba(255,255,255,.82)}
+.subnav,#subnav,.guide-nav{display:none!important}
+.team-band{background:linear-gradient(120deg,rgba(15,42,61,.92),rgba(13,93,97,.88));backdrop-filter:var(--blur)}
+.team-band .me-head{background:transparent;border:0;margin:0;padding:8px 10px}
+/* accordions */
+.acc{border-radius:16px;margin-top:12px;overflow:hidden}
+.acc>summary{list-style:none;display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:52px;padding:0 18px;cursor:pointer;font-weight:700;font-size:16px;color:var(--ink)}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"";margin-left:auto;flex:none;width:10px;height:10px;border-right:2.5px solid var(--pri);border-bottom:2.5px solid var(--pri);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s}
+.acc[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.acc>summary small{font-weight:500;color:var(--muted);font-size:14px;margin-left:8px}
+.acc>.acc-b{padding:0 18px 18px;animation:rise .3s ease both}
+.acc .acc{box-shadow:none}
+.art .acc{background:rgba(255,255,255,.5)}
+/* step-by-step */
+.howto{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.howto li{border-radius:18px;padding:18px;display:grid;gap:8px;align-content:start}
+.howto .n{display:flex;align-items:center;gap:10px;font-weight:800}
+.howto .n i{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:var(--pri);color:#fff}
+.howto .n i svg{width:18px;height:18px}
+.howto p{margin:0;color:var(--muted);font-size:15px}
+.howto a{font-weight:700;color:var(--pri);font-size:14px}
+/* key facts strip on job page */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.facts div{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.65);border:1px solid var(--gline)}
+.facts span{display:block;font-size:13px;color:var(--muted)}.facts b{display:block;font-size:15px}
+.cta{display:grid;gap:8px}
+.step-l{font-size:12px;font-weight:700;color:var(--muted);margin:2px 0 2px}
+/* win moments */
+.won{display:grid;justify-items:center;text-align:center;gap:6px;padding:18px;border-radius:16px;background:linear-gradient(135deg,rgba(231,246,238,.9),rgba(230,244,244,.9));border:1px solid #bfe5cf}
+.won strong{font-size:18px}.won p{margin:0;color:var(--muted);font-size:14px}
+.badge{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,#0d7a4f,#14a3a8);animation:pop 2.4s ease-in-out infinite}
+.badge svg{position:relative;z-index:1;width:28px!important;height:28px!important;animation:wiggle 2.4s ease-in-out infinite}
+.badge::before,.badge::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid rgba(13,122,79,.45);animation:ring 2.4s ease-out infinite}
+.badge::after{animation-delay:1.2s}
+@keyframes pop{0%,100%{transform:scale(1)}15%{transform:scale(1.12)}30%{transform:scale(.97)}45%{transform:scale(1.03)}}
+@keyframes wiggle{0%,60%,100%{transform:rotate(0)}10%{transform:rotate(-12deg)}20%{transform:rotate(10deg)}30%{transform:rotate(-6deg)}}
+@keyframes ring{0%{transform:scale(.8);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.winpop{position:fixed;right:24px;bottom:24px;z-index:10;display:flex;gap:14px;align-items:center;max-width:min(420px,calc(100% - 32px));padding:16px 18px;border-radius:20px;background:rgba(255,255,255,.82);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border:1px solid var(--gline);box-shadow:0 24px 60px rgba(15,27,45,.18);animation:winin .45s cubic-bezier(.2,1.4,.4,1) both}
+.winpop strong{display:block;font-size:17px}.winpop p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.winpop .badge{width:48px;height:48px;flex:none}.winpop .badge svg{width:24px!important;height:24px!important}
+.winpop.out{animation:winout .3s ease both}
+@keyframes winin{from{opacity:0;transform:translateY(20px) scale(.96)}}
+@keyframes winout{to{opacity:0;transform:translateY(12px)}}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:visible;z-index:0}
+.confetti i{position:absolute;left:calc(50% - 3px);top:calc(50% - 5px);width:6px;height:10px;border-radius:2px;opacity:0;animation:burst 2.4s ease-out infinite}
+@keyframes burst{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:1;transform:translate(calc(var(--x)*.35),calc(var(--y)*.35))}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(320deg)}}
+/* page transitions */
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.enter{animation:rise .38s cubic-bezier(.2,.8,.2,1) both}
+.enter .job,.enter .tool,.enter .howto li,.enter .kpi{animation:rise .45s cubic-bezier(.2,.8,.2,1) both}
+.enter .list>*:nth-child(2),.enter .tools>*:nth-child(2),.enter .howto li:nth-child(2),.enter .kpi:nth-child(2){animation-delay:.05s}
+.enter .list>*:nth-child(3),.enter .tools>*:nth-child(3),.enter .howto li:nth-child(3),.enter .kpi:nth-child(3){animation-delay:.1s}
+.enter .list>*:nth-child(4),.enter .tools>*:nth-child(4),.enter .howto li:nth-child(4),.enter .kpi:nth-child(4){animation-delay:.15s}
+.enter .list>*:nth-child(n+5){animation-delay:.2s}
+footer{background:transparent;border:0}
+@media(max-width:1100px){.howto{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1320px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+ .app-shell{grid-template-columns:minmax(0,1fr)}
+ .mbar{display:flex;position:sticky;top:0;z-index:7;align-items:center;justify-content:space-between;padding:10px 16px;background:rgba(255,255,255,.7);backdrop-filter:var(--blur);-webkit-backdrop-filter:var(--blur);border-bottom:1px solid var(--gline)}
+ .rail{position:fixed;left:0;top:0;bottom:0;width:min(300px,86vw);transform:translateX(-105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);background:rgba(255,255,255,.88);box-shadow:20px 0 60px rgba(15,27,45,.18)}
+ .rail.open{transform:none}
+ .filters{display:block}
+}
+@media(max-width:560px){.howto{grid-template-columns:1fr}.winpop{right:16px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){body::before,.badge,.badge svg,.badge::before,.badge::after,.confetti i,.enter,.enter *,.winpop{animation:none!important}}
 </style>
 </head>
 <body>
-<header class="top">
+<div class="app-shell">
+<aside class="rail" id="rail" aria-label="Main menu">
  <a class="logo" href="#home"><i>T</i>TalentBridge</a>
  <nav id="nav"></nav>
-</header>
-
+ <div class="rail-foot" id="railFoot"></div>
+</aside>
+<div>
+<header class="mbar"><a class="logo" href="#home"><i>T</i>TalentBridge</a><button class="iconbtn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="rail"></button></header>
 <main>
 <section id="vHome">
  <div class="wash hero">
@@ -273,16 +385,15 @@ details pre{white-space:pre-wrap;font:13px/1.5 "Plus Jakarta Sans",sans-serif;ba
   </form>
   <div class="stats" id="stats"></div>
  </div>
- <div class="wrap">
-  <div class="sec-h"><div><h2>Browse by role</h2><p>Every listing is cybersecurity or tech.</p></div></div>
-  <div class="cats" id="cats"></div>
- </div>
- <div class="wrap" style="padding-top:0">
-  <div class="infobar" style="padding:20px 24px"><div><h3>Free AI career tools</h3><p style="margin-top:4px">Match your CV to a job, find your skill gaps, plan certifications and write a UAE-ready CV.</p></div><a class="btn pri" href="#tools">Try the AI tools</a></div>
+ <div class="wrap" style="padding-top:8px">
+  <div class="sec-h"><div><h2>How it works</h2><p>Four steps from search to offer.</p></div></div>
+  <ol class="howto" id="howto"></ol>
  </div>
  <div class="wrap" style="padding-top:0">
   <div class="sec-h"><div><h2>Latest jobs</h2><p>Example listings for the prototype.</p></div><a class="btn ghost" href="#jobs">See all jobs</a></div>
   <div class="list" id="latest"></div>
+  <details class="acc"><summary>Browse jobs by role <small id="roleCount"></small></summary><div class="acc-b"><div class="cats" id="cats"></div></div></details>
+  <details class="acc"><summary>Free AI career tools <small>4 tools, 20 uses a day</small></summary><div class="acc-b"><p class="meta" style="display:block;margin:0 0 12px">Find your skill gaps, plan certifications, write a UAE-ready CV and score your match with any job.</p><a class="btn pri" href="#tools">Open AI tools</a></div></details>
  </div>
 </section>
 
@@ -299,11 +410,12 @@ details pre{white-space:pre-wrap;font:13px/1.5 "Plus Jakarta Sans",sans-serif;ba
     <h3>Filter jobs</h3>
     <div class="f"><label for="fq">Keyword</label><input id="fq" placeholder="e.g. SOC, AWS, CISSP"></div>
     <div class="f"><span class="lbl">Field</span><div class="chips" id="fcat"></div></div>
-    <div class="f"><label for="frole">Role</label><select id="frole"></select></div>
     <div class="f"><label for="floc">Location</label><select id="floc"></select></div>
+    <details class="acc" style="margin:0 0 14px;box-shadow:none"><summary>More filters <small>role, experience, salary, work type</small></summary><div class="acc-b">
+    <div class="f"><label for="frole">Role</label><select id="frole"></select></div>
     <div class="f"><span class="lbl">Experience</span><div class="chips" id="fexp"></div></div>
     <div class="f"><label for="fsal">Minimum salary</label><select id="fsal"></select></div>
-    <div class="f"><span class="lbl">Work type</span><div class="chips" id="fmode"></div></div>
+    <div class="f"><span class="lbl">Work type</span><div class="chips" id="fmode"></div></div></div></details>
     <button class="btn ghost wide" type="reset">Clear filters</button>
    </form>
    <div><div class="infobar" id="alertBar"><p>Get told about new jobs that match these filters.</p><button class="btn ghost" id="mkAlert" type="button">Create job alert</button></div><div class="list" id="results"></div></div>
@@ -350,6 +462,7 @@ details pre{white-space:pre-wrap;font:13px/1.5 "Plus Jakarta Sans",sans-serif;ba
 </section>
 </main>
 <footer>TalentBridge prototype · Example listings and companies are made up for demonstration. · <a href="#guides">Career guides</a> · <a href="#team-login">Team login</a></footer>
+</div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 <div class="scrim" id="scrim" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" id="dlg"></div></div>
 
@@ -421,6 +534,18 @@ const kb=n=>n<1024*1024?Math.round(n/1024)+' KB':(n/1048576).toFixed(1)+' MB';
 const users=()=>store.get(K_U)||[];
 const me=()=>{const e=store.get(K_S);return users().find(u=>u.email===e)||null};
 async function hash(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('tb:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'plain:'+p}}
+const ICP={home:'M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z',briefcase:'M3 7h18v13H3zM8 7V4h8v3M3 13h18',user:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',bookmark:'M6 3h12v18l-6-4-6 4z',send:'M22 2 11 13M22 2l-7 20-4-9-9-4z',bell:'M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4',
+ target:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',award:'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.5 14 7 22l5-3 5 3-1.5-8',file:'M14 2H6v20h12V6zM14 2v4h4M8 13h8M8 17h6',percent:'M19 5 5 19M7 9a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z',
+ globe:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20',bulb:'M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z',grid:'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',
+ users:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21a7 7 0 0 1 14 0M16 3.1a4 4 0 0 1 0 7.8M22 21a7 7 0 0 0-4-6.3',building:'M4 21V3h11v18M15 9h5v12M8 7h3M8 11h3M8 15h3M2 21h20',check:'M9 11l3 3 8-8M20 12v7H4V5h11',calendar:'M3 5h18v16H3zM16 3v4M8 3v4M3 10h18',
+ chart:'M3 3v18h18M7 15v-4M12 15V7M17 15v-6',shield:'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',inbox:'M22 12h-6l-2 3h-4l-2-3H2M5 5h14l3 7v7H2v-7z',logout:'M9 21H4V3h5M16 17l5-5-5-5M21 12H9',menu:'M3 6h18M3 12h18M3 18h18',
+ sparkles:'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z',trophy:'M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3',key:'M15 7a4 4 0 1 0-3.9 5L4 19v2h3v-2h2v-2h2l1.9-1.9A4 4 0 0 0 15 7z',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3'};
+const IC=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:18px;height:18px;flex:none"><path d="${ICP[n]||''}"/></svg>`;
+const CONF=['#0d7377','#f0643c','#2f7de1','#d97706','#0d7a4f','#14a3a8'];
+const badge=(n='trophy')=>`<span class="badge">${IC(n)}<span class="confetti">${CONF.map((c,i)=>`<i style="background:${c};--x:${Math.round(Math.cos(i)*44)}px;--y:${Math.round(Math.sin(i)*44-10)}px;animation-delay:${i*.08}s"></i>`).join('')}</span></span>`;
+let winT;function win(title,sub,icon){const old=document.querySelector('.winpop');if(old)old.remove();clearTimeout(winT);
+ const w=document.createElement('div');w.className='winpop';w.setAttribute('role','status');w.innerHTML=`${badge(icon||'trophy')}<div><strong></strong><p></p></div>`;w.querySelector('strong').textContent=title;w.querySelector('p').textContent=sub||'';document.body.appendChild(w);
+ winT=setTimeout(()=>{w.classList.add('out');setTimeout(()=>w.remove(),320)},4200)}
 let toastT;function toast(m){const t=$('toast');t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>{t.hidden=true},3400)}
 
 // home
@@ -473,28 +598,26 @@ function jobHTML(j){
   <div class="head"><span class="ic" style="background:${color(j)}">${esc(initials(j.company))}</span><div><div style="font-weight:700">${esc(j.company)}</div><div class="meta" style="margin:0"><span>${esc(place(j))}</span><span>Posted ${ago(j.ago)}</span></div></div></div>
   <h1>${esc(j.title)}</h1>
   <div class="meta" style="margin-top:12px">${tag(j.cat)}<span class="tag" style="background:#f4f7fa;color:var(--ink)">${esc(j.role)}</span></div>
-  <h2>About the role</h2>
-  <p>${esc(j.company)} is hiring a ${esc(j.title)} for its team in ${esc(j.city)}. You will work on ${esc(j.role.toLowerCase())} across ${esc(c.n)} and the wider Gulf.</p>
-  <h2>What you'll do</h2><ul>${resp(j).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+  <div class="facts"><div><span>Salary</span><b class="sal" style="white-space:normal">${money(j)}</b></div><div><span>Experience</span><b>${EXP[j.exp]}</b></div><div><span>Work type</span><b>${esc(j.mode)}</b></div><div><span>Location</span><b>${esc(place(j))}</b></div></div>
   <h2>What you need</h2><ul><li>${EXP[j.exp]} of experience in ${esc(j.role.toLowerCase())}</li>${j.skills.map(x=>`<li>${esc(x)}</li>`).join('')}<li>Clear written and spoken English</li></ul>
   ${j.certs.length?`<h2>Certifications that help</h2><div class="certs">${j.certs.map(x=>`<span class="cert">${esc(x)}</span>`).join('')}</div>`:''}
-  <p class="note" style="margin-top:24px">Example listing for the prototype.</p>
+  <details class="acc" style="margin-top:22px"><summary>About the role and what you'll do</summary><div class="acc-b"><p>${esc(j.company)} is hiring a ${esc(j.title)} for its team in ${esc(j.city)}. You will work on ${esc(j.role.toLowerCase())} across ${esc(c.n)} and the wider Gulf.</p><ul>${resp(j).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>
+  <details class="acc"><summary>Visa in ${esc(c.n)}</summary><div class="acc-b"><p>${esc(VISA[j.country])}</p><a href="#guide-visas" style="font-weight:700;color:var(--pri)">Read the visa guide</a></div></details>
+  ${sim.length?`<details class="acc"><summary>Similar jobs <small>${sim.length}</small></summary><div class="acc-b">${sim.map(x=>`<a class="sim" href="#job-${x.id}"><strong style="display:block">${esc(x.title)}</strong><span class="meta" style="margin:0">${esc(place(x))} · ${money(x)}</span></a>`).join('')}</div></details>`:''}
+  <p class="note" style="margin-top:20px">Example listing for the prototype. Salary is about $${fmt(j.min)}–${fmt(j.max)} USD a month.</p>
  </article>
- <aside class="side">
-  <div class="box"><dl><dt>Salary</dt><dd class="sal">${money(j)}</dd><dt>In USD</dt><dd>$${fmt(j.min)}–${fmt(j.max)}</dd><dt>Experience</dt><dd>${EXP[j.exp]}</dd><dt>Work type</dt><dd>${esc(j.mode)}</dd><dt>Location</dt><dd>${esc(place(j))}</dd></dl>
-   <div style="display:grid;gap:8px">${actBtns(j)}</div></div>
-  <div class="box visa"><h3>Visa in ${esc(c.n)}</h3><p>${esc(VISA[j.country])}</p></div>
-  ${sim.length?`<div class="box"><h3>Similar jobs</h3>${sim.map(x=>`<a class="sim" href="#job-${x.id}"><strong style="display:block">${esc(x.title)}</strong><span class="meta" style="margin:0">${esc(place(x))} · ${money(x)}</span></a>`).join('')}</div>`:''}
- </aside></div>`;
+ <aside class="side"><div class="box cta">${actBtns(j)}</div></aside></div>`;
 }
 function actBtns(j){
  const d=myD(),app=d.apps.find(a=>a.jobId===j.id),sv=d.saved.includes(j.id);
- return `<a class="btn ghost wide" href="#tool-match" data-match="${j.id}">Check my match with AI</a>`+(app?`<a class="btn pri wide" href="#applications">Applied ${esc(app.date)} · View status</a>`:`<button class="btn pri wide" data-act="apply" data-id="${j.id}">Apply now</button>`)+
-  `<button class="btn ghost wide" data-act="save" data-id="${j.id}" aria-pressed="${sv}">${sv?'★ Saved':'Save job'}</button>`;
+ if(app)return `<div class="won">${badge('trophy')}<strong>You're in the running!</strong><p>Applied ${esc(app.date)}. We'll show every update here and in your applications.</p><a class="btn pri wide" href="#applications" style="margin-top:6px">Track my application</a></div>`;
+ return `<span class="step-l">Step 1 · Check your fit</span><a class="btn ghost wide" href="#tool-match" data-match="${j.id}">${IC('percent')} Check my match with AI</a>
+  <span class="step-l">Step 2 · Apply</span><button class="btn pri wide" data-act="apply" data-id="${j.id}">${IC('send')} Apply now</button>
+  <button class="btn ghost wide" data-act="save" data-id="${j.id}" aria-pressed="${sv}">${IC('bookmark')} ${sv?'Saved for later':'Save for later'}</button>`;
 }
 function needLogin(what){if(me())return false;pendingAfter=location.hash;toast('Create a free account or log in to '+what+'.');location.hash='signup';return true}
 let pendingAfter='';
-function toggleSave(id){if(needLogin('save jobs'))return;let now;saveD(d=>{now=!d.saved.includes(id);d.saved=now?[id,...d.saved]:d.saved.filter(x=>x!==id)});toast(now?'Job saved.':'Removed from saved jobs.');return now}
+function toggleSave(id){if(needLogin('save jobs'))return;let now;saveD(d=>{now=!d.saved.includes(id);d.saved=now?[id,...d.saved]:d.saved.filter(x=>x!==id)});now?win('Saved for later','Find it any time under Saved jobs.','bookmark'):toast('Removed from saved jobs.');return now}
 document.addEventListener('click',e=>{
  const m=e.target.closest('[data-match]');if(m)matchJob=+m.dataset.match;
  const b=e.target.closest('[data-act]');if(!b)return;
@@ -534,10 +657,10 @@ function openApply(id){
  <form id="applyForm" novalidate>
   ${cv&&(cv.name||cv.text)?`<label class="radio"><input type="radio" name="cvc" value="saved" checked><span><strong>Use my saved CV</strong><br><span class="meta" style="margin:0">${esc(cv.name||'Pasted CV text')}${cv.date?' · added '+esc(cv.date):''}</span></span></label>
   <label class="radio"><input type="radio" name="cvc" value="new"><span><strong>Use a different CV</strong></span></label><div id="newCv" hidden>${cvPicker(null)}</div>`:`<div id="newCv">${cvPicker(null)}</div>`}
-  <div class="f" style="margin-top:12px"><label for="aNote">Short note to the hiring team (optional)</label><textarea id="aNote" rows="3" placeholder="Why you're a good fit, your notice period, visa status"></textarea></div>
+  <details class="acc" style="box-shadow:none"><summary>Add a note to the hiring team <small>optional</small></summary><div class="acc-b"><textarea id="aNote" rows="3" aria-label="Note to the hiring team" placeholder="Why you're a good fit, your notice period, visa status"></textarea></div></details>
   <label class="radio"><input type="checkbox" id="keepCv" ${cv?'':'checked'}><span>Save this CV to my profile for next time</span></label>
   <div class="err" id="eApply"></div>
-  <div class="row" style="justify-content:flex-end;margin-top:10px"><button type="button" class="btn ghost" id="cancelA">Cancel</button><button class="btn pri" type="submit">Send application</button></div>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button type="button" class="btn ghost" id="cancelA">Cancel</button><button class="btn pri" type="submit">${IC('send')} Send application</button></div>
   <p class="note">Applying as ${esc(u.name)} (${esc(u.email)}).</p>
  </form>`;
  $('scrim').hidden=false;
@@ -552,7 +675,7 @@ function openApply(id){
   if(!c){$('eApply').textContent='Add a CV file or paste your CV text.';return}
   saveD(d=>{d.apps.unshift({id:'a'+Date.now(),ts:Date.now(),jobId:id,date:today(),status:0,cv:c.name||'Pasted CV text',note:$('aNote').value.trim(),hist:[{s:'Submitted',d:today()}]});
    d.saved=d.saved.filter(x=>x!==id);if($('keepCv').checked||!d.profile.cv)d.profile.cv=c});
-  closeDlg();toast('Application sent to '+j.company+'.');route(true);
+  closeDlg();win("You're in the running!",'Your application is with '+j.company+'. Track every update in Applications.','trophy');route(true);
  });
  setTimeout(()=>{const f=$('dlg').querySelector('input,textarea,button');f&&f.focus()},30);
 }
@@ -573,7 +696,7 @@ $('mkAlert').addEventListener('click',()=>{
  if(myD().alerts.some(a=>describe(a.f)===name)){toast('You already have an alert for these filters.');return}
  const id='al'+Date.now();
  saveD(d=>{d.alerts.unshift({id,f,freq:'Daily',created:today()});d.seen[id]=matches(f).map(j=>j.id)});
- toast('Alert created. Find it under My account, Alerts.');nav('jobs');
+ win('Your alert is on','We will count new matches for you under Job alerts.','bell');nav('jobs');
 });
 const newCount=(d,a)=>matches(a.f).filter(j=>!(d.seen[a.id]||[]).includes(j.id)).length;
 
@@ -601,7 +724,7 @@ function meView(tab){
    <p class="note">Your status changes when the hiring team reviews your application in the team dashboard.</p>`
    :empty('No applications yet','Find a job and press Apply now. You can track every application here.')}
  if(tab==='alerts'){
-  B.innerHTML=`<div class="infobar"><p>Set filters on the Jobs page, then press <strong>Create job alert</strong>. New matches show here with a count. Email alerts arrive once the site has a backend.</p><a class="btn ghost" href="#jobs">Set up an alert</a></div>`+
+  B.innerHTML=`<details class="acc" style="margin:0 0 14px"><summary>How job alerts work</summary><div class="acc-b"><p class="meta" style="display:block;margin:0 0 10px">Set filters on the Jobs page, then press Create job alert. New matches show here with a count. Email alerts arrive once the site has a backend.</p><a class="btn ghost" href="#jobs">Set up an alert</a></div></details>`+
    (d.alerts.length?`<div class="list">${d.alerts.map(a=>{const n=newCount(d,a),m=matches(a.f).length;return `<div class="alert-card"><div><strong>${esc(describe(a.f))}</strong>${n?`<span class="new">${n} new</span>`:''}<div class="meta">${m} matching job${m===1?'':'s'} · ${esc(a.freq)} · created ${esc(a.created)}</div></div>
     <div class="row"><button class="btn ghost" data-act="delalert" data-alert="${a.id}">Delete</button><button class="btn pri" data-act="runalert" data-alert="${a.id}">See jobs</button></div></div>`}).join('')}</div>`:empty('No alerts yet','Filter jobs the way you like, then create an alert.'))}
  if(tab==='profile'){const p=d.profile;
@@ -620,7 +743,7 @@ function meView(tab){
    const name=$('pName').value.trim();if(!name){toast('Enter your name.');return}
    const txt=$('cvText').value.trim();let cv=picked||p.cv;if(cv)cv=Object.assign({},cv,{text:txt});else if(txt)cv={name:'',size:0,date:today(),text:txt};
    saveD(dd=>{dd.profile={headline:$('pHead').value.trim(),location:$('pLoc').value.trim(),exp:$('pExp').value,skills:$('pSkills').value.trim(),cv}});
-   store.set(K_U,users().map(x=>x.email===u.email?Object.assign(x,{name}):x));toast('Profile saved.');route(true)});
+   store.set(K_U,users().map(x=>x.email===u.email?Object.assign(x,{name}):x));win('Profile looking sharp','The hiring team and the AI tools will use it.','user');route(true)});
  }
 }
 const empty=(h,p)=>`<div class="empty"><h3>${h}</h3><p>${p}</p><a class="btn pri" href="#jobs">Browse jobs</a></div>`;
@@ -633,22 +756,35 @@ $('signupForm').addEventListener('submit',async e=>{
  for(const k in er)$(k).textContent=er[k];
  if(Object.values(er).some(Boolean))return;
  store.set(K_U,[...users(),{name,email,pw:await hash(pass),role:'seeker',created:new Date().toLocaleString()}]);store.set(K_S,email);
- e.target.reset();toast('Welcome, '+name.split(' ')[0]+'. Your account is ready.');location.hash=pendingAfter||'jobs';pendingAfter='';
+ e.target.reset();win('Welcome aboard, '+name.split(' ')[0]+'!','Your Gulf job search starts now.','sparkles');location.hash=pendingAfter||'jobs';pendingAfter='';
 });
 $('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const email=$('lEmail').value.trim().toLowerCase(),pw=await hash($('lPass').value),u=users().find(x=>x.email===email);
  if(!u||u.pw!==pw){$('eLogin').textContent='Email or password is not right.';return}
- $('eLogin').textContent='';e.target.reset();store.set(K_S,email);toast('Welcome back, '+u.name.split(' ')[0]+'.');location.hash=pendingAfter||'jobs';pendingAfter='';
+ $('eLogin').textContent='';e.target.reset();store.set(K_S,email);win('Welcome back, '+u.name.split(' ')[0]+'!','Pick up right where you left off.','sparkles');location.hash=pendingAfter||'jobs';pendingAfter='';
 });
 
 // router
 function nav(view){
- const u=me();
- $('nav').innerHTML=`<a class="nl" href="#home" ${view==='home'?'aria-current="page"':''}>Home</a><a class="nl" href="#jobs" ${view==='jobs'||view==='job'?'aria-current="page"':''}>Jobs</a><a class="nl" href="#tools" ${view==='tools'||view.startsWith('tool-')?'aria-current="page"':''}>AI tools</a><a class="nl" href="#guides" ${view==='guides'||view.startsWith('guide-')?'aria-current="page"':''}>Guides</a>${tme()?`<a class="nl" href="#team" ${view.startsWith('team')?'aria-current="page"':''}>Team</a>`:''}`+
-  (u?`<a class="nl" href="#applications" ${ME.includes(view)?'aria-current="page"':''}>My account${(()=>{const d=myD(),n=d.alerts.reduce((s,a)=>s+newCount(d,a),0);return n?`<span class="new">${n}</span>`:''})()}</a><button class="btn ghost" id="out">Log out</button>`:`<a class="btn ghost hide-sm" href="#login">Log in</a><a class="btn pri" href="#signup">Sign up</a>`);
- const o=$('aiOut');if(o)o.onclick=()=>{store.del(K_S);toast('You are logged out.');location.hash='home';route()};
+ const u=me(),d=myD(),tm=tme(),nNew=u?d.alerts.reduce((s,a)=>s+newCount(d,a),0):0;
+ const act=h=>h===view||(h==='jobs'&&view==='job')||(h==='guide-certs'&&view==='guides')||(h==='team'&&view==='team-login');
+ const G=[['Find work',[['home','Home','home'],['jobs','Browse jobs','briefcase']]],
+  ['My job search',[['profile','Profile and CV','user'],['saved','Saved jobs','bookmark',u?d.saved.length:0],['applications','Applications','send',u?d.apps.length:0],['alerts','Job alerts','bell',nNew,true]]],
+  ['AI career tools',[['tool-gap','Skill gap analysis','target'],['tool-certs','Certification picks','award'],['tool-resume','Resume builder','file'],['tool-match','Job match score','percent']]],
+  ['Learn',[['guide-certs','Certifications','award'],['guide-visas','Visas','globe'],['guide-resources','Free resources','bulb']]]];
+ if(tm){const apps=allApps(),open=T().tasks.filter(t=>t.who===tm.id&&t.status!=='Done').length;
+  G.push(['Team · '+tm.role,[['team','Today','grid'],...[['team-applicants','Applicants','inbox',apps.filter(a=>a.status===0).length,true,'applicants'],['team-jobs','Jobs','briefcase',0,0,'jobs'],['team-companies','Companies','building',0,0,'companies'],['team-tasks','Tasks','check',open,0,'tasks'],['team-checkins','Check-ins','calendar',0,0,'checkins'],['team-reports','Weekly report','chart',0,0,'reports'],['team-members','Team and roles','shield',0,0,'members']].filter(x=>can(x[5]))]])}
+ $('nav').innerHTML=G.map(([l,items])=>`<div class="grp" role="group" aria-label="${esc(l)}"><div class="grp-l">${esc(l)}</div>${items.map(([h,t,i,n,hot])=>`<a class="ni" href="#${h}" ${act(h)?'aria-current="page"':''}>${IC(i)}<span>${t}</span>${n?`<span class="cnt ${hot?'hot':''}">${n}</span>`:''}</a>`).join('')}</div>`).join('');
+ $('railFoot').innerHTML=(u?`<div class="who"><span class="av">${esc(u.name[0]||'?')}</span><div><strong>${esc(u.name)}</strong><span>Job seeker</span></div><button class="iconbtn" id="out" title="Log out" aria-label="Log out">${IC('logout')}</button></div>`
+  :`<a class="btn pri wide" href="#signup">Sign up free</a><a class="btn ghost wide" href="#login">Log in</a>`)+
+  (tm?'':`<a class="ni" href="#team-login" style="font-size:14px">${IC('key')}<span>Team login</span></a>`);
+ const o=$('out');if(o)o.onclick=()=>{store.del(K_S);toast('You are logged out.');location.hash='home';route()};
+ $('rail').classList.remove('open');$('menuBtn').setAttribute('aria-expanded','false');
 }
+$('menuBtn').innerHTML=IC('menu');
+$('menuBtn').addEventListener('click',()=>{const o=$('rail').classList.toggle('open');$('menuBtn').setAttribute('aria-expanded',o)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('rail').classList.remove('open')});
 const ME=['applications','saved','alerts','profile'];
 // ===== Team =====
 const TROLES=['Admin','Recruiter','Viewer'];
@@ -695,7 +831,7 @@ function vToday(){const m=tme(),t=T(),apps=allApps(),td=isoDay(0);
  const wk=Date.now()-7*864e5;
  return `<div class="kpis"><div class="kpi"><b>${JOBS.length}</b><span>Open jobs</span></div><div class="kpi"><b>${apps.length}</b><span>Applications</span></div><div class="kpi"><b>${apps.filter(a=>a.ts>wk).length}</b><span>New this week</span></div><div class="kpi"><b>${t.tasks.filter(x=>x.status!=='Done').length}</b><span>Open team tasks</span></div></div>
  <div class="two"><div class="box"><h3>What needs me today</h3>${items.length?items.map(([c,h,p])=>`<div class="todo"><span class="dot ${c?'d-'+c:''}"></span><div><div style="font-weight:700">${h}</div><div class="meta" style="margin:2px 0 0">${p}</div></div></div>`).join(''):'<p class="meta">You are all caught up. Nice.</p>'}</div>
- <div class="box"><h3>Recent activity</h3>${t.events.slice(0,8).map(e=>`<div class="log"><b style="color:var(--ink)">${esc(e.by)}</b> · ${esc(e.text)} · ${new Date(e.ts).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`).join('')||'<p class="meta">No activity yet.</p>'}</div></div>`}
+ <details class="acc" style="margin:0"><summary>Recent team activity <small>${Math.min(8,t.events.length)}</small></summary><div class="acc-b">${t.events.slice(0,8).map(e=>`<div class="log"><b style="color:var(--ink)">${esc(e.by)}</b> · ${esc(e.text)} · ${new Date(e.ts).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`).join('')||'<p class="meta">No activity yet.</p>'}</div></details></div>`}
 function vJobs(){const t=T(),apps=allApps(),comps=companyList();
  return `<div class="two"><form class="box" id="jobForm" novalidate><h3>Post a job</h3>
   <div class="form-grid"><div class="f full"><label for="jT">Job title</label><input id="jT" placeholder="e.g. Threat Intelligence Analyst"></div>
@@ -773,15 +909,15 @@ function vMembers(){const t=T(),me_=tme(),admins=t.members.filter(m=>m.active&&m
   return `<tr><td><strong>${esc(m.name)}</strong>${self?' <span class="meta" style="display:inline">(you)</span>':''}<div class="meta" style="margin:0">${esc(m.email)}${m.active?'':' · deactivated'}</div></td>
   <td>${self||!m.active?`<span class="role ${m.role}">${m.role}</span>`:`<select data-team="role" data-id="${m.id}" aria-label="Role for ${esc(m.name)}">${TROLES.map(r=>`<option ${r===m.role?'selected':''} ${lastAdmin&&r!=='Admin'?'disabled':''}>${r}</option>`).join('')}</select>`}</td>
   <td>${self?'<span class="meta">You cannot change your own role</span>':m.active?(lastAdmin?'<span class="meta">Last admin</span>':`<button class="linkbtn" data-team="deact" data-id="${m.id}" style="color:#b42318">Deactivate</button>`):`<button class="linkbtn" data-team="react" data-id="${m.id}">Reactivate</button>`}</td></tr>`}).join('')}</tbody></table>
-  <h3 style="margin-top:20px">Safety rules</h3><ul class="meta" style="display:block;padding-left:18px"><li>Only admins can change roles or add people.</li><li>Nobody can change their own role.</li><li>The last active admin cannot be demoted or deactivated.</li><li>Every role change needs a confirmation and is written to the audit log.</li></ul></div>
+  <details class="acc"><summary>Safety rules</summary><div class="acc-b"><ul class="meta" style="display:block;padding-left:18px"><li>Only admins can change roles or add people.</li><li>Nobody can change their own role.</li><li>The last active admin cannot be demoted or deactivated.</li><li>Every role change needs a confirmation and is written to the audit log.</li></ul></div></details></div>
  <div style="display:grid;gap:16px"><form class="box" id="memForm" novalidate><h3>Add a team member</h3><div class="f"><label for="mN">Name</label><input id="mN"></div><div class="f"><label for="mE">Work email</label><input id="mE" type="email" placeholder="name@talentbridge.example"></div>
   <div class="f"><label for="mR">Role</label><select id="mR">${TROLES.map(r=>`<option ${r==='Viewer'?'selected':''}>${r}</option>`).join('')}</select></div><p class="note" style="margin:0 0 12px">New members log in with the demo password <code>${DEMO_PW}</code>.</p><div class="err" id="mErr"></div><button class="btn pri">Add member</button></form>
-  <div class="box"><h3>Audit log</h3>${(t.audit||[]).map(a=>`<div class="log">${esc(a.text)} · ${new Date(a.ts).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`).join('')||'<p class="meta">No role changes yet.</p>'}</div></div></div>`}
+  <details class="acc" style="margin:0"><summary>Audit log <small>${(t.audit||[]).length} changes</small></summary><div class="acc-b">${(t.audit||[]).map(a=>`<div class="log">${esc(a.text)} · ${new Date(a.ts).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</div>`).join('')||'<p class="meta">No role changes yet.</p>'}</div></details></div></div>`}
 function confirmDlg(title,body,ok,onOk){$('dlg').innerHTML=`<h2 id="dlgT">${esc(title)}</h2><p class="sub">${esc(body)}</p><div class="row" style="justify-content:flex-end"><button class="btn ghost" id="cNo">Cancel</button><button class="btn pri" id="cYes">${esc(ok)}</button></div>`;$('scrim').hidden=false;$('cNo').onclick=()=>{closeDlg();route(true)};$('cYes').onclick=()=>{closeDlg();onOk()};setTimeout(()=>$('cYes').focus(),30)}
 function teamView(view){
  const B=$('teamBody');
  if(view==='team-login'||!tme()){B.innerHTML=teamLogin();$('tLogin').addEventListener('submit',async e=>{e.preventDefault();const em=$('tE').value.trim().toLowerCase(),pw=$('tP').value,m=T().members.find(x=>x.email===em&&x.active);
-  if(!m||pw!==DEMO_PW){$('tErr2').textContent='Email or password is not right, or the account is deactivated.';return}store.set(K_TS,m.id);logEv('login',m.name+' logged in');toast('Welcome, '+m.name.split(' ')[0]+'.');location.hash='team'});return}
+  if(!m||pw!==DEMO_PW){$('tErr2').textContent='Email or password is not right, or the account is deactivated.';return}store.set(K_TS,m.id);logEv('login',m.name+' logged in');win('Welcome, '+m.name.split(' ')[0]+'!','Here is what needs you today.','grid');location.hash='team'});return}
  if(view==='team-login')view='team';
  if(TNEED[view]&&!can(TNEED[view])){B.innerHTML=teamShell('team','<div class="empty"><h3>Your role cannot open this page</h3><p>Ask an admin if you need access.</p></div>');wireTeam();return}
  const fn={team:vToday,'team-jobs':vJobs,'team-applicants':vApplicants,'team-companies':vCompanies,'team-tasks':vTasks,'team-checkins':vCheckins,'team-reports':vReports,'team-members':vMembers}[view];
@@ -794,7 +930,7 @@ function wireTeam(){
   if(err){$('jErr').textContent=err;return}
   const split=x=>x.split(',').map(s=>s.trim()).filter(Boolean);
   const job={id:Math.max(...ALLJOBS.map(j=>j.id))+1,title:v('jT'),company:v('jC'),city:v('jCity'),country:v('jCo'),cat:v('jCat'),role:v('jRole'),exp:+v('jExp'),min,max,mode:v('jMode'),ts:Date.now(),certs:split(v('jCe')),skills:split(v('jSk'))};
-  saveT(t=>{t.jobs.push(job)});logEv('job','Posted '+job.title+' at '+job.company);publicChrome();toast('Job published. It is live on the public site.');route(true)});
+  saveT(t=>{t.jobs.push(job)});logEv('job','Posted '+job.title+' at '+job.company);publicChrome();win('Your job is live!',job.title+' is now on the public site.','briefcase');route(true)});
  const cf=$('coForm');if(cf){$('coN').addEventListener('change',()=>{const c=companyList().find(x=>x.name===$('coN').value.trim());if(c){$('coCity').value=c.city||'';if(c.country)$('coCo').value=c.country;$('coC').value=c.contact||'';$('coNo').value=c.notes||''}});
   cf.addEventListener('submit',e=>{e.preventDefault();const n=$('coN').value.trim(),c=$('coC').value.trim();if(!n){$('coErr').textContent='Enter a company name.';return}if(c&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)){$('coErr').textContent='Enter a valid email or leave it empty.';return}
   saveT(t=>{t.companies=(t.companies||[]).filter(x=>x.name!==n);t.companies.push({name:n,city:$('coCity').value.trim(),country:$('coCo').value,contact:c,notes:$('coNo').value.trim()})});logEv('company','Saved company '+n);toast('Company saved.');route(true)})}
@@ -802,7 +938,7 @@ function wireTeam(){
  const tf=$('taskForm');if(tf)tf.addEventListener('submit',e=>{e.preventDefault();const ti=$('tkT').value.trim();if(!ti){$('tkErr').textContent='Describe the task.';return}
   const task={id:'t'+Date.now(),title:ti,who:$('tkW').value,due:$('tkD').value||isoDay(1),prio:$('tkP').value,status:'To do',ts:Date.now()};saveT(t=>{t.tasks.push(task)});logEv('task','Assigned "'+ti+'" to '+mname(task.who));toast('Task assigned.');route(true)});
  const kf=$('ckForm');if(kf)kf.addEventListener('submit',e=>{e.preventDefault();const y=$('ckY').value.trim(),tt=$('ckT').value.trim();if(!y||!tt){$('ckErr').textContent='Fill in yesterday and today.';return}
-  const m=tme(),td=isoDay(0);saveT(t=>{t.checkins=t.checkins.filter(c=>!(c.who===m.id&&c.day===td));t.checkins.unshift({who:m.id,day:td,y,t:tt,b:$('ckB').value.trim(),time:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})})});logEv('checkin',m.name+' checked in');toast('Check-in saved.');route(true)});
+  const m=tme(),td=isoDay(0);saveT(t=>{t.checkins=t.checkins.filter(c=>!(c.who===m.id&&c.day===td));t.checkins.unshift({who:m.id,day:td,y,t:tt,b:$('ckB').value.trim(),time:new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})})});logEv('checkin',m.name+' checked in');win('Checked in!','Have a great day. The team can see your plan.','check');route(true)});
  const cr=$('copyRep');if(cr)cr.onclick=async()=>{try{await navigator.clipboard.writeText($('repText').value);toast('Report copied.')}catch(e){toast('Copy did not work here.')}};
  const mf=$('memForm');if(mf)mf.addEventListener('submit',e=>{e.preventDefault();const n=$('mN').value.trim(),em=$('mE').value.trim().toLowerCase(),r=$('mR').value;
   if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){$('mErr').textContent='Enter a name and a valid email.';return}if(T().members.some(m=>m.email===em)){$('mErr').textContent='That email is already on the team.';return}
@@ -810,7 +946,7 @@ function wireTeam(){
   r==='Admin'?confirmDlg('Add '+n+' as an admin?','Admins can change roles, add people and see everything.','Add admin',go):go()});
 }
 document.addEventListener('change',e=>{const el=e.target.closest('[data-team]');if(!el)return;
- if(el.dataset.team==='status'){if(!can('applicants'))return;setAppStatus(el.dataset.email,el.dataset.app,+el.value);toast('Status updated. The candidate sees it in their account.');route(true)}
+ if(el.dataset.team==='status'){if(!can('applicants'))return;setAppStatus(el.dataset.email,el.dataset.app,+el.value);+el.value>=2&&+el.value<5?win('Candidate moved forward','They will see the update in their account.','trophy'):toast('Status updated. The candidate sees it in their account.');route(true)}
  if(el.dataset.team==='role'){const t=T(),me_=tme(),m=t.members.find(x=>x.id===el.dataset.id),r=el.value;
   if(!can('members')||!m||m.id===me_.id){toast('Only admins can change other people\'s roles.');route(true);return}
   if(m.role==='Admin'&&r!=='Admin'&&t.members.filter(x=>x.active&&x.role==='Admin').length<=1){toast('There must always be at least one admin.');route(true);return}
@@ -818,7 +954,7 @@ document.addEventListener('change',e=>{const el=e.target.closest('[data-team]');
 });
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-team]');if(!b)return;const id=b.dataset.id;
  if(b.dataset.team==='toggleJob'&&can('jobs')){let now;saveT(t=>{const n=+id;now=!t.closed.includes(n);t.closed=now?[...t.closed,n]:t.closed.filter(x=>x!==n)});const j=ALLJOBS.find(x=>x.id===+id);logEv('job',(now?'Closed ':'Reopened ')+j.title);publicChrome();toast(now?'Job closed. It is hidden from the public site.':'Job reopened.');route(true)}
- if(b.dataset.team==='taskMove'&&can('tasks')){saveT(t=>{const x=t.tasks.find(y=>y.id===id);x.status=b.dataset.to;if(b.dataset.to==='Done')x.doneTs=Date.now()});logEv('task','Moved a task to '+b.dataset.to);route(true)}
+ if(b.dataset.team==='taskMove'&&can('tasks')){saveT(t=>{const x=t.tasks.find(y=>y.id===id);x.status=b.dataset.to;if(b.dataset.to==='Done')x.doneTs=Date.now()});logEv('task','Moved a task to '+b.dataset.to);if(b.dataset.to==='Done')win('Task done. Nice work!','It counts toward this week\'s report.','check');route(true)}
  if(b.dataset.team==='taskDel'&&can('tasks')){saveT(t=>{t.tasks=t.tasks.filter(y=>y.id!==id)});toast('Task deleted.');route(true)}
  if((b.dataset.team==='deact'||b.dataset.team==='react')&&can('members')){const t=T(),m=t.members.find(x=>x.id===id),me_=tme(),on=b.dataset.team==='react';
   if(!on&&(m.id===me_.id||(m.role==='Admin'&&t.members.filter(x=>x.active&&x.role==='Admin').length<=1))){toast('You cannot deactivate yourself or the last admin.');return}
@@ -847,17 +983,18 @@ const RES=[['TryHackMe','https://tryhackme.com','Guided hands-on labs for SOC an
  ['AWS Skill Builder','https://skillbuilder.aws','Free AWS training, including security fundamentals'],['Splunk Training','https://www.splunk.com/en_us/training.html','Free Splunk fundamentals courses used by many Gulf SOCs'],
  ['OverTheWire','https://overthewire.org','Free Linux and security wargames in the terminal'],['MITRE ATT&CK','https://attack.mitre.org','The common language for attacker techniques used in SOC work']];
 function guidesView(k){if(k==='guides')k='guide-certs';const [n,sub]=GUIDES[k];let body='';
- if(k==='guide-certs')body=`<p>Gulf job ads ask for certifications more often than in many markets, and some employers screen CVs on them. Start with the first step of your track and add the next one when your work gives you the experience for it.</p>${TRACKS.map(([t,a,b,c,tip])=>`<div class="track"><h3 style="margin:0">${esc(t)}</h3><div class="path"><span>${esc(a)}</span><i>→</i><span>${esc(b)}</span><i>→</i><span>${esc(c)}</span></div><p class="meta" style="display:block;margin-top:8px">${esc(tip)}</p></div>`).join('')}
+ if(k==='guide-certs')body=`<p>Gulf job ads ask for certifications more often than in many markets, and some employers screen CVs on them. Start with the first step of your track and add the next one when your work gives you the experience for it.</p>${TRACKS.map(([t,a,b,c,tip],i)=>`<details class="acc" ${i===0?'open':''}><summary>${esc(t)}</summary><div class="acc-b"><div class="path"><span>${esc(a)}</span><i>→</i><span>${esc(b)}</span><i>→</i><span>${esc(c)}</span></div><p class="meta" style="display:block;margin-top:8px">${esc(tip)}</p></div></details>`).join('')}
   <p>Not sure where you fit? Try <a href="#tool-certs">Certification Recommendations</a> for a plan based on your own goal.</p>`;
- if(k==='guide-visas')body=`<p>In every Gulf country, your employer sponsors your work visa. You don't apply for it alone. Rules change often, so treat this as a starting point and confirm with your employer and the official government portal.</p>${VISAG.map(([c,t])=>`<div class="track"><h3 style="margin:0">${esc(c)}</h3><p style="margin:6px 0 0">${esc(t)}</p></div>`).join('')}
+ if(k==='guide-visas')body=`<p>In every Gulf country, your employer sponsors your work visa. You don't apply for it alone. Rules change often, so treat this as a starting point and confirm with your employer and the official government portal.</p>${VISAG.map(([c,t],i)=>`<details class="acc" ${i===0?'open':''}><summary>${esc(c)}</summary><div class="acc-b"><p style="margin:0">${esc(t)}</p></div></details>`).join('')}
   <h3>Before you accept an offer</h3><ul><li>Ask who pays for the visa, medical test and any degree attestation.</li><li>Get your degree certificates attested in your home country early. It can take weeks.</li><li>Check whether the role is open to your nationality.</li><li>Ask about notice period, probation and housing or transport allowances.</li></ul>`;
  if(k==='guide-resources')body=`<p>You can build most entry-level skills for free. Pair one course with one hands-on lab and write up what you learn on GitHub or a blog. Gulf recruiters notice it.</p><div class="res">${RES.map(([t,u,d])=>`<a href="${u}" target="_blank" rel="noopener"><strong>${esc(t)}</strong><span>${esc(d)}</span></a>`).join('')}</div>`;
  $('guidesBody').innerHTML=`<div class="me-head"><div><h2>Career guides</h2><p>Certifications, visas and resources for cyber and tech jobs in the Gulf.</p></div></div>${guideNav(k)}<article class="guide"><h2>${esc(n)}</h2><p class="meta" style="display:block;margin-bottom:14px">${esc(sub)}</p>${body}<p class="note">General guidance, not legal advice. Last reviewed December 2026.</p></article>`}
-const TOOLS={
+const TOOLS0={
  'tool-match':{ic:'%',col:'#0d7377',name:'Job Match Score',short:'Pick a job and add your CV. See your match, the skills you have and miss, and 3 tips.'},
  'tool-gap':{ic:'↗',col:'#f0643c',name:'Skill Gap Analysis',short:'Name the role you want. Get the 4 to 6 skills you most need, how to learn them and a timeline.'},
  'tool-certs':{ic:'✓',col:'#2f7de1',name:'Certification Recommendations',short:'Share your goal and experience. Get 3 to 5 real certifications and the order to take them.'},
  'tool-resume':{ic:'¶',col:'#0d7a4f',name:'AI Resume Builder',short:'Give your target role and rough notes. Get a UAE-ready headline, summary, bullets and ATS keywords.'}};
+const TOOLS={'tool-gap':TOOLS0['tool-gap'],'tool-certs':TOOLS0['tool-certs'],'tool-resume':TOOLS0['tool-resume'],'tool-match':TOOLS0['tool-match']};
 const DAILY=20;
 const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const usedToday=()=>{const u=myD().usage||{};return u.day===dayKey()?u.n:0};
@@ -869,7 +1006,7 @@ let matchJob=null,busy=null;
 function toolsHub(){
  const u=me();
  return `<div class="me-head"><div><h2>AI career tools</h2><p>Free for signed-in members, up to ${DAILY} uses a day.</p></div>${u?quota():'<a class="btn pri" href="#signup">Sign up free to use them</a>'}</div>
- <div class="tools">${Object.entries(TOOLS).map(([k,t])=>`<a class="tool" href="#${k}"><span class="ic" style="background:${t.col}">${t.ic}</span><h3>${t.name}</h3><p>${t.short}</p><em>Open tool →</em></a>`).join('')}</div>
+ <div class="tools">${Object.entries(TOOLS).map(([k,t],i)=>`<a class="tool" href="#${k}"><span class="step-l">Step ${i+1}</span><span class="ic" style="background:${t.col}">${t.ic}</span><h3>${t.name}</h3><p>${t.short}</p><em>Open tool →</em></a>`).join('')}</div>
  <p class="note">Answers come from Claude and can be wrong. Check certification and visa details with the official source before you pay for anything.</p>`;
 }
 function cvTextOf(){const c=myD().profile.cv;return c&&c.text||''}
@@ -967,7 +1104,7 @@ async function runTool(k){
  try{
   const res=await sample(prompt(k,inp),{signal:busy.signal,modelTier:'default'});
   const r=parseJSON(res.text);spend();
-  $('aiOut').innerHTML=render(k,r,inp);$('quota').outerHTML=quota();
+  $('aiOut').innerHTML=render(k,r,inp);win('Your results are ready','Scroll through your personalised plan.','sparkles');$('quota').outerHTML=quota();
   const cp=$('copyCv');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText($('cvFlat').value);toast('Copied.')}catch(e){toast('Copy did not work here. Select the text and copy it.')}};
  }catch(e){
   const msg=e&&e.code==='not_granted'?'AI access was not allowed. Allow it when asked to use these tools.':e&&e.code==='rate_limited'?'Too many requests right now. Wait a minute and try again.':e&&e.name==='AbortError'?'':'Something went wrong. Please try again.';
@@ -998,8 +1135,11 @@ function route(keep){
  if(view==='signup'||view==='login'){const s=view==='signup';$('signupForm').hidden=!s;$('loginForm').hidden=s;
   $('tS').toggleAttribute('aria-current',s);$('tL').toggleAttribute('aria-current',!s);
   $('authTitle').textContent=s?'Create your account':'Welcome back';$('authSub').textContent=s?'Save jobs, apply and track applications.':'Log in to see your saved jobs and applications.'}
- if(view==='home')$('latest').innerHTML=[...JOBS].sort((a,b)=>a.ago-b.ago).slice(0,5).map(card).join('');
+ if(view==='home'){$('latest').innerHTML=[...JOBS].sort((a,b)=>a.ago-b.ago).slice(0,4).map(card).join('');$('roleCount').textContent=ROLES.length+' roles';
+  const steps=[['search','Find','Search by role, city and salary across six Gulf countries.','#jobs','Browse jobs'],['bookmark','Shortlist','Save the jobs you like and check your fit with AI.','#tool-match','Check a match'],['send','Apply','Send your CV in one step. Your profile fills it in.','#profile','Set up profile'],['trophy','Track','Follow every application from Submitted to Offer.','#applications','See applications']];
+  $('howto').innerHTML=steps.map(([i,t,p,h,l],n)=>`<li><div class="n"><i>${IC(i)}</i>${n+1}. ${t}</div><p>${p}</p><a href="${h}">${l} →</a></li>`).join('')}
  nav(view);window.scrollTo(0,keep===true?y:0);
+ if(keep!==true){const sec=[...document.querySelectorAll('main>section')].find(x=>!x.hidden);if(sec){sec.classList.remove('enter');void sec.offsetWidth;sec.classList.add('enter')}}
 }
 window.addEventListener('hashchange',()=>route());
 route();
