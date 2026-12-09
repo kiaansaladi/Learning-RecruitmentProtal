@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gulf cyber and tech jobs</title>
-<meta name="claude:search" content="A prototype job board for cybersecurity and tech jobs in the Gulf: the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. Visitors search and filter sample listings by role, location, experience and salary, open a full page for each job with requirements, certifications and visa notes, and can sign up as a job seeker to save jobs, apply with a CV, track application status and set job alerts. A light design with white cards, soft sky and peach washes and a deep teal accent, like a focused Bayt or Naukri.">
+<meta name="claude:search" content="A prototype job board for cybersecurity and tech jobs in the Gulf: the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. Visitors search and filter sample listings by role, location, experience and salary, open a full page for each job with requirements, certifications and visa notes, and can sign up as a job seeker to save jobs, apply with a CV, track application status and set job alerts, and use four AI career tools: job match score, skill gap analysis, certification recommendations and a resume builder. A light design with white cards, soft sky and peach washes and a deep teal accent, like a focused Bayt or Naukri.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -153,6 +153,41 @@ textarea:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px rgba(13
 .savedmark{font-size:13px;font-weight:700;color:var(--pri)}
 .infobar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 18px;border-radius:14px;background:var(--priSoft);border:1px solid #cfe7e7;margin-bottom:14px}
 .infobar p{margin:0;font-size:15px}
+/* step 3: AI tools */
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.tool{display:grid;gap:8px;align-content:start;padding:22px;background:#fff;border:1px solid var(--line);border-radius:18px;text-decoration:none;transition:border-color .12s,transform .12s,box-shadow .12s}
+.tool:hover{border-color:#9fd0d1;transform:translateY(-2px);box-shadow:0 12px 28px rgba(15,27,45,.08)}
+.tool .ic{width:46px;height:46px;font-size:20px}
+.tool p{margin:0;color:var(--muted);font-size:15px}
+.tool em{font-style:normal;font-weight:700;color:var(--pri);font-size:14px}
+.quota{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+.quota i{display:block;width:90px;height:8px;border-radius:99px;background:#e2e8f0;overflow:hidden}
+.quota i b{display:block;height:100%;background:var(--pri)}
+.tool-grid{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:20px;align-items:start}
+.out{background:#fff;border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);min-height:280px}
+.out h3{margin:18px 0 8px}.out h3:first-child{margin-top:0}
+.out ul,.out ol{margin:0;padding-left:20px}.out li{margin:6px 0}
+.placeholder{display:grid;place-items:center;text-align:center;color:var(--muted);min-height:240px}
+.thinking{display:flex;gap:10px;align-items:center;color:var(--muted);font-weight:600}
+.thinking::before{content:"";width:18px;height:18px;border-radius:50%;border:3px solid var(--priSoft);border-top-color:var(--pri);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.score{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-bottom:8px}
+.ring{--v:0;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--c,var(--pri)) calc(var(--v)*1%),#e2e8f0 0)}
+.ring span{width:94px;height:94px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:30px;font-weight:800}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{font-size:14px;font-weight:600;padding:5px 12px;border-radius:99px}
+.have span{background:var(--okSoft);color:var(--ok)}.miss span{background:var(--coralSoft);color:var(--coralInk)}
+.item{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px}
+.item strong{display:block;font-size:16px}
+.item .meta{margin-top:2px}
+.item p{margin:6px 0 0;font-size:15px}
+.num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800;font-size:14px;margin-right:8px;flex:none}
+.fill{background:#fff4c2;color:#7a5200;border-radius:4px;padding:0 3px;font-weight:700}
+.cvdoc{border:1px solid var(--line);border-radius:14px;padding:18px}
+.cvdoc h4{margin:0 0 4px;font-size:20px}
+.kw{display:flex;flex-wrap:wrap;gap:6px}.kw span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:8px;background:#f4f7fa;border:1px solid var(--line)}
+.warn{padding:12px 16px;border-radius:12px;background:#fff4e0;color:#7a4a00;font-weight:600;font-size:15px}
+@media(max-width:900px){.tool-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.form-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(5,minmax(52px,1fr));overflow-x:auto}.app-top{grid-template-columns:auto minmax(0,1fr)}.app-top .st{grid-column:1/-1;justify-self:start}.alert-card{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 @media(max-width:960px){.jobs-grid,.detail{grid-template-columns:minmax(0,1fr)}.filters,.side{position:static}
@@ -185,6 +220,9 @@ textarea:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px rgba(13
  <div class="wrap">
   <div class="sec-h"><div><h2>Browse by role</h2><p>Every listing is cybersecurity or tech.</p></div></div>
   <div class="cats" id="cats"></div>
+ </div>
+ <div class="wrap" style="padding-top:0">
+  <div class="infobar" style="padding:20px 24px"><div><h3>Free AI career tools</h3><p style="margin-top:4px">Match your CV to a job, find your skill gaps, plan certifications and write a UAE-ready CV.</p></div><a class="btn pri" href="#tools">Try the AI tools</a></div>
  </div>
  <div class="wrap" style="padding-top:0">
   <div class="sec-h"><div><h2>Latest jobs</h2><p>Example listings for the prototype.</p></div><a class="btn ghost" href="#jobs">See all jobs</a></div>
@@ -224,6 +262,8 @@ textarea:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px rgba(13
   <div id="meBody"></div>
  </div>
 </section>
+
+<section id="vTools" hidden><div class="wrap" id="toolsBody"></div></section>
 
 <section id="vJob" hidden><div class="wrap" id="jobBody"></div></section>
 
@@ -380,13 +420,14 @@ function jobHTML(j){
 }
 function actBtns(j){
  const d=myD(),app=d.apps.find(a=>a.jobId===j.id),sv=d.saved.includes(j.id);
- return (app?`<a class="btn pri wide" href="#applications">Applied ${esc(app.date)} · View status</a>`:`<button class="btn pri wide" data-act="apply" data-id="${j.id}">Apply now</button>`)+
+ return `<a class="btn ghost wide" href="#tool-match" data-match="${j.id}">Check my match with AI</a>`+(app?`<a class="btn pri wide" href="#applications">Applied ${esc(app.date)} · View status</a>`:`<button class="btn pri wide" data-act="apply" data-id="${j.id}">Apply now</button>`)+
   `<button class="btn ghost wide" data-act="save" data-id="${j.id}" aria-pressed="${sv}">${sv?'★ Saved':'Save job'}</button>`;
 }
 function needLogin(what){if(me())return false;pendingAfter=location.hash;toast('Create a free account or log in to '+what+'.');location.hash='signup';return true}
 let pendingAfter='';
 function toggleSave(id){if(needLogin('save jobs'))return;let now;saveD(d=>{now=!d.saved.includes(id);d.saved=now?[id,...d.saved]:d.saved.filter(x=>x!==id)});toast(now?'Job saved.':'Removed from saved jobs.');return now}
 document.addEventListener('click',e=>{
+ const m=e.target.closest('[data-match]');if(m)matchJob=+m.dataset.match;
  const b=e.target.closest('[data-act]');if(!b)return;
  const id=+b.dataset.id,act=b.dataset.act;
  if(act==='save'){toggleSave(id);route(true)}
@@ -535,18 +576,147 @@ $('loginForm').addEventListener('submit',async e=>{
 // router
 function nav(view){
  const u=me();
- $('nav').innerHTML=`<a class="nl" href="#home" ${view==='home'?'aria-current="page"':''}>Home</a><a class="nl" href="#jobs" ${view==='jobs'||view==='job'?'aria-current="page"':''}>Jobs</a>`+
+ $('nav').innerHTML=`<a class="nl" href="#home" ${view==='home'?'aria-current="page"':''}>Home</a><a class="nl" href="#jobs" ${view==='jobs'||view==='job'?'aria-current="page"':''}>Jobs</a><a class="nl" href="#tools" ${view==='tools'||view.startsWith('tool-')?'aria-current="page"':''}>AI tools</a>`+
   (u?`<a class="nl" href="#applications" ${ME.includes(view)?'aria-current="page"':''}>My account${(()=>{const d=myD(),n=d.alerts.reduce((s,a)=>s+newCount(d,a),0);return n?`<span class="new">${n}</span>`:''})()}</a><button class="btn ghost" id="out">Log out</button>`:`<a class="btn ghost hide-sm" href="#login">Log in</a><a class="btn pri" href="#signup">Sign up</a>`);
- const o=$('out');if(o)o.onclick=()=>{store.del(K_S);toast('You are logged out.');location.hash='home';route()};
+ const o=$('aiOut');if(o)o.onclick=()=>{store.del(K_S);toast('You are logged out.');location.hash='home';route()};
 }
 const ME=['applications','saved','alerts','profile'];
+const TOOLS={
+ 'tool-match':{ic:'%',col:'#0d7377',name:'Job Match Score',short:'Pick a job and add your CV. See your match, the skills you have and miss, and 3 tips.'},
+ 'tool-gap':{ic:'↗',col:'#f0643c',name:'Skill Gap Analysis',short:'Name the role you want. Get the 4 to 6 skills you most need, how to learn them and a timeline.'},
+ 'tool-certs':{ic:'✓',col:'#2f7de1',name:'Certification Recommendations',short:'Share your goal and experience. Get 3 to 5 real certifications and the order to take them.'},
+ 'tool-resume':{ic:'¶',col:'#0d7a4f',name:'AI Resume Builder',short:'Give your target role and rough notes. Get a UAE-ready headline, summary, bullets and ATS keywords.'}};
+const DAILY=20;
+const dayKey=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const usedToday=()=>{const u=myD().usage||{};return u.day===dayKey()?u.n:0};
+const left=()=>Math.max(0,DAILY-usedToday());
+function spend(){saveD(d=>{const u=d.usage&&d.usage.day===dayKey()?d.usage:{day:dayKey(),n:0};u.n++;d.usage=u})}
+const quota=()=>`<span class="quota" id="quota">${left()} of ${DAILY} AI uses left today <i><b style="width:${left()/DAILY*100}%"></b></i></span>`;
+let samplerP=null;const sampler=()=>samplerP||(samplerP=(window.claude&&window.claude.use?window.claude.use('sample'):Promise.resolve(null)).catch(()=>null));
+let matchJob=null,busy=null;
+function toolsHub(){
+ const u=me();
+ return `<div class="me-head"><div><h2>AI career tools</h2><p>Free for signed-in members, up to ${DAILY} uses a day.</p></div>${u?quota():'<a class="btn pri" href="#signup">Sign up free to use them</a>'}</div>
+ <div class="tools">${Object.entries(TOOLS).map(([k,t])=>`<a class="tool" href="#${k}"><span class="ic" style="background:${t.col}">${t.ic}</span><h3>${t.name}</h3><p>${t.short}</p><em>Open tool →</em></a>`).join('')}</div>
+ <p class="note">Answers come from Claude and can be wrong. Check certification and visa details with the official source before you pay for anything.</p>`;
+}
+function cvTextOf(){const c=myD().profile.cv;return c&&c.text||''}
+function toolForm(k){
+ const p=myD().profile;
+ if(k==='tool-match')return `<div class="f"><label for="tmJob">Job</label><select id="tmJob">${JOBS.map(j=>`<option value="${j.id}" ${matchJob===j.id?'selected':''}>${esc(j.title)} · ${esc(j.company)} · ${esc(j.city)}</option>`).join('')}</select></div>
+  ${cvTextOf()?`<p class="note" style="margin:0 0 8px">Your saved CV is filled in below. Edit it or paste another.</p>`:''}
+  <div class="f"><label for="tmCv">Your CV</label><textarea id="tmCv" rows="10" placeholder="Paste your CV text here">${esc(cvTextOf())}</textarea></div>
+  <label class="drop" style="margin-bottom:14px"><input type="file" id="tmFile" accept=".txt,.md"><strong>Or upload a .txt CV</strong><span class="meta" style="margin:0">For PDF or Word, copy the text and paste it above.</span></label>`;
+ if(k==='tool-gap')return `<div class="f"><label for="tgRole">Role you want</label><input id="tgRole" placeholder="e.g. SOC Analyst in Dubai"></div>
+  <div class="f"><label for="tgSkills">Your current skills</label><textarea id="tgSkills" rows="5" placeholder="e.g. Networking basics, Linux, CompTIA Security+, 1 year IT support">${esc(p.skills)}</textarea></div>`;
+ if(k==='tool-certs')return `<div class="f"><label for="tcGoal">Your goal</label><input id="tcGoal" placeholder="e.g. Move into cloud security in the UAE"></div>
+  <div class="f"><label for="tcExp">Experience</label><select id="tcExp">${EXP.map((e,i)=>`<option value="${e}" ${String(p.exp)===String(i)?'selected':''}>${e}</option>`).join('')}</select></div>
+  <div class="f"><label for="tcHave">Certifications you already hold (optional)</label><input id="tcHave" placeholder="e.g. CompTIA Security+, CCNA"></div>`;
+ return `<div class="f"><label for="trRole">Target role</label><input id="trRole" placeholder="e.g. Cloud Security Engineer in Abu Dhabi"></div>
+  <div class="f"><label for="trNotes">Rough notes about your experience</label><textarea id="trNotes" rows="10" placeholder="Jobs, dates, tools, projects, certifications, results. Bullet points or messy notes are fine.">${esc(cvTextOf())}</textarea></div>`;
+}
+function toolPage(k){
+ const t=TOOLS[k],u=me();
+ const body=!u?`<div class="out placeholder"><div><h3>Sign up free to use ${t.name}</h3><p>The AI tools are free for members, up to ${DAILY} uses a day.</p><a class="btn pri" href="#signup">Create free account</a></div></div>`
+ :`<div class="tool-grid"><form class="box" id="toolForm" novalidate>${toolForm(k)}<div class="err" id="tErr"></div><button class="btn pri wide" type="submit" id="runBtn">${k==='tool-resume'?'Write my CV':k==='tool-match'?'Check my match':'Get recommendations'}</button></form>
+  <div class="out" id="aiOut" aria-live="polite"><div class="placeholder"><p>Your results will show here.</p></div></div></div>`;
+ return `<a class="back" href="#tools">← All AI tools</a>
+ <div class="me-head"><div><h2>${t.name}</h2><p>${t.short}</p></div>${u?quota():''}</div>${body}
+ <p class="note">Answers come from Claude and can be wrong. Check details with official sources.</p>`;
+}
+const listItems=a=>(Array.isArray(a)?a:[]).map(x=>`<li>${esc(x)}</li>`).join('');
+const pills=a=>(Array.isArray(a)?a:[]).map(x=>`<span>${esc(x)}</span>`).join('');
+const marks=t=>esc(t).replace(/\[([^\]]{1,60})\]/g,'<span class="fill">[$1]</span>');
+function render(k,r,inp){
+ if(k==='tool-match'){const v=Math.max(0,Math.min(100,Math.round(+r.score||0))),c=v>=75?'var(--ok)':v>=50?'#d97706':'var(--coral)',j=JOBS.find(x=>x.id===inp.jobId);
+  const app=myD().apps.some(a=>a.jobId===j.id);
+  return `<div class="score"><div class="ring" style="--v:${v};--c:${c}"><span>${v}%</span></div><div><h3 style="margin:0">${esc(r.verdict||'Your match')}</h3><p class="meta">${esc(j.title)} · ${esc(j.company)}</p></div></div>
+  <h3>Skills you already have</h3><div class="pills have">${pills(r.have)}</div>
+  <h3>Skills you're missing</h3><div class="pills miss">${pills(r.missing)}</div>
+  <h3>3 tips to improve</h3><ol>${listItems((r.tips||[]).slice(0,3))}</ol>
+  <div class="row" style="margin-top:18px">${app?`<a class="btn ghost" href="#applications">Already applied · View status</a>`:`<button class="btn pri" data-act="apply" data-id="${j.id}">Apply for this job</button>`}<a class="btn ghost" href="#job-${j.id}">View job</a></div>`}
+ if(k==='tool-gap')return `<h3>Skills to build for ${esc(inp.role)}</h3>${(r.skills||[]).map((s,i)=>`<div class="item"><div style="display:flex;align-items:center"><span class="num">${i+1}</span><strong>${esc(s.skill)}</strong></div><p><b>Why it matters:</b> ${esc(s.why)}</p><p><b>How to learn it:</b> ${esc(s.how)}</p><p class="meta">Timeline: ${esc(s.timeline)}</p></div>`).join('')}
+  ${r.overall?`<h3>Realistic overall timeline</h3><p>${esc(r.overall)}</p>`:''}`;
+ if(k==='tool-certs')return `<h3>Recommended certifications, in order</h3>${(r.certs||[]).map((c,i)=>`<div class="item"><div style="display:flex;align-items:center"><span class="num">${i+1}</span><strong>${esc(c.name)}</strong></div><div class="meta">${esc(c.issuer||'')}${c.level?' · '+esc(c.level):''}${c.prep?' · about '+esc(c.prep)+' to prepare':''}</div><p>${esc(c.why)}</p></div>`).join('')}
+  ${r.order?`<h3>Why this order</h3><p>${esc(r.order)}</p>`:''}`;
+ const flat=[r.headline,'',r.summary,'',...(r.bullets||[]).map(b=>'• '+b),'','Keywords: '+(r.keywords||[]).join(', ')].join('\n');
+ return `${(r.toFill||[]).length?`<div class="warn">Fill in the highlighted [brackets] with your real numbers before you use this.</div>`:''}
+  <div class="cvdoc" style="margin-top:14px"><h4>${marks(r.headline||'')}</h4><p>${marks(r.summary||'')}</p><h3>Achievements</h3><ul>${(r.bullets||[]).map(b=>`<li>${marks(b)}</li>`).join('')}</ul>
+  <h3>ATS keywords</h3><div class="kw">${pills(r.keywords)}</div></div>
+  ${(r.toFill||[]).length?`<h3>You need to fill in</h3><ul>${listItems(r.toFill)}</ul>`:''}
+  <div class="row" style="margin-top:16px"><button class="btn ghost" id="copyCv">Copy text</button></div>
+  <textarea id="cvFlat" hidden>${esc(flat)}</textarea>`;
+}
+function prompt(k,inp){
+ const rules='You are a careers adviser for cybersecurity and tech jobs in the Gulf (UAE, Saudi Arabia, Qatar, Kuwait, Bahrain, Oman). Be specific, practical and honest. Reply with JSON only, no markdown fences.';
+ if(k==='tool-match'){const j=inp.job;return `${rules}
+Compare this CV with this job. Score how well the CV matches the job from 0 to 100. Only count skills the CV actually shows.
+JOB: ${j.title} at ${j.company}, ${j.city}, ${COUNTRY[j.country].n}. Field: ${j.cat}. Role: ${j.role}. Experience: ${EXP[j.exp]}. Skills: ${j.skills.join('; ')}. Helpful certifications: ${j.certs.join('; ')||'none listed'}.
+CV:
+"""
+${inp.cv}
+"""
+Return {"score":number,"verdict":"one short sentence","have":["skills from the job the CV shows"],"missing":["skills or certifications from the job the CV lacks"],"tips":["exactly 3 concrete tips to improve the match"]}`}
+ if(k==='tool-gap')return `${rules}
+Target role: ${inp.role}
+Current skills: ${inp.skills||'not given'}
+List the 4 to 6 skills this person most needs for the target role in the Gulf market, most important first. For each give why it matters for this role, how to learn it (name real courses, labs or practice methods), and a realistic timeline.
+Return {"skills":[{"skill":"","why":"","how":"","timeline":"e.g. 6 to 8 weeks"}],"overall":"one or two sentences on a realistic total timeline"}`;
+ if(k==='tool-certs')return `${rules}
+Goal: ${inp.goal}
+Experience: ${inp.exp}
+Certifications already held: ${inp.have||'none'}
+Suggest 3 to 5 real, currently offered certifications (no invented ones, none they already hold), in the order they should take them. Say why each helps for this goal in the Gulf job market.
+Return {"certs":[{"name":"official name","issuer":"","level":"entry, intermediate or advanced","prep":"typical prep time","why":""}],"order":"why this order"}`;
+ return `${rules}
+Write CV content for a UAE job application. Target role: ${inp.role}
+Notes from the candidate:
+"""
+${inp.notes}
+"""
+Rules: never invent facts, employers, dates, tools, certifications or numbers. Use only what the notes say. Where a number or result would strengthen a bullet but is not in the notes, put a placeholder in square brackets such as [X%] or [number of incidents] and list it in toFill. UAE recruiters expect a short punchy headline and achievement-led bullets.
+Return {"headline":"","summary":"3 or 4 sentences","bullets":["5 to 7 achievement bullets starting with a strong verb"],"keywords":["10 to 15 ATS keywords relevant to the role and the notes"],"toFill":["each bracket placeholder and what to put there"]}`;
+}
+function readInputs(k){
+ if(k==='tool-match'){const id=+$('tmJob').value,cv=$('tmCv').value.trim();if(cv.length<80)return 'Paste your CV text (at least a few lines).';matchJob=id;return {jobId:id,job:JOBS.find(j=>j.id===id),cv:cv.slice(0,12000)}}
+ if(k==='tool-gap'){const role=$('tgRole').value.trim();if(!role)return 'Type the role you want.';return {role,skills:$('tgSkills').value.trim().slice(0,3000)}}
+ if(k==='tool-certs'){const goal=$('tcGoal').value.trim();if(!goal)return 'Type your goal.';return {goal,exp:$('tcExp').value,have:$('tcHave').value.trim()}}
+ const role=$('trRole').value.trim(),notes=$('trNotes').value.trim();if(!role)return 'Type your target role.';if(notes.length<40)return 'Add a few lines of notes about your experience.';return {role,notes:notes.slice(0,12000)};
+}
+function parseJSON(t){const a=t.indexOf('{'),b=t.lastIndexOf('}');return JSON.parse(t.slice(a,b+1))}
+async function runTool(k){
+ const inp=readInputs(k);if(typeof inp==='string'){$('tErr').textContent=inp;return}
+ $('tErr').textContent='';
+ if(left()<=0){$('tErr').textContent=`You've used all ${DAILY} AI uses for today. They reset at midnight.`;return}
+ const sample=await sampler();
+ if(!sample){$('aiOut').innerHTML='<div class="placeholder"><div><h3>AI isn\'t available here</h3><p>Open this page on claude.ai to use the AI tools.</p></div></div>';return}
+ if(busy)busy.abort();busy=new AbortController();
+ $('runBtn').disabled=true;$('aiOut').innerHTML='<div class="thinking">Working on it. This takes about 10 to 20 seconds.</div>';
+ try{
+  const res=await sample(prompt(k,inp),{signal:busy.signal,modelTier:'default'});
+  const r=parseJSON(res.text);spend();
+  $('aiOut').innerHTML=render(k,r,inp);$('quota').outerHTML=quota();
+  const cp=$('copyCv');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText($('cvFlat').value);toast('Copied.')}catch(e){toast('Copy did not work here. Select the text and copy it.')}};
+ }catch(e){
+  const msg=e&&e.code==='not_granted'?'AI access was not allowed. Allow it when asked to use these tools.':e&&e.code==='rate_limited'?'Too many requests right now. Wait a minute and try again.':e&&e.name==='AbortError'?'':'Something went wrong. Please try again.';
+  if(msg)$('aiOut').innerHTML=`<div class="placeholder"><div><h3>No result</h3><p>${esc(msg)}</p></div></div>`;
+ }finally{const b=$('runBtn');if(b)b.disabled=false}
+}
+function toolView(k){
+ $('toolsBody').innerHTML=k==='tools'?toolsHub():toolPage(k);
+ const f=$('toolForm');if(!f)return;
+ f.addEventListener('submit',e=>{e.preventDefault();runTool(k)});
+ const tf=$('tmFile');if(tf)tf.addEventListener('change',()=>{const x=tf.files[0];if(!x)return;const rd=new FileReader();rd.onload=()=>{$('tmCv').value=String(rd.result).slice(0,12000)};rd.readAsText(x)});
+}
 function route(keep){
  const h=location.hash.slice(1)||'home';let view=h;const y=window.scrollY;
  if(ME.includes(h)&&!me()){pendingAfter=h;view='signup';toast('Log in to see your account.')}
  const m=h.match(/^job-(\d+)$/),j=m&&JOBS.find(x=>x.id===+m[1]);
  if(m)view=j?'job':'jobs';
  if((h==='signup'||h==='login')&&me())view='jobs';
- if(!['home','jobs','job','signup','login',...ME].includes(view))view='home';
+ const TV=['tools',...Object.keys(TOOLS)];
+ if(!['home','jobs','job','signup','login',...ME,...TV].includes(view))view='home';
+ $('vTools').hidden=!TV.includes(view);if(TV.includes(view))toolView(view);
  $('vMe').hidden=!ME.includes(view);if(ME.includes(view))meView(view);
  $('vHome').hidden=view!=='home';$('vJobs').hidden=view!=='jobs';$('vJob').hidden=view!=='job';$('vAuth').hidden=!(view==='signup'||view==='login');
  if(view==='jobs')drawList();

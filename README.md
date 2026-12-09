@@ -5,7 +5,7 @@ A focused job board for **cybersecurity and tech jobs in the Gulf** (UAE, Saudi 
 ## Plan
 1. **Public job board** (done): home page with search, job list with filters (field, role, location, experience, salary, work type), full page per job with certifications and visa notes.
 2. **Job seeker accounts** (done): save jobs, apply with a CV (upload or paste), track application status, job alerts from search filters, profile.
-3. **AI tools** (signed-in members, 20 uses a day each): Job Match Score, Skill Gap Analysis, Certification Recommendations, AI Resume Builder.
+3. **AI tools** (done; signed-in members, 20 uses a day each, powered by Claude in the preview): Job Match Score, Skill Gap Analysis, Certification Recommendations, AI Resume Builder.
 4. **Team dashboard and career guides**.
 
 ## Notes
