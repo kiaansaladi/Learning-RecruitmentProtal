@@ -888,6 +888,26 @@ html:not(.rv-on) .rv,html:not(.rv-on) .rv *,html:not(.rv-on) .split .wm>span{opa
 }
 @media(max-width:999px){.globe{height:340px;margin:24px calc(-1*clamp(20px,4vw,32px)) 0}}
 @media(max-width:620px){.globe{height:280px}}
+
+/* Three.js motion graphics (js/scenes.js) */
+.mx{position:relative;pointer-events:none;opacity:0;transition:opacity 1.2s var(--ease)}
+.mx.mx-on{opacity:1}.mx.mx-off{display:none}
+.mx canvas{position:absolute;inset:0;width:100%!important;height:100%!important;display:block}
+.mx-net{grid-column:1/-1;height:210px;margin:8px 0 -8px}
+.mx-ring{height:270px;margin:24px -8px 0;max-width:420px}
+.radar-w{display:flex;align-items:center;gap:14px;margin-left:auto}
+.radar-w .mono-l{color:var(--blue);opacity:1;font-size:11px;letter-spacing:.08em}
+.mx-radar{width:250px;height:120px}
+.mx-lab{position:absolute;left:0;top:0;pointer-events:none;transition:opacity .4s;will-change:transform}
+.mx-lab b{position:absolute;left:12px;top:-30px;white-space:nowrap;height:24px;display:inline-flex;align-items:center;padding:0 9px;border-radius:999px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;transition:background .4s,color .4s,border-color .4s}
+.mx-net .mx-lab b{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#fff;backdrop-filter:blur(4px)}
+.mx-net .mx-l b{left:-12px;top:14px}
+.mx-net .mx-r b{left:auto;right:-12px;top:-36px}
+.mx-net .mx-lab.hit b{background:#fff;color:var(--blue);border-color:#fff}
+.mx-ring .mx-lab b{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.22);color:rgba(255,255,255,.75);left:auto;right:auto;transform:translate(-50%,0);top:12px}
+.mx-ring .mx-lab.hit b{background:#fff;color:#222220;border-color:#fff}
+@media(max-width:1000px){.mx-ring{height:240px;margin-inline:auto}}
+@media(max-width:620px){.mx-net{height:170px}.mx-ring{height:220px}.radar-w{margin-left:0}.mx-radar{width:170px;height:84px}}
 </style>
 </head>
 <body>
@@ -935,14 +955,15 @@ html:not(.rv-on) .rv,html:not(.rv-on) .rv *,html:not(.rv-on) .split .wm>span{opa
    <span class="mono-l">Free for members · 20 uses a day</span><a class="btn wht" href="#tools">Open AI tools</a></div>
    <div class="ab-c"><span class="mono-l">Tools</span><div class="ai-tiles" id="aiTiles"></div></div>
    <div class="ab-c"><span class="mono-l">Included</span><ul class="incl"><li>Uses the CV saved in your profile</li><li>Never invents facts on your CV</li><li>Marks numbers for you to fill in</li><li>Resets every midnight</li></ul></div>
+   <div class="mx mx-net" data-mx="network" aria-hidden="true"></div>
   </div>
  </div>
  <div class="wrap" style="padding-top:16px">
-  <div class="dark-card rv" id="howBlock"><div class="dc-h"><h2>How it works</h2><p>Four steps from search to offer, all in one account.</p><span class="mono-l">Free for job seekers</span></div>
+  <div class="dark-card rv" id="howBlock"><div class="dc-h"><h2>How it works</h2><p>Four steps from search to offer, all in one account.</p><span class="mono-l">Free for job seekers</span><div class="mx mx-ring" data-mx="journey" aria-hidden="true"></div></div>
   <div class="howwrap"><span class="proc" aria-hidden="true"><i id="procFill"></i></span><ol class="howto" id="howto"></ol></div></div>
  </div>
  <div class="wrap" style="padding-top:0">
-  <div class="sec-h rv"><div><h2>Latest jobs</h2><p>Example listings for the prototype</p></div></div>
+  <div class="sec-h rv"><div><h2>Latest jobs</h2><p>Example listings for the prototype</p></div><div class="radar-w" aria-hidden="true"><div class="mx mx-radar" data-mx="radar"></div><span class="mono-l" id="radarCap">Scanning new roles</span></div></div>
   <div class="list" id="latest"></div>
   <div class="row" style="margin-top:14px"><a class="btn ghost" href="#jobs" id="allJobs">See all jobs</a></div>
   <details class="acc"><summary>Browse jobs by role <small id="roleCount"></small></summary><div class="acc-b"><div class="cats" id="cats"></div></div></details>
@@ -1688,7 +1709,13 @@ function loadGlobe(){if(globeLoaded)return;const el=document.getElementById('glo
  const go=()=>{const counts={};JOBS.forEach(j=>{counts[j.city]=(counts[j.city]||0)+1});
   import('./js/globe.js').then(m=>m.mount(el,counts)).catch(()=>el.classList.add('globe-off'))};
  ('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:1200}):setTimeout(go,300)}
-function route(keep){setTimeout(reveal,30);setTimeout(loadGlobe,60);
+let mxIO=null;
+function loadMotion(){document.querySelectorAll('.mx[data-mx]:not([data-on])').forEach(el=>{if(el.closest('[hidden]'))return;el.dataset.on='1';
+  if(!mxIO)mxIO=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;mxIO.unobserve(e.target);const el=e.target,k=el.dataset.mx;
+   import('./js/scenes.js').then(m=>{if(k==='network')m.mountNetwork(el);else if(k==='journey')m.mountJourney(el);else m.mountRadar(el,Math.min(8,Math.max(4,JOBS.length)))}).catch(()=>el.classList.add('mx-off'))}),{rootMargin:'200px 0px'});
+  mxIO.observe(el)});
+ const c=document.getElementById('radarCap');if(c)c.textContent='Scanning '+JOBS.length+' roles'}
+function route(keep){setTimeout(reveal,30);setTimeout(loadGlobe,60);setTimeout(loadMotion,90);
  const h=location.hash.slice(1)||'home';let view=h;const y=window.scrollY;
  if(ME.includes(h)&&!me()){pendingAfter=h;view='signup';toast('Log in to see your account.')}
  const m=h.match(/^job-(\d+)$/),j=m&&JOBS.find(x=>x.id===+m[1]);

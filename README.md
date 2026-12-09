@@ -21,3 +21,13 @@ A focused job board for **cybersecurity and tech jobs in the Gulf** (UAE, Saudi 
 - `vendor/three.module.min.js` is Three.js r170 (MIT, see `vendor/three.LICENSE`).
 - `js/land.js` holds land dots sampled from Natural Earth 1:50m land (public domain) via world-atlas (ISC).
 - Where WebGL is unavailable, the same globe is drawn on a 2D canvas. Opened from `file://` the module cannot load, so the globe hides itself and the rest of the page works.
+
+## Motion graphics (Three.js)
+
+Three small scenes in `js/scenes.js`, run by the shared engine in `js/motion.js`:
+
+- **AI tools card:** a web of skills where a pulse finds a path from "Your CV" to a matching role.
+- **How it works card:** a tilted ring with the four steps (Find, Shortlist, Apply, Track) and a comet that lights each one as it passes.
+- **Latest jobs:** a radar sweep that lights up the newest roles.
+
+Each scene loads only when it comes near the screen, pauses when off screen or in a hidden tab, shows a still frame for people who ask for reduced motion, and falls back to a 2D canvas drawing of the same scene where WebGL is off.
