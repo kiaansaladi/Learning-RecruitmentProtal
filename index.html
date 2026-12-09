@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gulf cyber and tech jobs</title>
-<meta name="claude:search" content="A prototype job board for cybersecurity and tech jobs in the Gulf: the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. Visitors search and filter sample listings by role, location, experience and salary, open a full page for each job with requirements, certifications and visa notes, and can sign up as a job seeker. A light design with white cards, soft sky and peach washes and a deep teal accent, like a focused Bayt or Naukri.">
+<meta name="claude:search" content="A prototype job board for cybersecurity and tech jobs in the Gulf: the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman. Visitors search and filter sample listings by role, location, experience and salary, open a full page for each job with requirements, certifications and visa notes, and can sign up as a job seeker to save jobs, apply with a CV, track application status and set job alerts. A light design with white cards, soft sky and peach washes and a deep teal accent, like a focused Bayt or Naukri.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -110,6 +110,50 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 16px;margin:0 
 .wide{width:100%}
 .mobile-filter{display:none}
 footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--muted);font-size:14px;text-align:center;background:#fff}
+/* step 2: account area */
+.me-head{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:24px 28px;border-radius:22px;background:linear-gradient(120deg,#dff3f7,#fdf0ea);margin-bottom:18px}
+.me-head p{margin:4px 0 0;color:var(--muted)}
+.subnav{display:flex;gap:6px;overflow-x:auto;margin-bottom:20px;padding-bottom:2px}
+.subnav a{flex:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;font-weight:700;text-decoration:none;color:var(--muted);background:#fff;border:1px solid var(--line)}
+.subnav a[aria-current]{color:#fff;background:var(--pri);border-color:var(--pri)}
+.subnav b{font-size:12px;min-width:22px;height:22px;border-radius:99px;display:grid;place-items:center;background:rgba(15,27,45,.08)}
+.subnav a[aria-current] b{background:rgba(255,255,255,.25)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.app{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;display:grid;gap:14px}
+.app-top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.app-top a{text-decoration:none}.app-top a:hover strong{color:var(--pri)}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:5px 12px;border-radius:99px;white-space:nowrap}
+.st::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.st-0{background:#eef2f6;color:#334155}.st-1{background:#e8f0fe;color:#1d4ed8}.st-2{background:var(--priSoft);color:var(--pri2)}.st-3{background:#fff4e0;color:#9a5b00}.st-4{background:var(--okSoft);color:var(--ok)}.st-5{background:#fdecec;color:#b42318}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none;margin:0;padding:0}
+.steps li{font-size:13px;color:var(--muted);padding-top:10px;border-top:4px solid var(--line);font-weight:600}
+.steps li.done{border-color:var(--pri);color:var(--ink)}
+.steps li.now{border-color:var(--pri);color:var(--pri)}
+.steps li.no{border-color:#f3a6a0;color:#b42318}
+.steps small{display:block;font-weight:500;color:var(--muted)}
+.linkbtn{background:none;border:0;padding:0 4px;min-height:44px;font:600 14px "Plus Jakarta Sans",sans-serif;color:var(--pri);cursor:pointer;text-decoration:underline}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+.form-grid .full{grid-column:1/-1}
+textarea{font:15px/1.5 "Plus Jakarta Sans",sans-serif;padding:12px;border-radius:12px;border:1.5px solid #cbd5e1;background:#fff;color:var(--ink);width:100%;resize:vertical}
+textarea:focus{border-color:var(--pri);outline:none;box-shadow:0 0 0 3px rgba(13,115,119,.15)}
+.drop{display:grid;gap:4px;place-items:center;text-align:center;padding:20px;border:2px dashed #b6d9da;border-radius:14px;background:#f7fbfb;cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--pri);background:var(--priSoft)}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+.file{display:flex;gap:12px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:#fff}
+.file .ic{width:40px;height:40px;font-size:12px;background:#b42318}
+.scrim{position:fixed;inset:0;background:rgba(15,27,45,.45);display:grid;place-items:center;padding:16px;z-index:8}
+.dlg{background:#fff;border-radius:22px;width:min(560px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:clamp(20px,3vw,30px);box-shadow:0 30px 80px rgba(0,0,0,.25)}
+.dlg h2{font-size:24px;margin-bottom:4px}
+.dlg .sub{color:var(--muted);margin:0 0 18px}
+.radio{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;margin-bottom:8px;cursor:pointer}
+.radio:has(input:checked){border-color:var(--pri);background:var(--priSoft)}
+.radio input{margin-top:5px;accent-color:var(--pri)}
+.alert-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.new{font-size:12px;font-weight:800;color:#fff;background:var(--coral);border-radius:99px;padding:2px 8px;margin-left:6px}
+.savedmark{font-size:13px;font-weight:700;color:var(--pri)}
+.infobar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:14px 18px;border-radius:14px;background:var(--priSoft);border:1px solid #cfe7e7;margin-bottom:14px}
+.infobar p{margin:0;font-size:15px}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}.steps{grid-template-columns:repeat(5,minmax(52px,1fr));overflow-x:auto}.app-top{grid-template-columns:auto minmax(0,1fr)}.app-top .st{grid-column:1/-1;justify-self:start}.alert-card{grid-template-columns:1fr}}
 [hidden]{display:none!important}
 @media(max-width:960px){.jobs-grid,.detail{grid-template-columns:minmax(0,1fr)}.filters,.side{position:static}
  .filters{display:none}.filters.open{display:block}.mobile-filter{display:inline-flex}}
@@ -168,8 +212,16 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--m
     <div class="f"><span class="lbl">Work type</span><div class="chips" id="fmode"></div></div>
     <button class="btn ghost wide" type="reset">Clear filters</button>
    </form>
-   <div class="list" id="results"></div>
+   <div><div class="infobar" id="alertBar"><p>Get told about new jobs that match these filters.</p><button class="btn ghost" id="mkAlert" type="button">Create job alert</button></div><div class="list" id="results"></div></div>
   </div>
+ </div>
+</section>
+
+<section id="vMe" hidden>
+ <div class="wrap">
+  <div class="me-head"><div><h2 id="meName"></h2><p id="meSub"></p></div><a class="btn pri" href="#jobs">Find jobs</a></div>
+  <nav class="subnav" id="subnav" aria-label="My account"></nav>
+  <div id="meBody"></div>
  </div>
 </section>
 
@@ -200,6 +252,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--m
 </main>
 <footer>TalentBridge prototype · Example listings and companies are made up for demonstration.</footer>
 <div class="toast" id="toast" role="status" hidden></div>
+<div class="scrim" id="scrim" hidden><div class="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgT" id="dlg"></div></div>
 
 <script>
 {
@@ -244,12 +297,20 @@ const place=j=>j.city+', '+COUNTRY[j.country].n;
 const tag=c=>`<span class="tag ${c==='Cybersecurity'?'t-cyber':'t-tech'}">${c}</span>`;
 function card(j){return `<a class="job" href="#job-${j.id}"><span class="ic" style="background:${color(j)}">${esc(initials(j.company))}</span>
  <div><strong>${esc(j.title)}</strong><div class="meta"><span>${esc(j.company)}</span><span>${esc(place(j))}</span><span>${EXP[j.exp]}</span><span>${esc(j.mode)}</span></div></div>
- <div class="right">${tag(j.cat)}<span class="sal">${money(j)}</span><span class="ago">${ago(j.ago)}</span></div></a>`}
+ <div class="right">${tag(j.cat)}<span class="sal">${money(j)}</span><span class="ago">${mark(j)||ago(j.ago)}</span></div></a>`}
+function mark(j){if(!me())return '';const d=myD();return d.apps.some(a=>a.jobId===j.id)?'<span class="savedmark">✓ Applied</span>':d.saved.includes(j.id)?'<span class="savedmark">★ Saved</span>':''}
 
 const mem={};
 const store={get(k){try{const v=localStorage.getItem(k);return v==null?mem[k]??null:JSON.parse(v)}catch(e){return mem[k]??null}},
  set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){delete mem[k];try{localStorage.removeItem(k)}catch(e){}}};
-const K_U='tb.gulf.users.v1',K_S='tb.gulf.session.v1';
+const K_U='tb.gulf.users.v1',K_S='tb.gulf.session.v1',K_D='tb.gulf.data.v1';
+const STAGES=['Submitted','Viewed','Shortlisted','Interview','Offer'];
+const blank=()=>({saved:[],apps:[],alerts:[],seen:{},profile:{headline:'',location:'',exp:'',skills:'',cv:null}});
+const allD=()=>store.get(K_D)||{};
+function myD(){const u=me();if(!u)return blank();const d=allD()[u.email]||{};return Object.assign(blank(),d,{profile:Object.assign(blank().profile,d.profile||{})})}
+function saveD(fn){const u=me();if(!u)return;const a=allD(),d=myD();fn(d);a[u.email]=d;store.set(K_D,a)}
+const today=()=>new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+const kb=n=>n<1024*1024?Math.round(n/1024)+' KB':(n/1048576).toFixed(1)+' MB';
 const users=()=>store.get(K_U)||[];
 const me=()=>{const e=store.get(K_S);return users().find(u=>u.email===e)||null};
 async function hash(p){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('tb:'+p));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){return 'plain:'+p}}
@@ -312,17 +373,147 @@ function jobHTML(j){
  </article>
  <aside class="side">
   <div class="box"><dl><dt>Salary</dt><dd class="sal">${money(j)}</dd><dt>In USD</dt><dd>$${fmt(j.min)}–${fmt(j.max)}</dd><dt>Experience</dt><dd>${EXP[j.exp]}</dd><dt>Work type</dt><dd>${esc(j.mode)}</dd><dt>Location</dt><dd>${esc(place(j))}</dd></dl>
-   <div style="display:grid;gap:8px"><button class="btn pri wide" data-act="apply">Apply now</button><button class="btn ghost wide" data-act="save">Save job</button></div></div>
+   <div style="display:grid;gap:8px">${actBtns(j)}</div></div>
   <div class="box visa"><h3>Visa in ${esc(c.n)}</h3><p>${esc(VISA[j.country])}</p></div>
   ${sim.length?`<div class="box"><h3>Similar jobs</h3>${sim.map(x=>`<a class="sim" href="#job-${x.id}"><strong style="display:block">${esc(x.title)}</strong><span class="meta" style="margin:0">${esc(place(x))} · ${money(x)}</span></a>`).join('')}</div>`:''}
  </aside></div>`;
 }
-$('jobBody').addEventListener('click',e=>{
+function actBtns(j){
+ const d=myD(),app=d.apps.find(a=>a.jobId===j.id),sv=d.saved.includes(j.id);
+ return (app?`<a class="btn pri wide" href="#applications">Applied ${esc(app.date)} · View status</a>`:`<button class="btn pri wide" data-act="apply" data-id="${j.id}">Apply now</button>`)+
+  `<button class="btn ghost wide" data-act="save" data-id="${j.id}" aria-pressed="${sv}">${sv?'★ Saved':'Save job'}</button>`;
+}
+function needLogin(what){if(me())return false;pendingAfter=location.hash;toast('Create a free account or log in to '+what+'.');location.hash='signup';return true}
+let pendingAfter='';
+function toggleSave(id){if(needLogin('save jobs'))return;let now;saveD(d=>{now=!d.saved.includes(id);d.saved=now?[id,...d.saved]:d.saved.filter(x=>x!==id)});toast(now?'Job saved.':'Removed from saved jobs.');return now}
+document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;
- const act=b.dataset.act==='apply'?'apply':'save jobs';
- if(!me()){toast('Create a free account or log in to '+act+'.');location.hash='signup';return}
- toast(act==='apply'?'Applying with a CV arrives in the next step.':'Saving jobs arrives in the next step.');
+ const id=+b.dataset.id,act=b.dataset.act;
+ if(act==='save'){toggleSave(id);route(true)}
+ else if(act==='apply'){if(!needLogin('apply'))openApply(id)}
+ else if(act==='withdraw'){saveD(d=>{const a=d.apps.find(x=>x.id===b.dataset.app);if(a){a.status=-1;a.hist.push({s:'Withdrawn',d:today()})}});toast('Application withdrawn.');route(true)}
+ else if(act==='advance'){saveD(d=>{const a=d.apps.find(x=>x.id===b.dataset.app);if(a&&a.status>=0&&a.status<4){a.status++;a.hist.push({s:STAGES[a.status],d:today()})}});route(true)}
+ else if(act==='reject'){saveD(d=>{const a=d.apps.find(x=>x.id===b.dataset.app);if(a){a.status=5;a.hist.push({s:'Not selected',d:today()})}});route(true)}
+ else if(act==='delalert'){saveD(d=>{d.alerts=d.alerts.filter(x=>x.id!==b.dataset.alert)});toast('Alert deleted.');route(true)}
+ else if(act==='runalert'){const d=myD(),a=d.alerts.find(x=>x.id===b.dataset.alert);if(a){applyFilters(a.f);saveD(dd=>{dd.seen[a.id]=matches(a.f).map(j=>j.id)});location.hash='jobs'}}
 });
+
+// apply dialog
+let cvDraft=null;
+function closeDlg(){$('scrim').hidden=true;$('dlg').innerHTML='';cvDraft=null}
+$('scrim').addEventListener('click',e=>{if(e.target.id==='scrim')closeDlg()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('scrim').hidden)closeDlg()});
+function cvPicker(cur){return `<label class="drop" id="drop"><input type="file" id="cvFile" accept=".pdf,.doc,.docx,.txt"><strong>Upload your CV</strong><span class="meta" style="margin:0">PDF, Word or text, up to 2 MB. Click or drop a file here.</span></label>
+ <div id="cvShow">${cur?fileRow(cur):''}</div>
+ <div class="f" style="margin-top:12px"><label for="cvText">Or paste your CV text</label><textarea id="cvText" rows="5" placeholder="Paste your CV here. The AI tools in the next step use this text.">${esc(cur&&cur.text||'')}</textarea></div>`}
+function fileRow(c){return c&&c.name?`<div class="file"><span class="ic">${esc((c.name.split('.').pop()||'CV').toUpperCase().slice(0,4))}</span><div><strong style="display:block">${esc(c.name)}</strong><span class="meta" style="margin:0">${kb(c.size)} · added ${esc(c.date)}</span></div></div>`:''}
+function wireCv(onPick){
+ const inp=$('cvFile'),drop=$('drop');
+ const take=f=>{if(!f)return;if(f.size>2*1048576){toast('That file is over 2 MB. Try a smaller one.');return}
+  const c={name:f.name,size:f.size,date:today(),text:$('cvText').value};
+  if(/\.txt$/i.test(f.name)){const r=new FileReader();r.onload=()=>{c.text=String(r.result).slice(0,20000);$('cvText').value=c.text;onPick(c)};r.readAsText(f)}else onPick(c);
+  $('cvShow').innerHTML=fileRow(c)};
+ inp.addEventListener('change',()=>take(inp.files[0]));
+ drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('over')});
+ drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+ drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');take(e.dataTransfer.files[0])});
+}
+function openApply(id){
+ const j=JOBS.find(x=>x.id===id),d=myD(),u=me(),cv=d.profile.cv;
+ $('dlg').innerHTML=`<h2 id="dlgT">Apply for ${esc(j.title)}</h2><p class="sub">${esc(j.company)} · ${esc(place(j))}</p>
+ <form id="applyForm" novalidate>
+  ${cv&&(cv.name||cv.text)?`<label class="radio"><input type="radio" name="cvc" value="saved" checked><span><strong>Use my saved CV</strong><br><span class="meta" style="margin:0">${esc(cv.name||'Pasted CV text')}${cv.date?' · added '+esc(cv.date):''}</span></span></label>
+  <label class="radio"><input type="radio" name="cvc" value="new"><span><strong>Use a different CV</strong></span></label><div id="newCv" hidden>${cvPicker(null)}</div>`:`<div id="newCv">${cvPicker(null)}</div>`}
+  <div class="f" style="margin-top:12px"><label for="aNote">Short note to the hiring team (optional)</label><textarea id="aNote" rows="3" placeholder="Why you're a good fit, your notice period, visa status"></textarea></div>
+  <label class="radio"><input type="checkbox" id="keepCv" ${cv?'':'checked'}><span>Save this CV to my profile for next time</span></label>
+  <div class="err" id="eApply"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button type="button" class="btn ghost" id="cancelA">Cancel</button><button class="btn pri" type="submit">Send application</button></div>
+  <p class="note">Applying as ${esc(u.name)} (${esc(u.email)}).</p>
+ </form>`;
+ $('scrim').hidden=false;
+ wireCv(c=>{cvDraft=c});
+ $('cancelA').onclick=closeDlg;
+ $('applyForm').addEventListener('change',e=>{if(e.target.name==='cvc')$('newCv').hidden=e.target.value!=='new'});
+ $('applyForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const useSaved=$('applyForm').cvc&&$('applyForm').cvc.value==='saved';
+  let c=useSaved?cv:(cvDraft||null);const txt=$('cvText')?$('cvText').value.trim():'';
+  if(!useSaved){if(c)c.text=txt;else if(txt)c={name:'',size:0,date:today(),text:txt}}
+  if(!c){$('eApply').textContent='Add a CV file or paste your CV text.';return}
+  saveD(d=>{d.apps.unshift({id:'a'+Date.now(),jobId:id,date:today(),status:0,cv:c.name||'Pasted CV text',note:$('aNote').value.trim(),hist:[{s:'Submitted',d:today()}]});
+   d.saved=d.saved.filter(x=>x!==id);if($('keepCv').checked||!d.profile.cv)d.profile.cv=c});
+  closeDlg();toast('Application sent to '+j.company+'.');route(true);
+ });
+ setTimeout(()=>{const f=$('dlg').querySelector('input,textarea,button');f&&f.focus()},30);
+}
+
+// alerts
+function curFilters(){return {q:$('fq').value.trim(),role:$('frole').value,loc:$('floc').value,sal:+$('fsal').value,cats:checked('cat'),exps:checked('exp').map(Number),modes:checked('mode')}}
+function applyFilters(f){F.reset();$('fq').value=f.q||'';$('frole').value=f.role||'';$('floc').value=f.loc||'';$('fsal').value=String(f.sal||0);
+ for(const[n,vals]of[['cat',f.cats],['exp',f.exps],['mode',f.modes]])F.querySelectorAll(`input[name=${n}]`).forEach(i=>{i.checked=(vals||[]).map(String).includes(i.value)})}
+function matches(f){const q=(f.q||'').toLowerCase();return JOBS.filter(j=>(!q||[j.title,j.company,j.role,j.city,COUNTRY[j.country].n,...j.certs,...j.skills].join(' ').toLowerCase().includes(q))
+  &&(!f.role||j.role===f.role)&&(!f.loc||j.country===f.loc||j.city===f.loc)&&(!f.cats.length||f.cats.includes(j.cat))
+  &&(!f.exps.length||f.exps.includes(j.exp))&&(!f.modes.length||f.modes.includes(j.mode))&&j.max>=f.sal)}
+function describe(f){const p=[];if(f.q)p.push('"'+f.q+'"');if(f.cats.length)p.push(f.cats.join(' or '));if(f.role)p.push(f.role);
+ if(f.loc)p.push(COUNTRY[f.loc]?COUNTRY[f.loc].n:f.loc);if(f.exps.length)p.push(f.exps.map(i=>EXP[i]).join(', '));if(f.sal)p.push('from $'+fmt(f.sal)+' a month');if(f.modes.length)p.push(f.modes.join(' or '));
+ return p.length?p.join(' · '):'All cyber and tech jobs in the Gulf'}
+$('mkAlert').addEventListener('click',()=>{
+ if(needLogin('create job alerts'))return;
+ const f=curFilters(),name=describe(f);
+ if(myD().alerts.some(a=>describe(a.f)===name)){toast('You already have an alert for these filters.');return}
+ const id='al'+Date.now();
+ saveD(d=>{d.alerts.unshift({id,f,freq:'Daily',created:today()});d.seen[id]=matches(f).map(j=>j.id)});
+ toast('Alert created. Find it under My account, Alerts.');nav('jobs');
+});
+const newCount=(d,a)=>matches(a.f).filter(j=>!(d.seen[a.id]||[]).includes(j.id)).length;
+
+// account views
+function meView(tab){
+ const u=me(),d=myD();
+ $('meName').textContent='Hi, '+u.name.split(' ')[0];
+ $('meSub').textContent=d.apps.length+' application'+(d.apps.length===1?'':'s')+' · '+d.saved.length+' saved job'+(d.saved.length===1?'':'s')+' · '+d.alerts.length+' alert'+(d.alerts.length===1?'':'s');
+ const nNew=d.alerts.reduce((s,a)=>s+newCount(d,a),0);
+ const tabs=[['applications','Applications',d.apps.length],['saved','Saved jobs',d.saved.length],['alerts','Job alerts',nNew||d.alerts.length],['profile','Profile and CV','']];
+ $('subnav').innerHTML=tabs.map(([h,l,n])=>`<a href="#${h}" ${h===tab?'aria-current="page"':''}>${l}${n!==''?`<b>${n}</b>`:''}</a>`).join('');
+ const B=$('meBody');
+ if(tab==='saved'){const js=d.saved.map(id=>JOBS.find(j=>j.id===id)).filter(Boolean);
+  B.innerHTML=js.length?`<div class="list">${js.map(j=>`<div class="app"><div class="app-top"><span class="ic" style="background:${color(j)}">${esc(initials(j.company))}</span><a href="#job-${j.id}"><strong>${esc(j.title)}</strong><span class="meta">${esc(j.company)} · ${esc(place(j))} · ${money(j)}</span></a>
+   <div class="row"><button class="btn ghost" data-act="save" data-id="${j.id}">Remove</button><button class="btn pri" data-act="apply" data-id="${j.id}">Apply</button></div></div></div>`).join('')}</div>`
+   :empty('No saved jobs yet','Open any job and press Save job to keep it here.')}
+ if(tab==='applications'){
+  B.innerHTML=d.apps.length?`<div class="list">${d.apps.map(a=>{const j=JOBS.find(x=>x.id===a.jobId);if(!j)return '';
+   const lab=a.status===-1?'Withdrawn':a.status===5?'Not selected':STAGES[a.status];
+   const last=Math.max(...a.hist.map(x=>STAGES.indexOf(x.s)));
+   const steps=STAGES.map((s,i)=>{const h=a.hist.find(x=>x.s===s);const cls=i===a.status?'now':h?'done':(a.status===5&&i===last+1)?'no':'';return `<li class="${cls}">${s}${h?`<small>${esc(h.d)}</small>`:''}</li>`}).join('');
+   return `<div class="app"><div class="app-top"><span class="ic" style="background:${color(j)}">${esc(initials(j.company))}</span><a href="#job-${j.id}"><strong>${esc(j.title)}</strong><span class="meta">${esc(j.company)} · ${esc(place(j))} · Applied ${esc(a.date)} · CV: ${esc(a.cv)}</span></a><span class="st st-${a.status<0?0:a.status===5?5:a.status}">${lab}</span></div>
+   <ol class="steps">${steps}</ol>
+   ${a.status>=0&&a.status<4?`<div class="row" style="justify-content:space-between"><button class="linkbtn" data-act="withdraw" data-app="${a.id}">Withdraw application</button><span class="row"><span class="note" style="margin:0">Demo only:</span><button class="linkbtn" data-act="advance" data-app="${a.id}">Move to next stage</button><button class="linkbtn" data-act="reject" data-app="${a.id}">Mark not selected</button></span></div>`:''}</div>`}).join('')}</div>
+   <p class="note">For now, the demo links stand in for the team. Once the team dashboard is built, your status changes when the team reviews you.</p>`
+   :empty('No applications yet','Find a job and press Apply now. You can track every application here.')}
+ if(tab==='alerts'){
+  B.innerHTML=`<div class="infobar"><p>Set filters on the Jobs page, then press <strong>Create job alert</strong>. New matches show here with a count. Email alerts arrive once the site has a backend.</p><a class="btn ghost" href="#jobs">Set up an alert</a></div>`+
+   (d.alerts.length?`<div class="list">${d.alerts.map(a=>{const n=newCount(d,a),m=matches(a.f).length;return `<div class="alert-card"><div><strong>${esc(describe(a.f))}</strong>${n?`<span class="new">${n} new</span>`:''}<div class="meta">${m} matching job${m===1?'':'s'} · ${esc(a.freq)} · created ${esc(a.created)}</div></div>
+    <div class="row"><button class="btn ghost" data-act="delalert" data-alert="${a.id}">Delete</button><button class="btn pri" data-act="runalert" data-alert="${a.id}">See jobs</button></div></div>`}).join('')}</div>`:empty('No alerts yet','Filter jobs the way you like, then create an alert.'))}
+ if(tab==='profile'){const p=d.profile;
+  B.innerHTML=`<form class="box" id="profForm" novalidate><h3>Your profile</h3><p class="note" style="margin:0 0 16px">The hiring team sees this with your applications, and the AI tools use it.</p>
+   <div class="form-grid">
+    <div class="f"><label for="pName">Full name</label><input id="pName" value="${esc(u.name)}"></div>
+    <div class="f"><label for="pHead">Headline</label><input id="pHead" value="${esc(p.headline)}" placeholder="e.g. SOC Analyst, 4 years, Security+"></div>
+    <div class="f"><label for="pLoc">Where you live now</label><input id="pLoc" value="${esc(p.location)}" placeholder="e.g. Dubai, UAE or Kochi, India"></div>
+    <div class="f"><label for="pExp">Experience</label><select id="pExp"><option value="">Choose</option>${EXP.map((e,i)=>`<option value="${i}" ${String(p.exp)===String(i)?'selected':''}>${e}</option>`).join('')}</select></div>
+    <div class="f full"><label for="pSkills">Skills and certifications</label><input id="pSkills" value="${esc(p.skills)}" placeholder="e.g. Splunk, incident response, AWS, CompTIA Security+"></div>
+    <div class="full"><span class="lbl" style="font-weight:700">CV</span>${cvPicker(p.cv)}</div>
+   </div>
+   <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="btn pri" type="submit">Save profile</button></div></form>`;
+  let picked=null;wireCv(c=>{picked=c});
+  $('profForm').addEventListener('submit',e=>{e.preventDefault();
+   const name=$('pName').value.trim();if(!name){toast('Enter your name.');return}
+   const txt=$('cvText').value.trim();let cv=picked||p.cv;if(cv)cv=Object.assign({},cv,{text:txt});else if(txt)cv={name:'',size:0,date:today(),text:txt};
+   saveD(dd=>{dd.profile={headline:$('pHead').value.trim(),location:$('pLoc').value.trim(),exp:$('pExp').value,skills:$('pSkills').value.trim(),cv}});
+   store.set(K_U,users().map(x=>x.email===u.email?Object.assign(x,{name}):x));toast('Profile saved.');route(true)});
+ }
+}
+const empty=(h,p)=>`<div class="empty"><h3>${h}</h3><p>${p}</p><a class="btn pri" href="#jobs">Browse jobs</a></div>`;
 
 // auth
 $('signupForm').addEventListener('submit',async e=>{
@@ -332,37 +523,41 @@ $('signupForm').addEventListener('submit',async e=>{
  for(const k in er)$(k).textContent=er[k];
  if(Object.values(er).some(Boolean))return;
  store.set(K_U,[...users(),{name,email,pw:await hash(pass),role:'seeker',created:new Date().toLocaleString()}]);store.set(K_S,email);
- e.target.reset();toast('Welcome, '+name.split(' ')[0]+'. Your account is ready.');location.hash='jobs';
+ e.target.reset();toast('Welcome, '+name.split(' ')[0]+'. Your account is ready.');location.hash=pendingAfter||'jobs';pendingAfter='';
 });
 $('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const email=$('lEmail').value.trim().toLowerCase(),pw=await hash($('lPass').value),u=users().find(x=>x.email===email);
  if(!u||u.pw!==pw){$('eLogin').textContent='Email or password is not right.';return}
- $('eLogin').textContent='';e.target.reset();store.set(K_S,email);toast('Welcome back, '+u.name.split(' ')[0]+'.');location.hash='jobs';
+ $('eLogin').textContent='';e.target.reset();store.set(K_S,email);toast('Welcome back, '+u.name.split(' ')[0]+'.');location.hash=pendingAfter||'jobs';pendingAfter='';
 });
 
 // router
 function nav(view){
  const u=me();
  $('nav').innerHTML=`<a class="nl" href="#home" ${view==='home'?'aria-current="page"':''}>Home</a><a class="nl" href="#jobs" ${view==='jobs'||view==='job'?'aria-current="page"':''}>Jobs</a>`+
-  (u?`<span class="nl" style="color:var(--ink)">Hi, ${esc(u.name.split(' ')[0])}</span><button class="btn ghost" id="out">Log out</button>`:`<a class="btn ghost hide-sm" href="#login">Log in</a><a class="btn pri" href="#signup">Sign up</a>`);
- const o=$('out');if(o)o.onclick=()=>{store.del(K_S);toast('You are logged out.');route()};
+  (u?`<a class="nl" href="#applications" ${ME.includes(view)?'aria-current="page"':''}>My account${(()=>{const d=myD(),n=d.alerts.reduce((s,a)=>s+newCount(d,a),0);return n?`<span class="new">${n}</span>`:''})()}</a><button class="btn ghost" id="out">Log out</button>`:`<a class="btn ghost hide-sm" href="#login">Log in</a><a class="btn pri" href="#signup">Sign up</a>`);
+ const o=$('out');if(o)o.onclick=()=>{store.del(K_S);toast('You are logged out.');location.hash='home';route()};
 }
-function route(){
- const h=location.hash.slice(1)||'home';let view=h;
+const ME=['applications','saved','alerts','profile'];
+function route(keep){
+ const h=location.hash.slice(1)||'home';let view=h;const y=window.scrollY;
+ if(ME.includes(h)&&!me()){pendingAfter=h;view='signup';toast('Log in to see your account.')}
  const m=h.match(/^job-(\d+)$/),j=m&&JOBS.find(x=>x.id===+m[1]);
  if(m)view=j?'job':'jobs';
  if((h==='signup'||h==='login')&&me())view='jobs';
- if(!['home','jobs','job','signup','login'].includes(view))view='home';
+ if(!['home','jobs','job','signup','login',...ME].includes(view))view='home';
+ $('vMe').hidden=!ME.includes(view);if(ME.includes(view))meView(view);
  $('vHome').hidden=view!=='home';$('vJobs').hidden=view!=='jobs';$('vJob').hidden=view!=='job';$('vAuth').hidden=!(view==='signup'||view==='login');
  if(view==='jobs')drawList();
  if(view==='job')$('jobBody').innerHTML=jobHTML(j);
  if(view==='signup'||view==='login'){const s=view==='signup';$('signupForm').hidden=!s;$('loginForm').hidden=s;
   $('tS').toggleAttribute('aria-current',s);$('tL').toggleAttribute('aria-current',!s);
   $('authTitle').textContent=s?'Create your account':'Welcome back';$('authSub').textContent=s?'Save jobs, apply and track applications.':'Log in to see your saved jobs and applications.'}
- nav(view);window.scrollTo(0,0);
+ if(view==='home')$('latest').innerHTML=[...JOBS].sort((a,b)=>a.ago-b.ago).slice(0,5).map(card).join('');
+ nav(view);window.scrollTo(0,keep===true?y:0);
 }
-window.addEventListener('hashchange',route);
+window.addEventListener('hashchange',()=>route());
 route();
 }
 </script>
