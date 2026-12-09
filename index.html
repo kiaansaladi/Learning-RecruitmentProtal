@@ -10,10 +10,10 @@
 <meta property="og:description" content="Hand-picked cybersecurity and tech roles across six Gulf countries, with free AI career tools.">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0d7377">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d7377'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#00f0a0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b0f0d'/%3E%3Ctext x='16' y='22' font-size='18' font-family='Arial' font-weight='700' fill='%2300f0a0' text-anchor='middle'%3ET%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Titillium+Web:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: bright, friendly, trustworthy; a focused specialist board, not a crowded portal
    IDEA: a clean job board where every card already answers "is this for me?"
@@ -425,6 +425,91 @@ footer{background:transparent;border:0}
 @keyframes heroIn{from{opacity:0;transform:translateY(16px)}}
 @media(max-width:900px){.rail{visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}.rail.open{visibility:visible;transition:transform .3s cubic-bezier(.2,.8,.2,1)}}
 @media(prefers-reduced-motion:reduce){[data-enter],[data-enter] *{animation:none!important}}
+
+/* ===== Theme: fresh mint, inspired by an AI job-search DESIGN.md (awesome-design-md) =====
+   Spring-mint accent on black and white, pale-mint bands for rhythm, bold Titillium headings,
+   black pill buttons for main actions, mint pill for the signature accent. Mint is only ever a fill
+   with black text on it; green text uses a darker shade so contrast stays above 4.5:1. */
+:root{--ink:#0b0f0d;--ink2:#26302b;--muted:#59645e;--line:#e5e7eb;--input:#cfd6d2;
+ --mint:#00f0a0;--mintDeep:#00c785;--mintInk:#04693f;--mintSoft:#ecffe0;--mintSoft2:#d8fbe9;
+ --pri:#0b0f0d;--pri2:#04693f;--priSoft:#ecffe0;--navy:#0b0f0d;
+ --coral:#ff5a36;--coralSoft:#fff0eb;--coralInk:#b3360f;--ok:#04693f;--okSoft:#e3fbe9;
+ --glass:rgba(255,255,255,.86);--glass2:rgba(255,255,255,.94);--gline:rgba(229,231,235,.95);
+ --shadow:rgba(10,20,15,.06) 0 1px 3px;--shadow2:rgba(10,20,15,.08) 0 10px 28px,rgba(10,20,15,.04) 0 2px 6px;
+ --ai:linear-gradient(135deg,#00f0a0 0%,#00c785 50%,#0b0f0d 100%)}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:#fff}
+h1,h2,h3,.logo b,.kpi b,.stats b{font-family:"Titillium Web",Inter,sans-serif}
+h1,h2{font-weight:700!important;letter-spacing:-.01em}
+h1{font-size:clamp(38px,5.2vw,62px);line-height:1.04}
+h2{line-height:1.12}
+h3{font-weight:700;letter-spacing:0}
+.btn,legend,label,.lbl,strong,b{font-family:Inter,system-ui,sans-serif}
+h1 em{color:var(--ink);font-style:normal;background:linear-gradient(transparent 58%,rgba(0,240,160,.75) 62%,rgba(0,240,160,.75) 90%,transparent 90%);padding:0 .08em}
+.sal,.kpi b,.stats b,.facts b,.cnt,dd,.tbl td:nth-child(3){font-variant-numeric:tabular-nums}
+.sal{color:var(--ink);font-weight:700}
+body::before{background:
+ radial-gradient(36% 40% at 10% 0%,rgba(236,255,224,1),transparent 70%),
+ radial-gradient(30% 36% at 45% 0%,rgba(0,240,160,.22),transparent 70%),
+ radial-gradient(34% 40% at 92% 6%,rgba(216,251,233,.95),transparent 70%),
+ linear-gradient(#fff,#fff);filter:blur(30px)}
+/* surfaces: white cards, hairlines, rounder corners */
+.box,.card,.job,.cat,.tool,.app,.art,.filters,.out,.kpi,.alert-card,.guide,.dlg,.search,.empty,.ck,.task,.track,.res a,.item,.cvdoc,.file,.pick span,.howto li,.acc{border-color:var(--line);box-shadow:var(--shadow);border-radius:16px}
+.job:hover,.tool:hover,.cat:hover{box-shadow:var(--shadow2);border-color:#0b0f0d;background:#fff}
+.card,.dlg,.art{box-shadow:var(--shadow2);border-radius:24px}
+.me-head{background:var(--mintSoft);border:1px solid #cdeec0;box-shadow:none;border-radius:24px}
+.rail{background:rgba(255,255,255,.92);border-right:1px solid var(--line)}
+.ni{color:var(--ink2);font-weight:600;border-radius:12px}
+.ni svg{color:#59645e}
+.ni[aria-current]{background:var(--ink);color:#fff;box-shadow:none}
+.ni[aria-current] svg{color:var(--mint)}
+.ni:hover svg{color:var(--mintInk)}
+.grp-l{color:#59645e;font-weight:600;text-transform:none}
+.logo i,.av{background:var(--ink)!important;color:var(--mint)!important}
+/* buttons: black pills, mint pill accent */
+.btn{border-radius:9999px;font-weight:600;font-size:15px;min-height:44px;padding:0 22px}
+.pri{background:var(--ink);color:#fff;box-shadow:none}.pri:hover{background:#26302b}.pri:active{background:#000}
+.ghost{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}.ghost:hover{background:var(--mintSoft)}
+.tabs,.tabs a{border-radius:9999px}
+/* inputs */
+.f input,.f select,textarea,.search input,.search select,.sort select,.tbl select{border-radius:12px;border:1px solid var(--input)!important;background:#fff}
+.f input:focus,.f select:focus,textarea:focus{border-color:var(--ink)!important;box-shadow:0 0 0 3px rgba(0,240,160,.45)}
+.search{border-radius:24px;box-shadow:var(--shadow2)}
+.search input,.search select{border:1px solid var(--line)!important}
+:focus-visible{outline:3px solid var(--mintInk)!important}
+/* tags and chips */
+.tag,.pill,.cat span,.role,.st{border-radius:9999px}
+.t-tech{background:var(--mintSoft2);color:var(--mintInk)}
+.t-cyber{background:#0b0f0d;color:var(--mint)}
+.pill{color:var(--ink);border-color:#cdeec0;background:var(--mintSoft)}.pill b{background:var(--ink);color:var(--mint)}
+.chips input:checked+span{border-color:var(--ink);background:var(--mint);color:var(--ink)}
+.pick input:checked+span{border-color:var(--ink);background:var(--mintSoft);box-shadow:0 0 0 3px rgba(0,240,160,.35)}
+.cat span{background:var(--mintSoft);color:var(--mintInk)}
+.howto .n i{background:var(--mint);color:var(--ink)}
+.howto a,a.back,.sim:hover strong,.tool em{color:var(--mintInk)}
+/* AI highlight: black band with mint glow, mint pill buttons */
+.ai-band{background:radial-gradient(60% 120% at 100% 0%,rgba(0,240,160,.45),transparent 60%),linear-gradient(120deg,#0b0f0d 0%,#10231b 60%,#0b3d2a 100%);color:#fff;box-shadow:0 24px 60px rgba(0,199,133,.22);border-radius:28px}
+.ai-band h2,.ai-band p{color:#fff}
+.ai-tiles a{border-radius:16px}
+.ai-grp{background:linear-gradient(135deg,var(--mintSoft),var(--mintSoft2));border-color:#b8efcf;box-shadow:0 8px 24px rgba(0,199,133,.14);border-radius:16px}
+.ai-grp .grp-l{color:var(--mintInk)}.ai-grp .grp-l svg{color:var(--mintInk)}
+.ai-grp .ni svg{color:var(--mintInk)}
+.ai-grp .ni[aria-current] svg{color:var(--mint)}
+.free{background:var(--mint)!important;color:var(--ink)!important}
+.ai-btn{background:var(--mint)!important;color:var(--ink)!important;box-shadow:inset 0 0 0 1.5px var(--ink),0 8px 20px rgba(0,199,133,.25)!important}
+.ai-btn:hover{background:var(--mintDeep)!important}
+/* team + wins */
+.team-band{background:linear-gradient(120deg,#0b0f0d,#10231b);border-radius:24px}
+.badge{background:linear-gradient(135deg,var(--mint),var(--mintDeep));color:var(--ink)}
+.badge svg{color:var(--ink)}
+.badge::before,.badge::after{border-color:rgba(0,199,133,.5)}
+.won{background:var(--mintSoft);border-color:#b8efcf}
+.ring{--c:var(--mintDeep)}
+.quota i b,.bar i{background:var(--mintDeep)}
+.dot{background:var(--mintDeep)}
+.infobar,.visa{background:var(--mintSoft);border-color:#cdeec0}
+.kpi b{font-weight:700;font-size:34px}
+.stats b{font-weight:700;font-size:30px}
+.tool .ic{background:var(--ink)!important;color:var(--mint)!important}
 </style>
 </head>
 <body>
