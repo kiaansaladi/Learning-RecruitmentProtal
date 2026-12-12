@@ -7,8 +7,15 @@ import { checkResumeFile, readTextIfPlain, safeFileName } from '../lib/files.js'
 
 const K = { users: 'tq.users', session: 'tq.session', apps: 'tq.applications', reset: 'tq.reset' };
 const userKey = id => 'tq.user.' + id;
-const read = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
-const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+// Falls back to memory when storage is blocked (private mode, sandboxed previews).
+const mem = new Map();
+const read = (k, d) => {
+  let raw = mem.get(k) ?? null;
+  try { raw = localStorage.getItem(k) ?? raw; } catch { /* use memory */ }
+  try { return JSON.parse(raw) ?? d; } catch { return d; }
+};
+const write = (k, v) => { const raw = JSON.stringify(v); mem.set(k, raw); try { localStorage.setItem(k, raw); } catch { /* memory only */ } };
+const remove = k => { mem.delete(k); try { localStorage.removeItem(k); } catch { /* ignore */ } };
 const uid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2));
 const now = () => new Date().toISOString();
 
@@ -32,8 +39,11 @@ function db() {
   });
   return dbp;
 }
+const memFiles = new Map();
+const memStore = { put: (v, k) => (memFiles.set(k, v), {}), get: k => ({ result: memFiles.get(k) }), delete: k => (memFiles.delete(k), {}) };
 async function idb(mode, fn) {
-  const d = await db();
+  let d;
+  try { d = await db(); } catch { const r = fn(memStore); return r && r.result; }
   return new Promise((res, rej) => {
     const tx = d.transaction('files', mode); const st = tx.objectStore('files');
     const r = fn(st); tx.oncomplete = () => res(r && r.result); tx.onerror = () => rej(tx.error);
@@ -81,7 +91,7 @@ export const demoBackend = {
     return currentUser();
   },
 
-  async signOut() { localStorage.removeItem(K.session); emit(); },
+  async signOut() { remove(K.session); emit(); },
 
   // Demo mode cannot send email, so the reset code is shown on screen instead. The live backend emails a link.
   async requestPasswordReset(email) {
@@ -97,7 +107,7 @@ export const demoBackend = {
     if (!r || r.email !== email.toLowerCase() || r.code !== code || Date.now() > r.expires) throw new AuthError('That reset code is wrong or has expired. Request a new one.');
     const users = read(K.users, []); const u = users.find(x => x.email === r.email);
     const h = await hash(password); u.salt = h.salt; u.hash = h.hash; write(K.users, users);
-    localStorage.removeItem(K.reset);
+    remove(K.reset);
     write(K.session, { userId: u.id }); emit();
   },
 

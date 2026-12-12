@@ -11,7 +11,7 @@ export function go(path) { location.hash = '#/' + String(path).replace(/^#?\/?/,
 // Replace the query string without adding history entries or re-rendering.
 export function setQuery(path, params) {
   const qs = params.toString();
-  history.replaceState(null, '', '#/' + path + (qs ? '?' + qs : ''));
+  try { history.replaceState(null, '', '#/' + path + (qs ? '?' + qs : '')); } catch { /* sandboxed frame: keep filters in the page only */ }
 }
 export function loginFirst(next, msg) {
   if (msg) toast(msg);
