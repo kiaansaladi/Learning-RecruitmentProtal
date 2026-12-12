@@ -1,0 +1,32 @@
+// Demo companies. Every name here is made up for the prototype; none is a real employer.
+// When Supabase is connected, the same rows live in the `companies` table (see supabase/seed.sql).
+export const COMPANIES = [
+  { id: 'falconshield', name: 'FalconShield Security', industry: 'Cybersecurity services', city: 'Dubai', country: 'UAE', size: '200-500', founded: 2014, color: '#0b4fff',
+    description: 'Managed detection and response provider running a 24/7 security operations centre for banks, airlines and government entities across the GCC.' },
+  { id: 'dunepay', name: 'DunePay', industry: 'FinTech', city: 'Abu Dhabi', country: 'UAE', size: '50-200', founded: 2019, color: '#d9480f',
+    description: 'Licensed payments company in ADGM building card issuing, wallets and merchant acquiring for the region. PCI DSS Level 1.' },
+  { id: 'oasis-cloud', name: 'Oasis Cloud Systems', industry: 'Cloud and infrastructure', city: 'Dubai', country: 'UAE', size: '500-1000', founded: 2011, color: '#0f9d58',
+    description: 'Regional cloud and data-centre operator offering sovereign hosting, Kubernetes platforms and managed DevOps for enterprises.' },
+  { id: 'gulfmind', name: 'GulfMind AI', industry: 'AI and data', city: 'Abu Dhabi', country: 'UAE', size: '50-200', founded: 2021, color: '#7048e8',
+    description: 'Applied AI lab building Arabic-first language models, document intelligence and forecasting products for public and private sector clients.' },
+  { id: 'meridian-bank', name: 'Meridian Digital Bank', industry: 'Banking', city: 'Dubai', country: 'UAE', size: '1000+', founded: 2008, color: '#1c7ed6',
+    description: 'Digital-first retail bank with a large technology hub in Dubai Internet City. Strong focus on security, risk and regulatory compliance.' },
+  { id: 'sandline', name: 'Sandline Software', industry: 'Software development', city: 'Sharjah', country: 'UAE', size: '50-200', founded: 2016, color: '#e8590c',
+    description: 'Product studio building web and mobile apps for logistics, retail and education companies across the Emirates.' },
+  { id: 'aurora-grc', name: 'Aurora GRC Advisory', industry: 'Consulting', city: 'Dubai', country: 'UAE', size: '50-200', founded: 2013, color: '#c2255c',
+    description: 'Governance, risk and compliance consultancy helping firms meet UAE IA, NESA, ISO 27001 and central bank requirements.' },
+  { id: 'palmgrid', name: 'Palmgrid Technologies', industry: 'Smart infrastructure', city: 'Abu Dhabi', country: 'UAE', size: '200-500', founded: 2012, color: '#2b8a3e',
+    description: 'Builds IoT and operational-technology platforms for utilities, ports and smart buildings, with a dedicated OT security team.' },
+  { id: 'souq-labs', name: 'SouqLabs', industry: 'E-commerce', city: 'Dubai', country: 'UAE', size: '200-500', founded: 2017, color: '#f08c00',
+    description: 'Marketplace and quick-commerce platform serving the UAE and Saudi Arabia, with engineering teams in Dubai and Riyadh.' },
+  { id: 'khaleej-insure', name: 'Khaleej InsureTech', industry: 'FinTech', city: 'Dubai', country: 'UAE', size: '50-200', founded: 2020, color: '#5c7cfa',
+    description: 'Digital insurance platform licensed in DIFC, using data and automation to price and service motor and health cover.' },
+  { id: 'najd-data', name: 'Najd Data Co.', industry: 'AI and data', city: 'Riyadh', country: 'Saudi Arabia', size: '200-500', founded: 2015, color: '#495057',
+    description: 'Data engineering and analytics firm supporting Vision 2030 programmes with data platforms, BI and machine learning.' },
+  { id: 'pearl-telecom', name: 'Pearl Telecom Digital', industry: 'Telecommunications', city: 'Doha', country: 'Qatar', size: '1000+', founded: 2005, color: '#0c8599',
+    description: 'Digital arm of a regional telecom operator, running cloud, cybersecurity and network automation programmes.' },
+  { id: 'harbour-logix', name: 'Harbour Logix', industry: 'Logistics technology', city: 'Dubai', country: 'UAE', size: '200-500', founded: 2010, color: '#364fc7',
+    description: 'Builds port, customs and freight software used by shipping lines and free zones throughout the Gulf.' },
+  { id: 'qasr-health', name: 'Qasr HealthTech', industry: 'Health technology', city: 'Abu Dhabi', country: 'UAE', size: '50-200', founded: 2018, color: '#099268',
+    description: 'Electronic health records and telehealth platform for clinics, with strict patient-data protection and cloud security.' }
+];

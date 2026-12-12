@@ -1,0 +1,76 @@
+// Certification directory. Names, providers and links point to each provider's official page.
+// Descriptions are short summaries written for this portal; check the provider's page for current exam details and fees.
+export const CERT_DOMAINS = [
+  { id: 'cyber', name: 'Cybersecurity' },
+  { id: 'governance', name: 'IT Governance' },
+  { id: 'cloud', name: 'Cloud and DevOps' },
+  { id: 'fintech-data', name: 'FinTech, AI and Data' }
+];
+
+export const CERT_LEVELS = ['Foundation', 'Intermediate', 'Advanced', 'Expert'];
+
+export const CERTS = [
+  { id: 'secplus', name: 'CompTIA Security+', provider: 'CompTIA', domain: 'cyber', level: 'Foundation',
+    url: 'https://www.comptia.org/certifications/security',
+    roles: ['SOC Analyst', 'Security Administrator', 'Junior Security Analyst', 'GRC Analyst'],
+    skills: ['Networking', 'Threats and Vulnerabilities', 'Identity and Access', 'Incident Response', 'Risk Management'],
+    description: 'Entry-level, vendor-neutral certificate covering core security concepts. Widely asked for in UAE SOC and government roles as a first security credential.' },
+  { id: 'ceh', name: 'Certified Ethical Hacker (CEH)', provider: 'EC-Council', domain: 'cyber', level: 'Intermediate',
+    url: 'https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/',
+    roles: ['Penetration Tester', 'SOC Analyst', 'Vulnerability Analyst'],
+    skills: ['Penetration Testing', 'Reconnaissance', 'Web Security', 'Malware Basics', 'Social Engineering'],
+    description: 'Covers attacker tools and techniques across networks, web apps and cloud. Common in Gulf government and defence job adverts.' },
+  { id: 'oscp', name: 'OffSec Certified Professional (OSCP)', provider: 'OffSec', domain: 'cyber', level: 'Advanced',
+    url: 'https://www.offsec.com/courses/pen-200/',
+    roles: ['Penetration Tester', 'Red Team Operator', 'Application Security Engineer'],
+    skills: ['Penetration Testing', 'Linux', 'Privilege Escalation', 'Active Directory', 'Report Writing'],
+    description: 'Hands-on exam where you break into lab machines and write a professional report. Highly valued for technical offensive roles.' },
+  { id: 'cissp', name: 'CISSP', provider: 'ISC2', domain: 'cyber', level: 'Expert',
+    url: 'https://www.isc2.org/certifications/cissp',
+    roles: ['Security Manager', 'Security Architect', 'Senior SOC Analyst', 'CISO'],
+    skills: ['Security Governance', 'Risk Management', 'Security Architecture', 'Identity and Access', 'Incident Response'],
+    description: 'Broad, management-level certificate that needs five years of paid security experience. Often required for senior and leadership roles.' },
+
+  { id: 'cisa', name: 'CISA', provider: 'ISACA', domain: 'governance', level: 'Advanced',
+    url: 'https://www.isaca.org/credentialing/cisa',
+    roles: ['IT Auditor', 'GRC Analyst', 'Third-Party Risk Specialist', 'Compliance Lead'],
+    skills: ['IT Audit', 'Controls Testing', 'Governance', 'Risk Assessment', 'Business Continuity'],
+    description: 'The standard credential for IT audit and assurance. Banks and Big Four firms in the UAE ask for it for audit roles.' },
+  { id: 'cism', name: 'CISM', provider: 'ISACA', domain: 'governance', level: 'Expert',
+    url: 'https://www.isaca.org/credentialing/cism',
+    roles: ['Information Security Manager', 'Data Protection Officer', 'Compliance Lead'],
+    skills: ['Security Governance', 'Risk Management', 'Security Programme Management', 'Incident Management'],
+    description: 'Focuses on running and governing an information security programme. Suited to people moving into management.' },
+  { id: 'iso27001', name: 'ISO/IEC 27001 Lead Implementer', provider: 'PECB', domain: 'governance', level: 'Intermediate',
+    url: 'https://pecb.com/en/education-and-certification-for-individuals/iso-iec-27001',
+    roles: ['ISO 27001 Consultant', 'GRC Analyst', 'Information Security Officer'],
+    skills: ['ISO 27001', 'Risk Assessment', 'Policy Writing', 'Audit', 'ISMS'],
+    description: 'Teaches how to build and run an information security management system to the ISO 27001 standard. A Lead Auditor track is also available.' },
+
+  { id: 'aws-sec', name: 'AWS Certified Security - Specialty', provider: 'Amazon Web Services', domain: 'cloud', level: 'Advanced',
+    url: 'https://aws.amazon.com/certification/certified-security-specialty/',
+    roles: ['Cloud Security Engineer', 'DevSecOps Engineer', 'Security Architect'],
+    skills: ['AWS', 'IAM', 'Cloud Security', 'Logging and Monitoring', 'Data Protection'],
+    description: 'Validates securing workloads on AWS, from identity and logging to encryption and incident response.' },
+  { id: 'az104', name: 'Microsoft Azure Administrator (AZ-104)', provider: 'Microsoft', domain: 'cloud', level: 'Intermediate',
+    url: 'https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/',
+    roles: ['Azure Cloud Administrator', 'Cloud Engineer', 'DevOps Engineer'],
+    skills: ['Azure', 'Networking', 'Identity', 'Storage', 'Backup'],
+    description: 'Covers day-to-day Azure administration. Useful in the UAE, where many government and health entities run on Azure.' },
+  { id: 'cka', name: 'Certified Kubernetes Administrator (CKA)', provider: 'The Linux Foundation / CNCF', domain: 'cloud', level: 'Advanced',
+    url: 'https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/',
+    roles: ['DevOps Engineer', 'Platform Engineer', 'Site Reliability Engineer'],
+    skills: ['Kubernetes', 'Linux', 'Networking', 'Troubleshooting', 'Helm'],
+    description: 'Practical, command-line exam on installing, running and fixing Kubernetes clusters.' },
+
+  { id: 'pcip', name: 'PCI Professional (PCIP)', provider: 'PCI Security Standards Council', domain: 'fintech-data', level: 'Intermediate',
+    url: 'https://www.pcisecuritystandards.org/program_training_and_qualification/pci_professional_qualification/',
+    roles: ['PCI DSS Compliance Lead', 'Payments Engineer', 'GRC Analyst'],
+    skills: ['PCI DSS', 'Payments', 'Risk Assessment', 'Compliance'],
+    description: 'Shows working knowledge of PCI DSS. Valuable for payment companies and banks handling card data.' },
+  { id: 'gcp-de', name: 'Google Cloud Professional Data Engineer', provider: 'Google Cloud', domain: 'fintech-data', level: 'Advanced',
+    url: 'https://cloud.google.com/learn/certification/data-engineer',
+    roles: ['Data Engineer', 'Analytics Engineer', 'Fraud Data Scientist'],
+    skills: ['BigQuery', 'Data Pipelines', 'Machine Learning', 'SQL', 'Data Governance'],
+    description: 'Validates designing and running data processing systems and ML workflows on Google Cloud.' }
+];
